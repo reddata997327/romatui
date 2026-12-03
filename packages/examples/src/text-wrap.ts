@@ -13,10 +13,10 @@ import {
   t,
   fg,
   bold,
-} from "@opentui/core"
-import { TextNodeRenderable } from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
-import { InputRenderable, InputRenderableEvents } from "@opentui/core"
+} from "@romatui/core"
+import { TextNodeRenderable } from "@romatui/core"
+import { ScrollBoxRenderable } from "@romatui/core"
+import { InputRenderable, InputRenderableEvents } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import { Buffer } from "node:buffer"
 import { readFile, writeFile } from "node:fs/promises"
@@ -124,7 +124,7 @@ function handleTextBoxMouse(event: MouseEvent): void {
             w: "w-resize",
             e: "e-resize",
           } as const
-          // Note: OpenTUI may not support custom cursor styles yet, but we can still track the direction
+          // Note: RomaTui may not support custom cursor styles yet, but we can still track the direction
         }
       }
       break
@@ -261,7 +261,7 @@ function handleGlobalMouse(event: MouseEvent): void {
 
 // Create styled demo text using TextNodes
 function createDemoText(): TextNodeRenderable {
-  const titleNode = TextNodeRenderable.fromString("🎨 OpenTUI Text Wrapping Demo", {
+  const titleNode = TextNodeRenderable.fromString("🎨 RomaTui Text Wrapping Demo", {
     fg: "#7aa2f7",
     attributes: 1, // bold
   })
@@ -276,7 +276,7 @@ function createDemoText(): TextNodeRenderable {
   })
 
   const introContNode = TextNodeRenderable.fromString(
-    ". This example showcases how OpenTUI handles automatic text wrapping with styled content using TextNodes.",
+    ". This example showcases how RomaTui handles automatic text wrapping with styled content using TextNodes.",
     {
       fg: "#c0caf5",
     },
@@ -417,7 +417,7 @@ textRenderable.add(styledText);`,
   )
 
   const conclusionNode = TextNodeRenderable.fromString(
-    "\n\n🚀 This demonstrates the power of OpenTUI's flexible text rendering system, combining rich styling with dynamic layout capabilities! ✨🎨📝",
+    "\n\n🚀 This demonstrates the power of RomaTui's flexible text rendering system, combining rich styling with dynamic layout capabilities! ✨🎨📝",
     {
       fg: "#9ece6a",
       attributes: 1,

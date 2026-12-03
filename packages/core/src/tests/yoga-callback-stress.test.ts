@@ -20,7 +20,7 @@ describe("native Yoga callback routing stress", () => {
     const nodeCount = readPositiveIntegerEnv("OTUI_YOGA_CALLBACK_STRESS_NODES", 192)
     const iterations = readPositiveIntegerEnv("OTUI_YOGA_CALLBACK_STRESS_ITERATIONS", 64)
 
-    const root = Yoga.Node.createForOpenTUI()
+    const root = Yoga.Node.createForRomaTui()
     const nodes: YogaNode[] = []
     const calls = new Uint32Array(nodeCount)
     const lastWidthMode = new Uint32Array(nodeCount)
@@ -31,7 +31,7 @@ describe("native Yoga callback routing stress", () => {
     root.setAlignItems(Align.FlexStart)
 
     for (let index = 0; index < nodeCount; index++) {
-      const node = Yoga.Node.createForOpenTUI()
+      const node = Yoga.Node.createForRomaTui()
       const width = 1 + (index % 17)
       const height = 1 + (index % 5)
 
@@ -77,7 +77,7 @@ describe("native Yoga callback routing stress", () => {
 
   test("routes dirtied notifications per node through the shared callback", () => {
     const nodeCount = 16
-    const root = Yoga.Node.createForOpenTUI()
+    const root = Yoga.Node.createForRomaTui()
     const nodes: YogaNode[] = []
     const dirtiedCounts = new Uint32Array(nodeCount)
     let identityMismatch = false
@@ -87,7 +87,7 @@ describe("native Yoga callback routing stress", () => {
     root.setAlignItems(Align.FlexStart)
 
     for (let index = 0; index < nodeCount; index++) {
-      const node = Yoga.Node.createForOpenTUI()
+      const node = Yoga.Node.createForRomaTui()
       node.setMeasureFunc(() => ({ width: 1 + (index % 3), height: 1 }))
       node.setDirtiedFunc((dirtiedNode) => {
         dirtiedCounts[index]++

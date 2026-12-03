@@ -67,8 +67,8 @@ describe("TextBufferView", () => {
       const selected = view.getSelectedText()
       const selection = view.getSelection()
       const visible = view.lineInfo
-      const symbols = (resourceContext.renderLib as unknown as { opentui: { symbols: Record<string, () => number> } })
-        .opentui.symbols
+      const symbols = (resourceContext.renderLib as unknown as { romatui: { symbols: Record<string, () => number> } })
+        .romatui.symbols
       const getLines = spyOn(symbols, "ot_text_buffer_view_get_lines")
       const sources = view.getLineSources(9995, 3)
       // Native copies at most the requested rows (argument 5 is the row capacity), not the whole table.
@@ -431,8 +431,8 @@ describe("TextBufferView", () => {
 
     it("resets a selection once and skips resets of a clear view", () => {
       buffer.setStyledText(stringToStyledText("Hello World"))
-      const symbols = (resourceContext.renderLib as unknown as { opentui: { symbols: Record<string, () => number> } })
-        .opentui.symbols
+      const symbols = (resourceContext.renderLib as unknown as { romatui: { symbols: Record<string, () => number> } })
+        .romatui.symbols
       const select = spyOn(symbols, "ot_text_buffer_view_select")
       try {
         view.resetLocalSelection()

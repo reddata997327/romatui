@@ -6,7 +6,7 @@
     "module": "NodeNext",
     "moduleDetection": "force",
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@romatui/react",
     "allowJs": true,
 
     // NodeNext module resolution

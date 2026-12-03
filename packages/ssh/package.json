@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/ssh",
+  "name": "@romatui/ssh",
   "version": "0.9.12",
-  "description": "Serve OpenTUI apps over SSH",
+  "description": "Serve RomaTui apps over SSH",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opentui",
+    "url": "https://github.com/anomalyco/romatui",
     "directory": "packages/ssh"
   },
   "module": "src/index.ts",
@@ -20,7 +20,7 @@
   },
   "scripts": {
     "build": "bun scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/ssh",
+    "publish": "bun ../../scripts/npm-publish.ts publish @romatui/ssh",
     "test": "bun test",
     "test:dist": "bun scripts/dist-test.ts",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.example-react.json && tsc -p tsconfig.example-solid.json"
@@ -29,12 +29,12 @@
     "ssh2": "^1.16.0"
   },
   "peerDependencies": {
-    "@opentui/core": "workspace:*"
+    "@romatui/core": "workspace:*"
   },
   "devDependencies": {
-    "@opentui/core": "workspace:*",
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@romatui/core": "workspace:*",
+    "@romatui/react": "workspace:*",
+    "@romatui/solid": "workspace:*",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",

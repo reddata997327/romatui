@@ -15,9 +15,9 @@ import {
   CRTRollingBarEffect,
   type OptimizedBuffer,
   type KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { TextureUtils } from "@opentui/three"
+import { TextureUtils } from "@romatui/three"
 import {
   Scene as ThreeScene,
   Mesh as ThreeMesh,
@@ -29,9 +29,9 @@ import {
   BoxGeometry,
   AmbientLight,
 } from "three"
-import * as Filters from "@opentui/core"
-import { ThreeCliRenderer } from "@opentui/three"
-import * as Matrices from "@opentui/core"
+import * as Filters from "@romatui/core"
+import { ThreeCliRenderer } from "@romatui/three"
+import * as Matrices from "@romatui/core"
 
 // State management for the demo
 interface ShaderCubeDemoState {

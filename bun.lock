@@ -3,14 +3,14 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@opentui",
+      "name": "@romatui",
       "devDependencies": {
         "oxfmt": "0.41.0",
         "oxlint": "1.56.0",
       },
     },
     "packages/core": {
-      "name": "@opentui/core",
+      "name": "@romatui/core",
       "version": "0.9.12",
       "dependencies": {
         "bun-ffi-structs": "0.3.1",
@@ -18,7 +18,7 @@
         "string-width": "7.2.0",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@romatui/keymap": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "commander": "^13.1.0",
@@ -26,28 +26,28 @@
         "web-tree-sitter": "0.25.10",
       },
       "optionalDependencies": {
-        "@opentui/core-darwin-arm64": "0.9.12",
-        "@opentui/core-darwin-x64": "0.9.12",
-        "@opentui/core-linux-arm64": "0.9.12",
-        "@opentui/core-linux-arm64-musl": "0.9.12",
-        "@opentui/core-linux-x64": "0.9.12",
-        "@opentui/core-linux-x64-musl": "0.9.12",
-        "@opentui/core-win32-arm64": "0.9.12",
-        "@opentui/core-win32-x64": "0.9.12",
+        "@romatui/core-darwin-arm64": "0.9.12",
+        "@romatui/core-darwin-x64": "0.9.12",
+        "@romatui/core-linux-arm64": "0.9.12",
+        "@romatui/core-linux-arm64-musl": "0.9.12",
+        "@romatui/core-linux-x64": "0.9.12",
+        "@romatui/core-linux-x64-musl": "0.9.12",
+        "@romatui/core-win32-arm64": "0.9.12",
+        "@romatui/core-win32-x64": "0.9.12",
       },
       "peerDependencies": {
         "web-tree-sitter": "0.25.10",
       },
     },
     "packages/examples": {
-      "name": "@opentui/examples",
+      "name": "@romatui/examples",
       "version": "0.9.12",
       "dependencies": {
         "@dimforge/rapier2d-simd-compat": "^0.17.3",
-        "@opentui/core": "workspace:*",
-        "@opentui/keymap": "workspace:*",
-        "@opentui/qrcode": "workspace:*",
-        "@opentui/three": "workspace:*",
+        "@romatui/core": "workspace:*",
+        "@romatui/keymap": "workspace:*",
+        "@romatui/qrcode": "workspace:*",
+        "@romatui/three": "workspace:*",
         "bun-webgpu": "0.1.7",
         "fft.js": "^4.0.4",
         "planck": "^1.4.2",
@@ -62,14 +62,14 @@
       },
     },
     "packages/keymap": {
-      "name": "@opentui/keymap",
+      "name": "@romatui/keymap",
       "version": "0.9.12",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
       },
       "devDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@romatui/react": "workspace:*",
+        "@romatui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -78,53 +78,53 @@
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@romatui/react": "workspace:*",
+        "@romatui/solid": "workspace:*",
         "react": ">=19.2.0",
         "solid-js": "^1.9.12",
       },
       "optionalPeers": [
-        "@opentui/react",
-        "@opentui/solid",
+        "@romatui/react",
+        "@romatui/solid",
         "react",
         "solid-js",
       ],
     },
     "packages/native": {
-      "name": "@opentui/native",
+      "name": "@romatui/native",
       "version": "0.9.12",
     },
     "packages/qrcode": {
-      "name": "@opentui/qrcode",
+      "name": "@romatui/qrcode",
       "version": "0.9.12",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
       },
       "devDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@romatui/react": "workspace:*",
+        "@romatui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@romatui/react": "workspace:*",
+        "@romatui/solid": "workspace:*",
       },
       "optionalPeers": [
-        "@opentui/react",
-        "@opentui/solid",
+        "@romatui/react",
+        "@romatui/solid",
       ],
     },
     "packages/react": {
-      "name": "@opentui/react",
+      "name": "@romatui/react",
       "version": "0.9.12",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
         "react-reconciler": "^0.33.0",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@romatui/keymap": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -146,18 +146,18 @@
       ],
     },
     "packages/solid": {
-      "name": "@opentui/solid",
+      "name": "@romatui/solid",
       "version": "0.9.12",
       "dependencies": {
         "@babel/core": "7.29.7",
         "@babel/preset-typescript": "7.27.1",
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
         "babel-preset-solid": "1.9.16",
         "entities": "7.0.1",
         "s-js": "^0.4.9",
       },
       "devDependencies": {
-        "@opentui/keymap": "workspace:*",
+        "@romatui/keymap": "workspace:*",
         "@types/babel__core": "7.20.5",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
@@ -169,24 +169,24 @@
       },
     },
     "packages/solid/examples": {
-      "name": "@opentui/solid-examples",
+      "name": "@romatui/solid-examples",
       "dependencies": {
-        "@opentui/core": "workspace:*",
-        "@opentui/solid": "workspace:*",
-        "@opentui/three": "workspace:*",
+        "@romatui/core": "workspace:*",
+        "@romatui/solid": "workspace:*",
+        "@romatui/three": "workspace:*",
         "solid-js": "1.9.16",
       },
     },
     "packages/ssh": {
-      "name": "@opentui/ssh",
+      "name": "@romatui/ssh",
       "version": "0.9.12",
       "dependencies": {
         "ssh2": "^1.16.0",
       },
       "devDependencies": {
-        "@opentui/core": "workspace:*",
-        "@opentui/react": "workspace:*",
-        "@opentui/solid": "workspace:*",
+        "@romatui/core": "workspace:*",
+        "@romatui/react": "workspace:*",
+        "@romatui/solid": "workspace:*",
         "@types/bun": "1.4.1",
         "@types/node": "^24.0.0",
         "@types/react": "^19.2.0",
@@ -196,14 +196,14 @@
         "typescript": "^5",
       },
       "peerDependencies": {
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
       },
     },
     "packages/three": {
-      "name": "@opentui/three",
+      "name": "@romatui/three",
       "version": "0.9.12",
       "dependencies": {
-        "@opentui/core": "workspace:*",
+        "@romatui/core": "workspace:*",
         "jimp": "1.6.1",
         "three": "0.177.0",
       },
@@ -221,16 +221,16 @@
       },
     },
     "packages/web": {
-      "name": "@opentui/web",
+      "name": "@romatui/web",
       "version": "0.9.12",
       "dependencies": {
         "@astrojs/mdx": "^7.0.5",
-        "@opentui/core": "workspace:*",
-        "@opentui/keymap": "workspace:*",
+        "@romatui/core": "workspace:*",
+        "@romatui/keymap": "workspace:*",
         "astro": "^7.1.6",
       },
       "devDependencies": {
-        "@opentui/qrcode": "workspace:*",
+        "@romatui/qrcode": "workspace:*",
         "@types/bun": "1.4.1",
         "@xterm/addon-unicode11": "^0.8.0",
         "@xterm/headless": "^5.5.0",
@@ -537,27 +537,27 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.2", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || ^2.0.0-alpha.3", "@emnapi/runtime": "^1.7.1 || ^2.0.0-alpha.3" } }, "sha512-JfB4kuJQjaoHuCTseIINHtHWeJnvgEcxjwA5t/Y00ZgaOO1Crz3fjT/p8kT28zA/Caz7oiUMn3d6H2yOVCVwuw=="],
 
-    "@opentui/core": ["@opentui/core@workspace:packages/core"],
+    "@romatui/core": ["@romatui/core@workspace:packages/core"],
 
-    "@opentui/examples": ["@opentui/examples@workspace:packages/examples"],
+    "@romatui/examples": ["@romatui/examples@workspace:packages/examples"],
 
-    "@opentui/keymap": ["@opentui/keymap@workspace:packages/keymap"],
+    "@romatui/keymap": ["@romatui/keymap@workspace:packages/keymap"],
 
-    "@opentui/native": ["@opentui/native@workspace:packages/native"],
+    "@romatui/native": ["@romatui/native@workspace:packages/native"],
 
-    "@opentui/qrcode": ["@opentui/qrcode@workspace:packages/qrcode"],
+    "@romatui/qrcode": ["@romatui/qrcode@workspace:packages/qrcode"],
 
-    "@opentui/react": ["@opentui/react@workspace:packages/react"],
+    "@romatui/react": ["@romatui/react@workspace:packages/react"],
 
-    "@opentui/solid": ["@opentui/solid@workspace:packages/solid"],
+    "@romatui/solid": ["@romatui/solid@workspace:packages/solid"],
 
-    "@opentui/solid-examples": ["@opentui/solid-examples@workspace:packages/solid/examples"],
+    "@romatui/solid-examples": ["@romatui/solid-examples@workspace:packages/solid/examples"],
 
-    "@opentui/ssh": ["@opentui/ssh@workspace:packages/ssh"],
+    "@romatui/ssh": ["@romatui/ssh@workspace:packages/ssh"],
 
-    "@opentui/three": ["@opentui/three@workspace:packages/three"],
+    "@romatui/three": ["@romatui/three@workspace:packages/three"],
 
-    "@opentui/web": ["@opentui/web@workspace:packages/web"],
+    "@romatui/web": ["@romatui/web@workspace:packages/web"],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 

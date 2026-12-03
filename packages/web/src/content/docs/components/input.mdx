@@ -16,7 +16,7 @@ Focus the input to receive keyboard input.
 
 | Field           | Availability          |
 | --------------- | --------------------- |
-| Package         | `@opentui/core`       |
+| Package         | `@romatui/core`       |
 | Core renderable | `InputRenderable`     |
 | React           | `<input>` (automatic) |
 | Solid           | `<input>` (automatic) |
@@ -27,7 +27,7 @@ Focus the input to receive keyboard input.
 ### Renderable API
 
 ```typescript
-import { InputRenderable, InputRenderableEvents, createCliRenderer } from "@opentui/core"
+import { InputRenderable, InputRenderableEvents, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -89,7 +89,7 @@ The listener receives the current value. Other buffer methods, such as `setText(
 and `deleteRange()`, do not emit it:
 
 ```typescript
-import { InputRenderableEvents } from "@opentui/core"
+import { InputRenderableEvents } from "@romatui/core"
 
 input.on(InputRenderableEvents.INPUT, (value: string) => {
   console.log("Current value:", value)
@@ -153,7 +153,7 @@ input.value = "New value"
 pattern for real secrets.
 
 ```typescript
-import { BoxRenderable, InputRenderable, TextRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, InputRenderable, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const form = new BoxRenderable(renderer, {

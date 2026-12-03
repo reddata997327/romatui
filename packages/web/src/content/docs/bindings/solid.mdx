@@ -1,6 +1,6 @@
 ---
 title: Solid bindings
-description: Build terminal UIs with Solid and OpenTUI
+description: Build terminal UIs with Solid and RomaTui
 skill:
   entry: true
   intents: [solid, jsx, signals, hooks, keyboard, animation, testing]
@@ -8,11 +8,11 @@ skill:
 
 # Solid bindings
 
-Use Solid components and reactive primitives to build an OpenTUI application.
+Use Solid components and reactive primitives to build an RomaTui application.
 
 ## Requirements
 
-`@opentui/solid` supports Solid 1.x from `solid-js` 1.9.12 (`^1.9.12`). Use the latest 1.9.x release: releases
+`@romatui/solid` supports Solid 1.x from `solid-js` 1.9.12 (`^1.9.12`). Use the latest 1.9.x release: releases
 before 1.9.16 depend on a Seroval version with known security advisories. See
 [Runtime and platform support](/docs/getting-started/runtime-support) for the current runtime, operating system,
 architecture, and native renderer matrix.
@@ -20,7 +20,7 @@ architecture, and native renderer matrix.
 ## Installation
 
 ```bash
-bun install solid-js@^1.9 @opentui/solid
+bun install solid-js@^1.9 @romatui/solid
 ```
 
 ## Setup
@@ -33,7 +33,7 @@ Add JSX config to `tsconfig.json`:
 {
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@opentui/solid"
+    "jsxImportSource": "@romatui/solid"
   }
 }
 ```
@@ -43,7 +43,7 @@ Add JSX config to `tsconfig.json`:
 Add preload script to `bunfig.toml`:
 
 ```toml
-preload = ["@opentui/solid/preload"]
+preload = ["@romatui/solid/preload"]
 ```
 
 ### 3. Configure Node compilation
@@ -55,7 +55,7 @@ import ts from "@babel/preset-typescript"
 import solid from "babel-preset-solid"
 
 export default {
-  presets: [[solid, { moduleName: "@opentui/solid", generate: "universal" }], [ts]],
+  presets: [[solid, { moduleName: "@romatui/solid", generate: "universal" }], [ts]],
 }
 ```
 
@@ -67,7 +67,7 @@ x64.
 ### 4. Create the app
 
 ```tsx
-import { render } from "@opentui/solid"
+import { render } from "@romatui/solid"
 
 const App = () => <text>Hello, World!</text>
 
@@ -81,7 +81,7 @@ Run the app with `bun index.tsx`.
 Solid hosts that load TSX modules at runtime use this framework-specific import:
 
 ```ts
-import "@opentui/solid/runtime-plugin-support"
+import "@romatui/solid/runtime-plugin-support"
 ```
 
 See [Load plugins and modules at runtime](/docs/extend/runtime-plugins) for Bun setup, import order, module maps, and
@@ -100,7 +100,7 @@ registration requirements.
 Render a Solid component tree into a CLI renderer. Pass an existing `CliRenderer` or a `CliRendererConfig`.
 
 ```tsx
-import { render } from "@opentui/solid"
+import { render } from "@romatui/solid"
 
 const App = () => <text>Hello, Solid!</text>
 
@@ -124,7 +124,7 @@ Parameters:
 Create a test renderer for frame and interaction tests.
 
 ```tsx
-import { testRender } from "@opentui/solid"
+import { testRender } from "@romatui/solid"
 
 const App = () => <text>Ready</text>
 const testSetup = await testRender(() => <App />, { width: 40, height: 10 })
@@ -135,11 +135,11 @@ const testSetup = await testRender(() => <App />, { width: 40, height: 10 })
 Register custom renderables as JSX intrinsic elements.
 
 ```tsx
-import { BoxRenderable } from "@opentui/core"
-import { extend } from "@opentui/solid"
+import { BoxRenderable } from "@romatui/core"
+import { extend } from "@romatui/solid"
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     custom_box: typeof BoxRenderable
   }
 }
@@ -178,7 +178,7 @@ In [`split-footer`](/docs/core-concepts/renderer#choose-a-screen-mode) mode with
 Render a JSX node once and append it as a scrollback commit.
 
 ```tsx
-import { writeSolidToScrollback } from "@opentui/solid"
+import { writeSolidToScrollback } from "@romatui/solid"
 
 writeSolidToScrollback(renderer, () => <text fg="#8BD5CA">api responded in 12ms</text>)
 ```
@@ -188,7 +188,7 @@ writeSolidToScrollback(renderer, () => <text fg="#8BD5CA">api responded in 12ms<
 If you need to pass the same JSX rendering to multiple `writeToScrollback` calls (or hold onto the writer inside your own code), use the lower-level factory:
 
 ```tsx
-import { createScrollbackWriter } from "@opentui/solid"
+import { createScrollbackWriter } from "@romatui/solid"
 
 const writer = createScrollbackWriter(() => <text>logged at {new Date().toISOString()}</text>, { startOnNewLine: true })
 
@@ -215,10 +215,10 @@ The event hooks subscribe after mount and remove their listeners during Solid ow
 
 ### `useRenderer()`
 
-Access the OpenTUI renderer instance.
+Access the RomaTui renderer instance.
 
 ```tsx
-import { useRenderer } from "@opentui/solid"
+import { useRenderer } from "@romatui/solid"
 import { onMount } from "solid-js"
 
 const App = () => {
@@ -238,7 +238,7 @@ const App = () => {
 Subscribe to keyboard events.
 
 ```tsx
-import { useKeyboard, useRenderer } from "@opentui/solid"
+import { useKeyboard, useRenderer } from "@romatui/solid"
 
 const App = () => {
   const renderer = useRenderer()
@@ -285,7 +285,7 @@ const App = () => {
 Handle terminal resize events.
 
 ```tsx
-import { onResize } from "@opentui/solid"
+import { onResize } from "@romatui/solid"
 
 const App = () => {
   onResize((width, height) => {
@@ -301,7 +301,7 @@ const App = () => {
 Run side effects when the terminal window gains focus.
 
 ```tsx
-import { onFocus } from "@opentui/solid"
+import { onFocus } from "@romatui/solid"
 
 const App = () => {
   onFocus(() => {
@@ -317,7 +317,7 @@ const App = () => {
 Run side effects when the terminal window loses focus.
 
 ```tsx
-import { onBlur } from "@opentui/solid"
+import { onBlur } from "@romatui/solid"
 
 const App = () => {
   onBlur(() => {
@@ -335,7 +335,7 @@ These hooks listen for terminal focus-in/focus-out events when the terminal emul
 Get reactive terminal dimensions (returns a Solid signal).
 
 ```tsx
-import { useTerminalDimensions } from "@opentui/solid"
+import { useTerminalDimensions } from "@romatui/solid"
 
 const App = () => {
   const dimensions = useTerminalDimensions()
@@ -353,7 +353,7 @@ const App = () => {
 Subscribe to paste events.
 
 ```tsx
-import { usePaste } from "@opentui/solid"
+import { usePaste } from "@romatui/solid"
 
 const textDecoder = new TextDecoder()
 
@@ -371,7 +371,7 @@ const App = () => {
 Handle text selection events.
 
 ```tsx
-import { useSelectionHandler } from "@opentui/solid"
+import { useSelectionHandler } from "@romatui/solid"
 
 const App = () => {
   useSelectionHandler((selection) => {
@@ -388,7 +388,7 @@ const App = () => {
 it unless `autoplay` is `false`. Solid pauses and unregisters it during owner cleanup.
 
 ```tsx
-import { useTimeline } from "@opentui/solid"
+import { useTimeline } from "@romatui/solid"
 
 const App = () => {
   const timeline = useTimeline({ autoplay: false })
@@ -406,7 +406,7 @@ The hook reads its options during component setup. Read
 Render children into a different mount point. Use this for content such as modals and overlays.
 
 ```tsx
-import { Portal, useRenderer } from "@opentui/solid"
+import { Portal, useRenderer } from "@romatui/solid"
 
 const App = () => {
   const renderer = useRenderer()
@@ -427,7 +427,7 @@ const App = () => {
 Render arbitrary intrinsic elements or components dynamically.
 
 ```tsx
-import { Dynamic } from "@opentui/solid"
+import { Dynamic } from "@romatui/solid"
 import { createSignal } from "solid-js"
 
 const App = () => {
@@ -444,7 +444,7 @@ Destroying the test renderer disposes the Solid root and runs `onCleanup` callba
 
 ```tsx
 import { expect, test } from "bun:test"
-import { testRender } from "@opentui/solid"
+import { testRender } from "@romatui/solid"
 
 const App = () => <text>Ready</text>
 
@@ -466,7 +466,7 @@ Always destroy the renderer during test cleanup.
 ## Example: counter
 
 ```tsx
-import { render, useKeyboard, useRenderer } from "@opentui/solid"
+import { render, useKeyboard, useRenderer } from "@romatui/solid"
 import { createSignal } from "solid-js"
 
 const App = () => {
@@ -512,6 +512,6 @@ await render(App)
 - [Solid keymap integration](/docs/keymap/solid) connects application commands to Solid state.
 - [Package entry points](/docs/reference/package-entrypoints) lists the public Solid imports.
 - [Runtime and platform support](/docs/getting-started/runtime-support) gives the tested runtime matrix.
-- [Deploy an OpenTUI application](/docs/ship/deploy) helps you choose a distribution format.
+- [Deploy an RomaTui application](/docs/ship/deploy) helps you choose a distribution format.
 - [Standalone executables](/docs/reference/standalone-executables) gives the Bun and Node.js executable procedures.
 - [Troubleshooting](/docs/test-and-debug/troubleshooting) routes runtime, native loading, and terminal failures.

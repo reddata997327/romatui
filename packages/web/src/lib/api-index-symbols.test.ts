@@ -7,23 +7,23 @@ const source = `
 
 | Package entry point | Runtime | Canonical documentation |
 | --- | --- | --- |
-| \`@opentui/core\` | Bun | [Renderer](/docs/core-concepts/renderer) |
+| \`@romatui/core\` | Bun | [Renderer](/docs/core-concepts/renderer) |
 
-## \`@opentui/core\`
+## \`@romatui/core\`
 
 ### Renderer
 
 | Area | Symbols | Class | Canonical documentation |
 | --- | --- | --- | --- |
 | Renderer | \`CliRenderer\`, \`createCliRenderer()\` | Supported | [Renderer](/docs/core-concepts/renderer#setup) |
-| Leak | All runtime values from \`@opentui/react\` | Implementation | [Renderer](/docs/core-concepts/renderer) |
+| Leak | All runtime values from \`@romatui/react\` | Implementation | [Renderer](/docs/core-concepts/renderer) |
 | Union | \`A \\| B\` | Supported | [Types](/docs/types) |
 
-## Other \`@opentui/core\` entry points
+## Other \`@romatui/core\` entry points
 
 ### Testing
 
-\`@opentui/core/testing\` works in Bun and Node.js.
+\`@romatui/core/testing\` works in Bun and Node.js.
 
 | Area | Symbols | Class | Canonical documentation |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ const source = `
 
 ### Yoga
 
-\`@opentui/core/yoga\` works everywhere. See [Yoga API](/docs/reference/yoga).
+\`@romatui/core/yoga\` works everywhere. See [Yoga API](/docs/reference/yoga).
 
 | Purpose | Symbols | Class |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ const source = `
 
 | Package entry point | Symbols | Class | Canonical documentation |
 | --- | --- | --- | --- |
-| \`@opentui/core/runtime-plugin\` | \`createRuntimePlugin\` | Advanced | [Runtime modules](/docs/extend/runtime-plugins) |
+| \`@romatui/core/runtime-plugin\` | \`createRuntimePlugin\` | Advanced | [Runtime modules](/docs/extend/runtime-plugins) |
 
-## \`opentui.h\`
+## \`romatui.h\`
 
 The npm API and the C ABI are separate surfaces. See [C](/docs/native/c).
 
@@ -54,12 +54,12 @@ The npm API and the C ABI are separate surfaces. See [C](/docs/native/c).
 
 test("documented symbols take their module from the section or the row and their page from the row", () => {
   expect(documentedSymbols(source)).toEqual([
-    { module: "@opentui/core", name: "CliRenderer", page: "/docs/core-concepts/renderer" },
-    { module: "@opentui/core", name: "createCliRenderer", page: "/docs/core-concepts/renderer" },
-    { module: "@opentui/core/testing", name: "createTestRenderer", page: "/docs/core-concepts/testing" },
-    { module: "@opentui/core/yoga", name: "Node", page: "/docs/reference/yoga" },
-    { module: "@opentui/core/runtime-plugin", name: "createRuntimePlugin", page: "/docs/extend/runtime-plugins" },
-    { module: "opentui.h", name: "ot_context_create", page: "/docs/native/resources" },
-    { module: "opentui.h", name: "OT_OK", page: "/docs/native/resources" },
+    { module: "@romatui/core", name: "CliRenderer", page: "/docs/core-concepts/renderer" },
+    { module: "@romatui/core", name: "createCliRenderer", page: "/docs/core-concepts/renderer" },
+    { module: "@romatui/core/testing", name: "createTestRenderer", page: "/docs/core-concepts/testing" },
+    { module: "@romatui/core/yoga", name: "Node", page: "/docs/reference/yoga" },
+    { module: "@romatui/core/runtime-plugin", name: "createRuntimePlugin", page: "/docs/extend/runtime-plugins" },
+    { module: "romatui.h", name: "ot_context_create", page: "/docs/native/resources" },
+    { module: "romatui.h", name: "OT_OK", page: "/docs/native/resources" },
   ])
 })

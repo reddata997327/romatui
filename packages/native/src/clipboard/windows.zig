@@ -132,7 +132,7 @@ pub const Worker = struct {
         const owner_window = win32.CreateWindowExW(
             0,
             std.unicode.utf8ToUtf16LeStringLiteral("STATIC"),
-            std.unicode.utf8ToUtf16LeStringLiteral("OpenTUI Clipboard"),
+            std.unicode.utf8ToUtf16LeStringLiteral("RomaTui Clipboard"),
             0,
             0,
             0,

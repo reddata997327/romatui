@@ -205,7 +205,7 @@ test("public-key policy must have an admitting rule", () => {
 })
 
 test("authorizedKeys file must contain only valid keys and at least one key", () => {
-  const dir = mkdtempSync(join(tmpdir(), "opentui-ssh-authkeys-"))
+  const dir = mkdtempSync(join(tmpdir(), "romatui-ssh-authkeys-"))
   try {
     const invalid = join(dir, "invalid")
     writeFileSync(invalid, "not a key\n")

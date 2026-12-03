@@ -51,8 +51,8 @@ const BOTTLE_LIBRARIES = variants.map((variant) => ({
   dir: zigOutputName(variant),
   files:
     variant.platform === "win32"
-      ? ["opentui.dll", "opentui.pdb", "opentui.h", "opentui.lib"]
-      : [variant.platform === "darwin" ? "libopentui.dylib" : "libopentui.so", "opentui.h"],
+      ? ["romatui.dll", "romatui.pdb", "romatui.h", "romatui.lib"]
+      : [variant.platform === "darwin" ? "libromatui.dylib" : "libromatui.so", "romatui.h"],
   package: `core-${variantName(variant)}`,
   symbols: variantName(variant),
 }))
@@ -242,7 +242,7 @@ function stageFile(staged: string, files: Record<string, string>, relativePath: 
 
 function distributionSource(root: string, library: (typeof BOTTLE_LIBRARIES)[number], file: string): string {
   if (file.endsWith(".pdb")) return absolute(root, `${library.dir}/${file}`)
-  return join(coreDir, "node_modules", "@opentui", library.package, file)
+  return join(coreDir, "node_modules", "@romatui", library.package, file)
 }
 
 // Sources are [bottle path, file to copy] pairs. Root is replaced only after the staged copy verifies.
@@ -256,7 +256,7 @@ function writeBottle(
   assertZigVersion(zigVersion)
   const hash = hashNativeInputs(inputsRoot)
   const files: Record<string, string> = {}
-  const staged = mkdtempSync(join(tmpdir(), "opentui-native-bottle-"))
+  const staged = mkdtempSync(join(tmpdir(), "romatui-native-bottle-"))
   try {
     for (const [relativePath, source] of sources) stageFile(staged, files, relativePath, source)
     const manifest: BottleManifest = {
@@ -324,7 +324,7 @@ function installBottledSymbols(): void {
       commit: string
       preSigningSha256: string
     }
-    const binary = join(coreDir, "node_modules", "@opentui", library.package, manifest.binary)
+    const binary = join(coreDir, "node_modules", "@romatui", library.package, manifest.binary)
     if (!existsSync(binary)) throw new Error(`Missing installed binary for ${library.symbols}: ${manifest.binary}`)
     manifest.version = version
     manifest.commit = commit

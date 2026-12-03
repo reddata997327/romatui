@@ -5,7 +5,7 @@ import { tmpdir } from "node:os"
 import { basename, dirname, extname, join, resolve, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { resolveNativeLibraryPath } from "#opentui/runtime-assets"
+import { resolveNativeLibraryPath } from "#romatui/runtime-assets"
 import { resolveAssetPath } from "./assets.js"
 import { resolveBundledFilePath } from "./runtime.js"
 
@@ -27,8 +27,8 @@ afterEach(() => {
 
 describe("platform/runtime", () => {
   test("resolves configured assets from an absolute OTUI_ASSET_ROOT", () => {
-    const root = mkdtempSync(join(assetTestTmpdir, "opentui-assets-"))
-    const key = "@opentui/core/assets/markdown/highlights.scm"
+    const root = mkdtempSync(join(assetTestTmpdir, "romatui-assets-"))
+    const key = "@romatui/core/assets/markdown/highlights.scm"
     const source = join(root, key)
     temporaryDirectories.push(root)
     mkdirSync(resolve(source, ".."), { recursive: true })
@@ -41,7 +41,7 @@ describe("platform/runtime", () => {
   test("rejects relative OTUI_ASSET_ROOT values", () => {
     process.env.OTUI_ASSET_ROOT = "relative-assets"
 
-    expect(() => resolveAssetPath("@opentui/core/parser.worker.js", "/unused/fallback")).toThrow(
+    expect(() => resolveAssetPath("@romatui/core/parser.worker.js", "/unused/fallback")).toThrow(
       "OTUI_ASSET_ROOT must be an absolute directory",
     )
   })
@@ -49,19 +49,19 @@ describe("platform/runtime", () => {
   test("treats an empty OTUI_ASSET_ROOT as unset", () => {
     process.env.OTUI_ASSET_ROOT = ""
 
-    expect(resolveAssetPath("@opentui/core/parser.worker.js", "/package/parser.worker.js")).toBe(
+    expect(resolveAssetPath("@romatui/core/parser.worker.js", "/package/parser.worker.js")).toBe(
       "/package/parser.worker.js",
     )
   })
 
   test("reports a configured asset key and resolved missing path without falling back", () => {
-    const root = mkdtempSync(join(assetTestTmpdir, "opentui-assets-"))
+    const root = mkdtempSync(join(assetTestTmpdir, "romatui-assets-"))
     const key = "web-tree-sitter/tree-sitter.wasm"
     temporaryDirectories.push(root)
     process.env.OTUI_ASSET_ROOT = root
 
     expect(() => resolveAssetPath(key, "/existing/fallback")).toThrow(
-      `Missing OpenTUI asset ${JSON.stringify(key)} at ${JSON.stringify(join(root, key))}`,
+      `Missing RomaTui asset ${JSON.stringify(key)} at ${JSON.stringify(join(root, key))}`,
     )
   })
 
@@ -139,7 +139,7 @@ describe("platform/runtime", () => {
     expect(resolved).toBe(fileURLToPath(bundledUrl))
   })
 
-  test("loads the native library from setRenderLibPath, then OPENTUI_LIB_PATH, then the package", async () => {
+  test("loads the native library from setRenderLibPath, then ROMATUI_LIB_PATH, then the package", async () => {
     const testFile = fileURLToPath(import.meta.url)
     const workspaceRoot = resolve(
       testFile,
@@ -150,34 +150,34 @@ describe("platform/runtime", () => {
       : ["--permission", `--allow-fs-read=${workspaceRoot}`, "--allow-ffi", "--experimental-ffi", "--input-type=module"]
     // The child clears the variable after import: the error label must come from the import-time read.
     const child = `const zig = await import(${JSON.stringify(new URL(`../zig${extname(testFile)}`, import.meta.url).href)})
-      delete process.env.OPENTUI_LIB_PATH
+      delete process.env.ROMATUI_LIB_PATH
       if (process.env.EXPLICIT_LIB) zig.setRenderLibPath(process.env.EXPLICIT_LIB)
       try { zig.resolveRenderLib(); console.log("loaded") } catch (error) { console.log(error.message) }
       process.exit(0)`
     const packaged = await resolveNativeLibraryPath()
-    const missing = resolve(testFile, "../missing-libopentui.so")
-    // OTUI_ASSET_ROOT names a directory without the library, so only OPENTUI_LIB_PATH can make these rows load.
+    const missing = resolve(testFile, "../missing-libromatui.so")
+    // OTUI_ASSET_ROOT names a directory without the library, so only ROMATUI_LIB_PATH can make these rows load.
     const assetRoot = dirname(testFile)
     const rows: Array<[env: Record<string, string>, cwd: string | undefined, output: string[]]> = [
       [{}, undefined, ["loaded"]],
-      [{ OPENTUI_LIB_PATH: packaged, OTUI_ASSET_ROOT: assetRoot }, undefined, ["loaded"]],
-      [{ OPENTUI_LIB_PATH: basename(packaged), OTUI_ASSET_ROOT: assetRoot }, dirname(packaged), ["loaded"]],
-      [{ OPENTUI_LIB_PATH: missing }, undefined, ["does not exist", JSON.stringify(missing), "OPENTUI_LIB_PATH"]],
-      [{ OPENTUI_LIB_PATH: testFile }, undefined, ["Failed to initialize", "OPENTUI_LIB_PATH"]],
-      [{ OPENTUI_LIB_PATH: missing, EXPLICIT_LIB: packaged }, undefined, ["loaded"]],
-      [{ OPENTUI_LIB_PATH: packaged, EXPLICIT_LIB: testFile }, undefined, ["render library: ", testFile]],
+      [{ ROMATUI_LIB_PATH: packaged, OTUI_ASSET_ROOT: assetRoot }, undefined, ["loaded"]],
+      [{ ROMATUI_LIB_PATH: basename(packaged), OTUI_ASSET_ROOT: assetRoot }, dirname(packaged), ["loaded"]],
+      [{ ROMATUI_LIB_PATH: missing }, undefined, ["does not exist", JSON.stringify(missing), "ROMATUI_LIB_PATH"]],
+      [{ ROMATUI_LIB_PATH: testFile }, undefined, ["Failed to initialize", "ROMATUI_LIB_PATH"]],
+      [{ ROMATUI_LIB_PATH: missing, EXPLICIT_LIB: packaged }, undefined, ["loaded"]],
+      [{ ROMATUI_LIB_PATH: packaged, EXPLICIT_LIB: testFile }, undefined, ["render library: ", testFile]],
       [
-        { OPENTUI_LIB_PATH: packaged, OPENTUI_LIBC: "foo" },
+        { ROMATUI_LIB_PATH: packaged, ROMATUI_LIBC: "foo" },
         undefined,
-        [process.platform === "linux" ? "OPENTUI_LIBC must be" : "loaded"],
+        [process.platform === "linux" ? "ROMATUI_LIBC must be" : "loaded"],
       ],
     ]
     for (const [rowEnv, cwd, output] of rows) {
       const env = {
         ...process.env,
-        OPENTUI_LIB_PATH: "",
+        ROMATUI_LIB_PATH: "",
         OTUI_ASSET_ROOT: "",
-        OPENTUI_LIBC: "",
+        ROMATUI_LIBC: "",
         EXPLICIT_LIB: "",
         ...rowEnv,
       }

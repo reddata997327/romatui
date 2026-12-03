@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/solid-examples",
+  "name": "@romatui/solid-examples",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@opentui/core": "workspace:*",
-    "@opentui/three": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@romatui/core": "workspace:*",
+    "@romatui/three": "workspace:*",
+    "@romatui/solid": "workspace:*",
     "solid-js": "1.9.16"
   },
   "scripts": {

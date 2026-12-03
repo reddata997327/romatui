@@ -5,7 +5,7 @@ description: Create, mutate, reparent, and destroy imperative renderable tree no
 
 # Renderables
 
-A renderable is an imperative node in OpenTUI's retained tree. It holds children, event handlers, and native resources. Each visual renderable also has a native scene node that holds its layout and paint state.
+A renderable is an imperative node in RomaTui's retained tree. It holds children, event handlers, and native resources. Each visual renderable also has a native scene node that holds its layout and paint state.
 
 Retained means the same objects stay in the tree between frames. Change their properties instead of rebuilding them for each update.
 
@@ -14,7 +14,7 @@ Retained means the same objects stay in the tree between frames. Change their pr
 Create a renderable with a render context. A `CliRenderer` implements that context.
 
 ```typescript
-import { BoxRenderable, RGBA, TextRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, RGBA, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const foreground = RGBA.defaultForeground()

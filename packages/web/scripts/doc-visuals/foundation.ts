@@ -8,7 +8,7 @@ import {
   italic,
   t,
   underline,
-} from "@opentui/core"
+} from "@romatui/core"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()
@@ -89,7 +89,7 @@ export const foundationVisuals: DocVisualFixture[] = [
   {
     id: "color-palette",
     label:
-      "OpenTUI's 256-color fallback palette: 16 terminal colors, six red-level slices of the RGB cube, and 24 grays. Blue increases rightward and green downward within each slice.",
+      "RomaTui's 256-color fallback palette: 16 terminal colors, six red-level slices of the RGB cube, and 24 grays. Blue increases rightward and green downward within each slice.",
     width: 38,
     height: 22,
     render({ renderer }) {

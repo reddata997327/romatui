@@ -760,7 +760,7 @@ test "renderer preserves wide grapheme when continuation and next cell colors ma
     var pools = TestPools.init(std.testing.allocator);
     defer pools.deinit();
 
-    // OpenTUI text and the host (Ghostty) agree on Unicode 17 widths: U+1F6D9 is unassigned there, and
+    // RomaTui text and the host (Ghostty) agree on Unicode 17 widths: U+1F6D9 is unassigned there, and
     // a consonant after U+1CF5 starts its own cell.
     for ([_][]const u8{ "✅ X", "\u{1F6D9} X", "\u{1CF5}\u{0915} X" }) |text| {
         var test_renderer = try TestRenderer.create(std.testing.allocator, 6, 1, &pools.graphemes, &pools.links);

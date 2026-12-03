@@ -48,8 +48,8 @@ Reuse the box and label from the native example.
 This time, the box's Core `renderAfter` hook changes the label from `Hello` to `Ready`:
 
 ```typescript example=hook
-import { BoxRenderable, TextRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, TextRenderable } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 
 const { renderer, renderOnce, captureCharFrame } = await createTestRenderer({ width: 12, height: 3 })
 
@@ -210,7 +210,7 @@ Destroying a resource removes its event subscriptions. Destroying the Context re
 For standalone work, `ResourceContext` owns resources without a renderer or terminal Session:
 
 ```typescript example=resource
-import { OptimizedBuffer, ResourceContext, RGBA } from "@opentui/core"
+import { OptimizedBuffer, ResourceContext, RGBA } from "@romatui/core"
 
 const owner = new ResourceContext({ objectCapacity: 4, renderCellsMax: 5 })
 try {
@@ -290,7 +290,7 @@ For renderer shutdown, call `renderer.destroy()` and await `renderer.closed`.
 Read [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for transport and failure handling.
 
 The [Rendering pipeline](/docs/core-concepts/rendering-pipeline) follows the full Core frame, including images, resizing, and diagnostic capture.
-There is one rendering implementation: native scene traversal. Earlier OpenTUI versions also used native Yoga, cell drawing, and encoding, but JavaScript directed traversal.
+There is one rendering implementation: native scene traversal. Earlier RomaTui versions also used native Yoga, cell drawing, and encoding, but JavaScript directed traversal.
 That earlier traversal is not a selectable backend.
 
 To call the native library directly, choose the [C](/docs/native/c) or [Zig](/docs/native/zig) guide.

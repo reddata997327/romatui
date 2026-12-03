@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@opentui/solid-external-plugin-example",
+      "name": "@romatui/solid-external-plugin-example",
       "dependencies": {
         "bun-webgpu": "0.1.7",
         "jimp": "1.6.1",

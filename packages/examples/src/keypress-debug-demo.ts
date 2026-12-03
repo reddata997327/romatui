@@ -8,10 +8,10 @@ import {
   type KeyEvent,
   type PasteEvent,
   decodePasteBytes,
-} from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
+} from "@romatui/core"
+import { ScrollBoxRenderable } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { env, registerEnvVar } from "@opentui/core"
+import { env, registerEnvVar } from "@romatui/core"
 import { writeFile } from "node:fs/promises"
 
 registerEnvVar({

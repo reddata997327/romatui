@@ -6,7 +6,7 @@ import {
   createCliRenderer,
   EmbeddedTerminalRenderable,
   TextRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let container: BoxRenderable | null = null

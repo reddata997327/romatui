@@ -150,7 +150,7 @@ function withoutPngChunk(png: Uint8Array, removedType: string): Uint8Array {
 }
 
 function withIccProfile(png: Uint8Array, profile: Uint8Array): Uint8Array {
-  const name = new TextEncoder().encode("OpenTUI test")
+  const name = new TextEncoder().encode("RomaTui test")
   const compressed = deflateSync(profile)
   const payload = new Uint8Array(name.length + compressed.length + 2)
   payload.set(name)
@@ -1068,7 +1068,7 @@ describe("NativeImage", () => {
   })
 
   test("rejects oversized local files before reading their contents", async () => {
-    const directory = await mkdtemp(join(process.env.OTUI_IMAGE_TEST_TMPDIR ?? tmpdir(), "opentui-image-limit-"))
+    const directory = await mkdtemp(join(process.env.OTUI_IMAGE_TEST_TMPDIR ?? tmpdir(), "romatui-image-limit-"))
     const path = join(directory, "oversized.png")
     const file = await open(path, "w")
     try {
@@ -1125,7 +1125,7 @@ describe("NativeImage", () => {
     }
 
     try {
-      await NativeImage.load("Z:\\opentui-definitely-missing-image.png")
+      await NativeImage.load("Z:\\romatui-definitely-missing-image.png")
       throw new Error("expected load to fail")
     } catch (error) {
       expect(error).toBeInstanceOf(ImageLoadError)

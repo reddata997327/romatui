@@ -1,12 +1,12 @@
 // Reads which documentation page documents each exported symbol from the tables in reference/api-index.mdx. A
-// "## `@opentui/<package>`" or "## `opentui.h`" heading names the module of the rows below it. Under a "###"
-// heading, a paragraph that starts with a module name, such as "`@opentui/core/testing` works in Bun", names it
+// "## `@romatui/<package>`" or "## `romatui.h`" heading names the module of the rows below it. Under a "###"
+// heading, a paragraph that starts with a module name, such as "`@romatui/core/testing` works in Bun", names it
 // instead, and its first /docs link is the page of rows without one. A "Package entry point" column names the row's
 // module. The site uses the result to link API reference entries to guides and to list API changes on the pages that
 // document them.
 
 export interface DocumentedSymbol {
-  /** Module specifier, such as @opentui/core or @opentui/core/testing, or opentui.h. */
+  /** Module specifier, such as @romatui/core or @romatui/core/testing, or romatui.h. */
   module: string
   /** Exported name. */
   name: string
@@ -16,7 +16,7 @@ export interface DocumentedSymbol {
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 // A module name in backticks: an npm specifier or the C ABI's header.
-const MODULE = /`(@opentui\/[^`]+|opentui\.h)`/
+const MODULE = /`(@romatui\/[^`]+|romatui\.h)`/
 const LEADING_MODULE = new RegExp(`^${MODULE.source}`)
 
 export function documentedSymbols(source: string): DocumentedSymbol[] {

@@ -13,8 +13,8 @@ import {
   type CliRenderer,
   type RenderContext,
   BoxRenderable,
-} from "@opentui/core"
-import { VignetteEffect } from "@opentui/core"
+} from "@romatui/core"
+import { VignetteEffect } from "@romatui/core"
 
 type FullUnicodeDemoState = {
   keyHandler: (key: KeyEvent) => void

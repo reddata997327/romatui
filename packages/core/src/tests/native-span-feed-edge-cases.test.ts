@@ -131,7 +131,7 @@ test("streamWrite accepts empty JS-owned byte slices", () => {
 test("streamWrite rejects null pointers for non-zero writes without trapping", () => {
   const stream = NativeSpanFeed.create({ chunkSize: 64, initialChunks: 1 })
 
-  const rawStatus = (lib as any).opentui.symbols.streamWrite(stream.streamPtr, null, 1)
+  const rawStatus = (lib as any).romatui.symbols.streamWrite(stream.streamPtr, null, 1)
 
   expect(rawStatus).toBe(-3)
 

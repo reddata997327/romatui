@@ -8,9 +8,9 @@ import {
   TextRenderable,
   createCoreSlotRegistry,
   registerCorePlugin,
-} from "@opentui/core"
-import type { TestRendererSetup } from "@opentui/core/testing"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+} from "@romatui/core"
+import type { TestRendererSetup } from "@romatui/core/testing"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

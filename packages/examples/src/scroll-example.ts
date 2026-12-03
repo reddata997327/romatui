@@ -11,8 +11,8 @@ import {
   underline,
   italic,
   type KeyEvent,
-} from "@opentui/core"
-import { ScrollBoxRenderable } from "@opentui/core"
+} from "@romatui/core"
+import { ScrollBoxRenderable } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let scrollBox: ScrollBoxRenderable | null = null

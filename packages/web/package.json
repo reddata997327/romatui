@@ -1,5 +1,5 @@
 {
-  "name": "@opentui/web",
+  "name": "@romatui/web",
   "version": "0.9.12",
   "private": true,
   "type": "module",
@@ -37,12 +37,12 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",
-    "@opentui/core": "workspace:*",
-    "@opentui/keymap": "workspace:*",
+    "@romatui/core": "workspace:*",
+    "@romatui/keymap": "workspace:*",
     "astro": "^7.1.6"
   },
   "devDependencies": {
-    "@opentui/qrcode": "workspace:*",
+    "@romatui/qrcode": "workspace:*",
     "@types/bun": "1.4.1",
     "@xterm/addon-unicode11": "^0.8.0",
     "@xterm/headless": "^5.5.0",

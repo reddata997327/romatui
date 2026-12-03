@@ -1,6 +1,6 @@
 ---
 title: Three.js WebGPU
-description: Render Three.js WebGPU scenes into OpenTUI buffers
+description: Render Three.js WebGPU scenes into RomaTui buffers
 skill:
   entry: true
   intents: [three, threejs, webgpu, 3d, sprites, physics]
@@ -8,11 +8,11 @@ skill:
 
 # Three.js WebGPU
 
-`@opentui/three` connects Three.js's WebGPU renderer to OpenTUI buffers. Use `ThreeRenderable` to place a scene inside the normal renderable tree, or use `ThreeCliRenderer` directly when the scene should draw into a buffer you manage.
+`@romatui/three` connects Three.js's WebGPU renderer to RomaTui buffers. Use `ThreeRenderable` to place a scene inside the normal renderable tree, or use `ThreeCliRenderer` directly when the scene should draw into a buffer you manage.
 
 ## Requirements
 
-`@opentui/three` requires Bun >=1.3.14. It does not support Node.js.
+`@romatui/three` requires Bun >=1.3.14. It does not support Node.js.
 
 The package pins Three.js 0.177.0. Its manifest lists `bun-webgpu` 0.1.7, `@dimforge/rapier2d-simd-compat`, and `planck`
 as optional dependencies. The package root imports all three through its renderer and physics exports. All three
@@ -20,7 +20,7 @@ dependencies must resolve even when an application does not use physics. A norma
 module does not load when the installation omits optional dependencies.
 
 ```bash
-bun add @opentui/three
+bun add @romatui/three
 ```
 
 The packaged `bun-webgpu` 0.1.7 binaries support macOS x64 and arm64, Linux x64, and Windows x64. Core also publishes
@@ -32,18 +32,18 @@ matrix.
 
 The package exports only:
 
-- `@opentui/three`
-- `@opentui/three/runtime-modules`
+- `@romatui/three`
+- `@romatui/three/runtime-modules`
 
-It does not expose React or Solid component subpaths. `ThreeRenderable` is the OpenTUI integration surface.
+It does not expose React or Solid component subpaths. `ThreeRenderable` is the RomaTui integration surface.
 
 ## `ThreeRenderable`
 
 This example follows the package's rotating-cube examples while using the `THREE` namespace re-export:
 
 ```typescript
-import { RGBA, createCliRenderer } from "@opentui/core"
-import { THREE, ThreeRenderable } from "@opentui/three"
+import { RGBA, createCliRenderer } from "@romatui/core"
+import { THREE, ThreeRenderable } from "@romatui/three"
 
 const renderer = await createCliRenderer({ targetFps: 60 })
 renderer.start()
@@ -140,8 +140,8 @@ cleanup. Avoid rapid view churn, and do not destroy a direct engine until its `i
 Use `ThreeCliRenderer` directly when you need to choose the destination `OptimizedBuffer` on every frame:
 
 ```typescript
-import { FrameBufferRenderable, RGBA } from "@opentui/core"
-import { THREE, ThreeCliRenderer } from "@opentui/three"
+import { FrameBufferRenderable, RGBA } from "@romatui/core"
+import { THREE, ThreeCliRenderer } from "@romatui/three"
 
 const target = new FrameBufferRenderable(renderer, {
   id: "three-target",
@@ -274,7 +274,7 @@ The regular explosion default is a 5x5 grid lasting 2000 ms with strength 5, gra
 - Both dependencies are optional in the package manifest but effective root-import requirements. See
   [Requirements](#requirements).
 
-The shared `PhysicsWorld`, `PhysicsRigidBody`, and descriptor interfaces live in an internal module and are not re-exported from `@opentui/three`. Do not rely on importing those interface names from the package root.
+The shared `PhysicsWorld`, `PhysicsRigidBody`, and descriptor interfaces live in an internal module and are not re-exported from `@romatui/three`. Do not rely on importing those interface names from the package root.
 
 ### Low-level canvas and Three namespace
 
@@ -283,7 +283,7 @@ exports `SuperSampleAlgorithm` and `THREE`. The `THREE` namespace contains the i
 
 ## Runtime-loaded modules
 
-The `@opentui/three/runtime-modules` map contains only `@opentui/three`. It does not map `three`, `three/webgpu`, or
+The `@romatui/three/runtime-modules` map contains only `@romatui/three`. It does not map `three`, `three/webgpu`, or
 `three/tsl`. See [Load plugins and modules at runtime](/docs/extend/runtime-plugins) to add this map to a Bun host.
 
 ## Public export groups

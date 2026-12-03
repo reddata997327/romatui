@@ -16,7 +16,7 @@ import { REPO_ROOT } from "./repo-root"
 
 // The API data that documentation pages show, like pkg.go.dev's "added in" labels and its per-version changes:
 // the release channel shows the API of its release; the main-branch channel shows the API of the source, which
-// scripts/build-site.ts extracts into the file that OPENTUI_API_CURRENT names, with unreleased changes.
+// scripts/build-site.ts extracts into the file that ROMATUI_API_CURRENT names, with unreleased changes.
 
 /** Version label of API features that no release has. */
 export const UNRELEASED = "unreleased"
@@ -48,9 +48,9 @@ export function channelApi(
   channel: DocsChannel,
   env: Record<string, string | undefined> = process.env,
 ): Promise<ChannelApi | undefined> {
-  const key = `${channel.id} ${channel.release} ${env.OPENTUI_API_CURRENT ?? ""}`
+  const key = `${channel.id} ${channel.release} ${env.ROMATUI_API_CURRENT ?? ""}`
   let api = cache.get(key)
-  if (!api) cache.set(key, (api = loadChannelApi(channel, env.OPENTUI_API_CURRENT)))
+  if (!api) cache.set(key, (api = loadChannelApi(channel, env.ROMATUI_API_CURRENT)))
   return api
 }
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 6" width="270" height="60" shape-rendering="crispEdges" role="img">
-  <title>OpenTUI logo in spectrum colors</title>
+  <title>RomaTui logo in spectrum colors</title>
   <defs>
     <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="1" y1="0" x2="26" y2="0">
       <stop offset="0" stop-color="#ff6b6b" />

@@ -16,9 +16,9 @@ describe("react runtime plugin support", () => {
     expect(result.exitCode).toBe(0)
     expect(stdout).toContain("core=true")
     expect(stdout).toContain("coreTesting=true")
-    expect(stdout).toContain("opentuiReact=true")
-    expect(stdout).toContain("opentuiReactJsx=true")
-    expect(stdout).toContain("opentuiReactJsxDev=true")
+    expect(stdout).toContain("romatuiReact=true")
+    expect(stdout).toContain("romatuiReactJsx=true")
+    expect(stdout).toContain("romatuiReactJsxDev=true")
     expect(stdout).toContain("react=true")
     expect(stdout).toContain("reactJsx=true")
     expect(stdout).toContain("reactJsxDev=true")
@@ -40,7 +40,7 @@ describe("react runtime plugin support", () => {
     expect(stdout).toContain("hostReconciler=true")
     expect(stdout).toContain("second=false")
     expect(stdout).toContain(
-      "mismatch=OpenTUI React runtime plugin support is already installed with different preserve options.",
+      "mismatch=RomaTui React runtime plugin support is already installed with different preserve options.",
     )
     expect(stdout).toContain("extra=ok")
     expect(stdout).toContain("preserved=host")
@@ -60,8 +60,8 @@ describe("react runtime plugin support", () => {
 
     expect(result.exitCode).toBe(0)
     expect(stdout).toContain(
-      "OpenTUI React runtime plugin support is already installed without runtime-plugin-support-extra",
+      "RomaTui React runtime plugin support is already installed without runtime-plugin-support-extra",
     )
-    expect(stdout).toContain("@opentui/react/runtime-plugin-support/configure")
+    expect(stdout).toContain("@romatui/react/runtime-plugin-support/configure")
   })
 })

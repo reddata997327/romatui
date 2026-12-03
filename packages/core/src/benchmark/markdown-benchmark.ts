@@ -1598,7 +1598,7 @@ function writeLine(line: string): void {
 }
 
 async function runSpawnedScenarios(plans: ScenarioPlan[]): Promise<void> {
-  const tempDir = await mkdtemp(path.join(tmpdir(), "opentui-markdown-bench-"))
+  const tempDir = await mkdtemp(path.join(tmpdir(), "romatui-markdown-bench-"))
   const scenarioLines: string[] = []
   const results: ScenarioResult[] = []
 

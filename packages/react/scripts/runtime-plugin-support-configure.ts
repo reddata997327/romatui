@@ -1,17 +1,17 @@
 import { plugin as registerBunPlugin } from "bun"
-import * as coreRuntime from "@opentui/core"
+import * as coreRuntime from "@romatui/core"
 import {
   createRuntimePlugin,
   type RuntimeModuleEntry,
   type RuntimePluginRewriteOptions,
   type RuntimeSpecifierPreserve,
-} from "@opentui/core/runtime-plugin"
+} from "@romatui/core/runtime-plugin"
 import * as reactRuntime from "react"
 import * as reactJsxRuntime from "react/jsx-runtime"
 import * as reactJsxDevRuntime from "react/jsx-dev-runtime"
-import * as opentuiReactRuntime from "../index.js"
+import * as romatuiReactRuntime from "../index.js"
 
-const runtimePluginSupportInstalledKey = "__opentuiReactRuntimePluginSupportInstalled__"
+const runtimePluginSupportInstalledKey = "__romatuiReactRuntimePluginSupportInstalled__"
 
 export interface ReactRuntimePluginSupportOptions {
   additional?: Record<string, RuntimeModuleEntry>
@@ -34,9 +34,9 @@ type RuntimePluginSupportState = typeof globalThis & {
 }
 
 const defaultRuntimeModules: Record<string, RuntimeModuleEntry> = {
-  "@opentui/react": opentuiReactRuntime as Record<string, unknown>,
-  "@opentui/react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
-  "@opentui/react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
+  "@romatui/react": romatuiReactRuntime as Record<string, unknown>,
+  "@romatui/react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
+  "@romatui/react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
   react: reactRuntime as Record<string, unknown>,
   "react/jsx-runtime": reactJsxRuntime as Record<string, unknown>,
   "react/jsx-dev-runtime": reactJsxDevRuntime as Record<string, unknown>,
@@ -70,21 +70,21 @@ function assertCompatibleInstall(
   for (const specifier of Object.keys(modules)) {
     if (!install.specifiers.has(specifier)) {
       throw new Error(
-        `OpenTUI React runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @opentui/react/runtime-plugin-support/configure before importing @opentui/react/runtime-plugin-support.`,
+        `RomaTui React runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @romatui/react/runtime-plugin-support/configure before importing @romatui/react/runtime-plugin-support.`,
       )
     }
   }
 
   if (options?.core && options.core !== install.core) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with a different core runtime module.")
+    throw new Error("RomaTui React runtime plugin support is already installed with a different core runtime module.")
   }
 
   if (options?.preserve && normalizePreserveKey(options.preserve) !== install.preserveKey) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with different preserve options.")
+    throw new Error("RomaTui React runtime plugin support is already installed with different preserve options.")
   }
 
   if (options?.rewrite && normalizeRewriteKey(options.rewrite) !== install.rewriteKey) {
-    throw new Error("OpenTUI React runtime plugin support is already installed with different rewrite options.")
+    throw new Error("RomaTui React runtime plugin support is already installed with different rewrite options.")
   }
 }
 

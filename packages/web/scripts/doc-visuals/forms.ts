@@ -6,7 +6,7 @@ import {
   TabSelectRenderable,
   TextareaRenderable,
   TextRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

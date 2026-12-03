@@ -1,6 +1,6 @@
 ---
 title: Load plugins and modules at runtime
-description: Configure Bun to load trusted external modules against the host application's OpenTUI runtime instances
+description: Configure Bun to load trusted external modules against the host application's RomaTui runtime instances
 skill:
   entry: true
   intents: [runtime-plugins, dynamic-import, external-modules, bun-plugin, module-maps, plugin-loading]
@@ -19,14 +19,14 @@ Do not install a framework installer and the Core installer in the same process.
 
 | Host  | Side-effect installer                   | Configurable installer                            |
 | ----- | --------------------------------------- | ------------------------------------------------- |
-| Core  | `@opentui/core/runtime-plugin-support`  | `@opentui/core/runtime-plugin-support/configure`  |
-| React | `@opentui/react/runtime-plugin-support` | `@opentui/react/runtime-plugin-support/configure` |
-| Solid | `@opentui/solid/runtime-plugin-support` | `@opentui/solid/runtime-plugin-support/configure` |
+| Core  | `@romatui/core/runtime-plugin-support`  | `@romatui/core/runtime-plugin-support/configure`  |
+| React | `@romatui/react/runtime-plugin-support` | `@romatui/react/runtime-plugin-support/configure` |
+| Solid | `@romatui/solid/runtime-plugin-support` | `@romatui/solid/runtime-plugin-support/configure` |
 
 Use the side-effect installer only when the default map is complete:
 
 ```typescript
-import "@opentui/react/runtime-plugin-support"
+import "@romatui/react/runtime-plugin-support"
 
 const loaded = await import(pluginUrl)
 ```
@@ -46,15 +46,15 @@ Use this order:
 5. Register the validated plugin with its slot registry.
 
 This Core host exposes Keymap and Three.js to a plugin. Run it with Bun and install both packages in the host.
-`@opentui/three` also needs `bun-webgpu` 0.1.7 at runtime. The application expects the module to export
+`@romatui/three` also needs `bun-webgpu` 0.1.7 at runtime. The application expects the module to export
 `createPlugin()`.
 
 ```typescript
 import { pathToFileURL } from "node:url"
-import { runtimeModules as keymapRuntimeModules } from "@opentui/keymap/runtime-modules"
-import { runtimeModules as threeRuntimeModules } from "@opentui/three/runtime-modules"
-import { createCliRenderer, createCoreSlotRegistry, registerCorePlugin, type CorePlugin } from "@opentui/core"
-import { ensureRuntimePluginSupport } from "@opentui/core/runtime-plugin-support/configure"
+import { runtimeModules as keymapRuntimeModules } from "@romatui/keymap/runtime-modules"
+import { runtimeModules as threeRuntimeModules } from "@romatui/three/runtime-modules"
+import { createCliRenderer, createCoreSlotRegistry, registerCorePlugin, type CorePlugin } from "@romatui/core"
+import { ensureRuntimePluginSupport } from "@romatui/core/runtime-plugin-support/configure"
 
 const context = { appName: "host" }
 type AppPlugin = CorePlugin<"statusbar", typeof context, { label: string }>
@@ -119,7 +119,7 @@ Use `createRuntimePlugin()` when you own an installer or need to compose Bun plu
 
 ```typescript
 import { plugin } from "bun"
-import { createRuntimePlugin } from "@opentui/core/runtime-plugin"
+import { createRuntimePlugin } from "@romatui/core/runtime-plugin"
 
 plugin(
   createRuntimePlugin({
@@ -156,28 +156,28 @@ interface RuntimePluginSupportOptions {
 ```
 
 An entry is an export object or a zero-argument synchronous or asynchronous loader. Use a loader to defer an optional
-framework import. The `core` field replaces the host object mapped to `@opentui/core`.
+framework import. The `core` field replaces the host object mapped to `@romatui/core`.
 
 Use `preserve` to keep matching bare specifiers untouched when the host registers them through `build.module()`. Pass an
 array or set of exact specifiers, or a predicate. Specifiers in `core` and `additional` still map to
-`opentui:runtime-module:*` before `preserve` is checked.
+`romatui:runtime-module:*` before `preserve` is checked.
 
 Both rewrite options apply to files under `node_modules`. `nodeModulesRuntimeSpecifiers` defaults to `true`.
 `nodeModulesBareSpecifiers` defaults to `false`.
 
 ## Default module maps
 
-Every installer maps `@opentui/core` and `@opentui/core/testing`. The testing entry uses an asynchronous loader.
+Every installer maps `@romatui/core` and `@romatui/core/testing`. The testing entry uses an asynchronous loader.
 
 | Installer or map                  | Additional exact specifiers                                                                                                                                                                                                                  |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| React installer                   | `@opentui/react`, `@opentui/react/jsx-runtime`, `@opentui/react/jsx-dev-runtime`, `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`                                                                                                      |
-| Solid installer                   | `@opentui/solid`, `@opentui/solid/components`, `@opentui/solid/jsx-runtime`, `@opentui/solid/jsx-dev-runtime`, `solid-js`, `solid-js/store`                                                                                                  |
-| `@opentui/three/runtime-modules`  | `@opentui/three`                                                                                                                                                                                                                             |
-| `@opentui/keymap/runtime-modules` | `@opentui/keymap`, `@opentui/keymap/extras`, `@opentui/keymap/extras/graph`, `@opentui/keymap/addons`, `@opentui/keymap/addons/opentui`, `@opentui/keymap/html`, `@opentui/keymap/opentui`, `@opentui/keymap/react`, `@opentui/keymap/solid` |
+| React installer                   | `@romatui/react`, `@romatui/react/jsx-runtime`, `@romatui/react/jsx-dev-runtime`, `react`, `react/jsx-runtime`, `react/jsx-dev-runtime`                                                                                                      |
+| Solid installer                   | `@romatui/solid`, `@romatui/solid/components`, `@romatui/solid/jsx-runtime`, `@romatui/solid/jsx-dev-runtime`, `solid-js`, `solid-js/store`                                                                                                  |
+| `@romatui/three/runtime-modules`  | `@romatui/three`                                                                                                                                                                                                                             |
+| `@romatui/keymap/runtime-modules` | `@romatui/keymap`, `@romatui/keymap/extras`, `@romatui/keymap/extras/graph`, `@romatui/keymap/addons`, `@romatui/keymap/addons/romatui`, `@romatui/keymap/html`, `@romatui/keymap/romatui`, `@romatui/keymap/react`, `@romatui/keymap/solid` |
 
-The Keymap React and Solid entries use lazy loaders. The Keymap map omits `@opentui/keymap/testing` and
-`@opentui/keymap/runtime-modules`.
+The Keymap React and Solid entries use lazy loaders. The Keymap map omits `@romatui/keymap/testing` and
+`@romatui/keymap/runtime-modules`.
 
 The Three.js map does not map `three`, `three/webgpu`, or `three/tsl`. A plugin that imports those specifiers needs its
 own deployable dependency or an explicit host map.
@@ -205,7 +205,7 @@ installers. Choose one installer to avoid competing maps for the same singleton 
 ## Rewriting behavior
 
 The plugin gives each mapped specifier an encoded virtual ID such as
-`opentui:runtime-module:%40opentui%2Fcore`. Bun resolves that ID to the host export object.
+`romatui:runtime-module:%40romatui%2Fcore`. Bun resolves that ID to the host export object.
 
 For source outside `node_modules`, the rewrite loader accepts these extensions:
 
@@ -243,13 +243,13 @@ Runtime module support lets a Bun executable load external files. It cannot embe
 did not know about.
 
 Deploy each plugin file as a sidecar. Also deploy dependencies that are not mapped to host modules. Read
-[Deploy an OpenTUI application](/docs/ship/deploy) and
+[Deploy an RomaTui application](/docs/ship/deploy) and
 [Standalone executables](/docs/reference/standalone-executables) before compiling the host.
 
 ## Nested slots
 
 The slot registry gives each slot one flat name. When plugins add content inside other content, such as
-`prompt.footer` and `prompt.footer.status`, use a `SlotTree` from `@opentui/core` instead. The registry does not change
+`prompt.footer` and `prompt.footer.status`, use a `SlotTree` from `@romatui/core` instead. The registry does not change
 and shares nothing with the tree.
 
 A slot path is names joined by dots. A path contains every path that extends it at a dot: `prompt.footer` contains
@@ -289,9 +289,9 @@ A failure calls the tree's `onError` with `phase: "render"` and shows the placeh
 `phase: "placeholder"`. Slot inputs are objects, and a claim reads the slot's current input.
 
 ```tsx
-import { SlotTree } from "@opentui/core"
-import { createTreeSlot } from "@opentui/solid"
-import type { JSX } from "@opentui/solid"
+import { SlotTree } from "@romatui/core"
+import { createTreeSlot } from "@romatui/solid"
+import type { JSX } from "@romatui/solid"
 
 type Slots = { "prompt.footer": { user: string }; "prompt.footer.status": {} }
 

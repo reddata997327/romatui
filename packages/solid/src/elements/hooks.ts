@@ -8,7 +8,7 @@ import {
   type CliRenderer,
   type KeyEvent,
   type TimelineOptions,
-} from "@opentui/core"
+} from "@romatui/core"
 import { createContext, createEffect, createSignal, onCleanup, onMount, useContext, type Accessor } from "solid-js"
 
 export const RendererContext = createContext<CliRenderer>()

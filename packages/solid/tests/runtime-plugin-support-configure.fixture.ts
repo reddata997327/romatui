@@ -2,12 +2,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { plugin as registerPlugin } from "bun"
-import type { RuntimeModuleEntry } from "@opentui/core/runtime-plugin"
-import * as keymapRuntime from "@opentui/keymap"
-import * as keymapAddonsRuntime from "@opentui/keymap/addons"
-import * as keymapExtrasRuntime from "@opentui/keymap/extras"
-import * as keymapSolidRuntime from "@opentui/keymap/solid"
-import { ensureRuntimePluginSupport } from "@opentui/solid/runtime-plugin-support/configure"
+import type { RuntimeModuleEntry } from "@romatui/core/runtime-plugin"
+import * as keymapRuntime from "@romatui/keymap"
+import * as keymapAddonsRuntime from "@romatui/keymap/addons"
+import * as keymapExtrasRuntime from "@romatui/keymap/extras"
+import * as keymapSolidRuntime from "@romatui/keymap/solid"
+import { ensureRuntimePluginSupport } from "@romatui/solid/runtime-plugin-support/configure"
 import * as threeRuntime from "../../three/src/index.js"
 import { resetSolidTransformPluginState } from "../scripts/solid-plugin.js"
 
@@ -38,7 +38,7 @@ writeFileSync(join(foreignPreservedDir, "index.js"), 'export const preserved = "
 writeFileSync(
   preservedTsEntryPath,
   [
-    'import { stringifyKeyStroke } from "@opentui/keymap"',
+    'import { stringifyKeyStroke } from "@romatui/keymap"',
     'import { preserved } from "preserved-host-pkg"',
     "const host = globalThis.__solidRuntimeHost__",
     "console.log(`preservedTs=${preserved === 'host' && stringifyKeyStroke === host?.keymap.stringifyKeyStroke}`)",
@@ -70,11 +70,11 @@ try {
   })
 
   const additional = {
-    "@opentui/keymap": keymapRuntime,
-    "@opentui/keymap/addons": keymapAddonsRuntime,
-    "@opentui/keymap/extras": keymapExtrasRuntime,
-    "@opentui/keymap/solid": keymapSolidRuntime,
-    "@opentui/three": threeRuntime,
+    "@romatui/keymap": keymapRuntime,
+    "@romatui/keymap/addons": keymapAddonsRuntime,
+    "@romatui/keymap/extras": keymapExtrasRuntime,
+    "@romatui/keymap/solid": keymapSolidRuntime,
+    "@romatui/three": threeRuntime,
   } satisfies Record<string, RuntimeModuleEntry>
   const preserve = (specifier: string) => specifier === "preserved-host-pkg"
   const first = ensureRuntimePluginSupport({ additional, preserve })

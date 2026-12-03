@@ -1,6 +1,6 @@
 ---
 title: React bindings
-description: Build terminal UIs with React and OpenTUI
+description: Build terminal UIs with React and RomaTui
 skill:
   entry: true
   intents: [react, jsx, hooks, keyboard, paste, focus, blur, selection, animation, testing]
@@ -8,11 +8,11 @@ skill:
 
 # React bindings
 
-Use React components and hooks to build an OpenTUI application.
+Use React components and hooks to build an RomaTui application.
 
 ## Requirements
 
-`@opentui/react` requires React `>=19.2.0`. See [Runtime and platform support](/docs/getting-started/runtime-support)
+`@romatui/react` requires React `>=19.2.0`. See [Runtime and platform support](/docs/getting-started/runtime-support)
 for the current runtime, operating system, architecture, and native renderer matrix.
 
 ## Installation
@@ -26,14 +26,14 @@ bun create tui --template react
 Or add the packages to an existing project:
 
 ```bash
-bun install @opentui/react @opentui/core react
+bun install @romatui/react @romatui/core react
 ```
 
 ## Quick start
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 function App() {
   return <text>Hello, world!</text>
@@ -55,7 +55,7 @@ Configure your `tsconfig.json`:
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@romatui/react",
     "strict": true,
     "skipLibCheck": true
   }
@@ -67,7 +67,7 @@ Configure your `tsconfig.json`:
 React hosts that load TSX modules at runtime use this framework-specific import:
 
 ```ts
-import "@opentui/react/runtime-plugin-support"
+import "@romatui/react/runtime-plugin-support"
 ```
 
 See [Load plugins and modules at runtime](/docs/extend/runtime-plugins) for Bun setup, import order, module maps, and
@@ -87,8 +87,8 @@ commit.
 `createRoot(renderer)` adopts an existing `CliRenderer`. It returns a React root with `render(node)` and `unmount()`.
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 function App() {
   return <text>Hello, React!</text>
@@ -120,10 +120,10 @@ The event hooks subscribe after mount and remove their listeners during React ef
 
 ### `useRenderer()`
 
-Access the OpenTUI renderer instance.
+Access the RomaTui renderer instance.
 
 ```tsx
-import { useRenderer } from "@opentui/react"
+import { useRenderer } from "@romatui/react"
 import { useEffect } from "react"
 
 function App() {
@@ -143,7 +143,7 @@ function App() {
 Handle keyboard events.
 
 ```tsx
-import { useKeyboard, useRenderer } from "@opentui/react"
+import { useKeyboard, useRenderer } from "@romatui/react"
 
 function App() {
   const renderer = useRenderer()
@@ -178,7 +178,7 @@ useKeyboard(
 Handle terminal resize events.
 
 ```tsx
-import { useOnResize } from "@opentui/react"
+import { useOnResize } from "@romatui/react"
 
 function App() {
   useOnResize((width, height) => {
@@ -194,7 +194,7 @@ function App() {
 Get reactive terminal dimensions.
 
 ```tsx
-import { useTerminalDimensions } from "@opentui/react"
+import { useTerminalDimensions } from "@romatui/react"
 
 function App() {
   const { width, height } = useTerminalDimensions()
@@ -212,8 +212,8 @@ function App() {
 Handle terminal paste events (bracketed paste).
 
 ```tsx
-import { decodePasteBytes } from "@opentui/core"
-import { usePaste } from "@opentui/react"
+import { decodePasteBytes } from "@romatui/core"
+import { usePaste } from "@romatui/react"
 
 function App() {
   usePaste((event) => {
@@ -230,7 +230,7 @@ function App() {
 Subscribe to terminal window focus events.
 
 ```tsx
-import { useFocus } from "@opentui/react"
+import { useFocus } from "@romatui/react"
 
 function App() {
   useFocus(() => {
@@ -246,7 +246,7 @@ function App() {
 Subscribe to terminal window blur events.
 
 ```tsx
-import { useBlur } from "@opentui/react"
+import { useBlur } from "@romatui/react"
 
 function App() {
   useBlur(() => {
@@ -262,7 +262,7 @@ function App() {
 Handle text selection events such as mouse drag selection.
 
 ```tsx
-import { useSelectionHandler } from "@opentui/react"
+import { useSelectionHandler } from "@romatui/react"
 
 function App() {
   useSelectionHandler((selection) => {
@@ -280,7 +280,7 @@ function App() {
 `autoplay` is `false`. React pauses and unregisters the same instance during effect cleanup.
 
 ```tsx
-import { useTimeline } from "@opentui/react"
+import { useTimeline } from "@romatui/react"
 
 function App() {
   const timeline = useTimeline({ autoplay: false })
@@ -309,13 +309,13 @@ Style components with props or the `style` prop:
 
 ## Testing
 
-`@opentui/react/test-utils` exports `testRender(node, options)`. It is a React-aware wrapper around
+`@romatui/react/test-utils` exports `testRender(node, options)`. It is a React-aware wrapper around
 [`createTestRenderer()`](/docs/core-concepts/testing). It mounts the initial node with React `act()` and returns the Core
 `TestRendererSetup`. Renderer destruction unmounts the React root with `act()`.
 
 ```tsx
 import { expect, test } from "bun:test"
-import { testRender } from "@opentui/react/test-utils"
+import { testRender } from "@romatui/react/test-utils"
 
 function App() {
   return <text>Ready</text>
@@ -344,12 +344,12 @@ teardown. Destruction unmounts the React tree and resets the global act-environm
 
 ## Example: login form
 
-OpenTUI `<input>` has no password-masking mode. This demonstration displays the password value as normal terminal text.
+RomaTui `<input>` has no password-masking mode. This demonstration displays the password value as normal terminal text.
 Do not use this pattern for real secrets.
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, useKeyboard } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot, useKeyboard } from "@romatui/react"
 import { useCallback, useState } from "react"
 
 function App() {
@@ -408,8 +408,8 @@ createRoot(renderer).render(<App />)
 Register custom renderables as JSX elements:
 
 ```tsx
-import { BoxRenderable, createCliRenderer, type BoxOptions, type RenderContext } from "@opentui/core"
-import { createRoot, extend } from "@opentui/react"
+import { BoxRenderable, createCliRenderer, type BoxOptions, type RenderContext } from "@romatui/core"
+import { createRoot, extend } from "@romatui/react"
 
 class ConsoleButtonRenderable extends BoxRenderable {
   private _label: string = "Button"
@@ -432,8 +432,8 @@ class ConsoleButtonRenderable extends BoxRenderable {
 }
 
 // Add TypeScript support
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     consoleButton: typeof ConsoleButtonRenderable
   }
 }
@@ -486,7 +486,7 @@ DEV=true bun run your-app.ts
 - [React keymap integration](/docs/keymap/react) connects application commands to React state.
 - [Package entry points](/docs/reference/package-entrypoints) lists the public React imports.
 - [Runtime and platform support](/docs/getting-started/runtime-support) gives the tested runtime matrix.
-- [Deploy an OpenTUI application](/docs/ship/deploy) helps you choose a distribution format.
+- [Deploy an RomaTui application](/docs/ship/deploy) helps you choose a distribution format.
 - [Standalone executables](/docs/reference/standalone-executables) gives the Bun and Node.js executable procedures.
 - [Troubleshooting](/docs/test-and-debug/troubleshooting) routes runtime, native loading, and terminal failures.
 - [Solid bindings](/docs/bindings/solid) describes the Solid state and ownership model.

@@ -7,7 +7,7 @@ interface NativePackageModule {
   readonly default: string
 }
 
-const CORE_ASSET_PREFIX = "@opentui/core/"
+const CORE_ASSET_PREFIX = "@romatui/core/"
 const PARSER_WORKER_ASSET_KEY = `${CORE_ASSET_PREFIX}parser.worker.js`
 const TREE_SITTER_WASM_ASSET_KEY = "web-tree-sitter/tree-sitter.wasm"
 
@@ -27,8 +27,8 @@ export function resolveTreeSitterWasm(): Promise<string> {
 
 export async function resolveNativeLibraryPath(): Promise<string> {
   const asset = getNativeAssetDescriptor(getCurrentNodeAssetTarget())
-  if (process.env.OPENTUI_LIB_PATH) {
-    return resolve(process.env.OPENTUI_LIB_PATH)
+  if (process.env.ROMATUI_LIB_PATH) {
+    return resolve(process.env.ROMATUI_LIB_PATH)
   }
 
   const configuredPath = resolveAssetRootPath(asset.key)

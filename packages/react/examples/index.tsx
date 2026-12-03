@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, TimeToFirstDraw, useKeyboard, useRenderer, useTerminalDimensions } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot, TimeToFirstDraw, useKeyboard, useRenderer, useTerminalDimensions } from "@romatui/react"
 import { createElement, useEffect, useState, type ComponentType } from "react"
 import { App as AnimationDemo } from "./animation.js"
 import { App as AsciiDemo } from "./ascii.js"
@@ -142,7 +142,7 @@ export const ExamplesIndex = () => {
   return (
     <box style={{ height: terminalDimensions.height, backgroundColor: "#001122", padding: 1 }}>
       <box alignItems="center">
-        <ascii-font style={{ font: "tiny" }} text="OPENTUI REACT EXAMPLES" />
+        <ascii-font style={{ font: "tiny" }} text="ROMATUI REACT EXAMPLES" />
       </box>
       <box
         title="Examples"

@@ -11,7 +11,7 @@ description: Group and lay out child content with borders and backgrounds
 
 | Field           | Availability        |
 | --------------- | ------------------- |
-| Package         | `@opentui/core`     |
+| Package         | `@romatui/core`     |
 | Core renderable | `BoxRenderable`     |
 | React           | `<box>` (automatic) |
 | Solid           | `<box>` (automatic) |
@@ -22,7 +22,7 @@ description: Group and lay out child content with borders and backgrounds
 ### Renderable API
 
 ```typescript
-import { BoxRenderable, TextRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -193,7 +193,7 @@ const button = new BoxRenderable(renderer, {
 ## Example: card component
 
 ```typescript
-import { BoxRenderable, TextRenderable, t, bold, fg } from "@opentui/core"
+import { BoxRenderable, TextRenderable, t, bold, fg } from "@romatui/core"
 
 function Card(props: { title: string; description: string }) {
   const card = new BoxRenderable(renderer, {

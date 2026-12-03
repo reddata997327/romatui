@@ -104,7 +104,7 @@ function copyDeclaration(source: string, target: string, copied = new Set<string
 }
 
 // Emits one package. `distDirs` maps the dist directory of each emitted package to its output, so
-// tsconfig `paths` such as `"@opentui/core": ["../core/dist"]` see the fresh declarations.
+// tsconfig `paths` such as `"@romatui/core": ["../core/dist"]` see the fresh declarations.
 function emitPackage(packageDir: string, outDir: string, distDirs: Map<string, string>): string {
   // Use the TypeScript of the source tree so the declarations match its own builds.
   const tsc = createRequire(join(packageDir, "package.json"))("typescript") as typeof ts

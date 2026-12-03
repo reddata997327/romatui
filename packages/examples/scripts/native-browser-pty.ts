@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { setTimeout as delay } from "node:timers/promises"
-import { EmbeddedTerminalRenderable } from "@opentui/core"
-import { createTestRenderer, ManualClock } from "@opentui/core/testing"
+import { EmbeddedTerminalRenderable } from "@romatui/core"
+import { createTestRenderer, ManualClock } from "@romatui/core/testing"
 
 const entrypoint = process.argv[2] ?? "src/index.ts"
 const command = entrypoint.endsWith(".ts") ? [process.execPath, entrypoint] : [entrypoint]

@@ -23,8 +23,8 @@ interface WorkspacePackage {
 
 type ReleaseType = "patch" | "minor" | "major"
 
-const CORE_PACKAGE_NAME = "@opentui/core"
-const LOCKSTEP_PACKAGE_PREFIX = "@opentui/"
+const CORE_PACKAGE_NAME = "@romatui/core"
+const LOCKSTEP_PACKAGE_PREFIX = "@romatui/"
 const VERSION_PATTERN = /^\d+\.\d+\.\d+(-[a-zA-Z0-9.-]+)?$/
 
 const __filename = fileURLToPath(import.meta.url)
@@ -250,7 +250,7 @@ function warnOnVersionDrift(lockstepPackages: WorkspacePackage[], sourceVersion:
     return
   }
 
-  console.warn("Detected version drift across lock-step packages. Using @opentui/core as the source of truth:")
+  console.warn("Detected version drift across lock-step packages. Using @romatui/core as the source of truth:")
   console.warn(`  ${CORE_PACKAGE_NAME}: ${sourceVersion}`)
 
   for (const workspacePackage of driftedPackages) {
@@ -289,10 +289,10 @@ function updateWorkspacePackage(workspacePackage: WorkspacePackage, version: str
 function updateTextVersions(version: string, dryRun: boolean): void {
   for (const [file, pattern, count] of [
     ["packages/rust/Cargo.toml", /^(\[workspace\.package\]\nversion = ")[^"\n]*(")/gm, 1],
-    ["packages/rust/Cargo.toml", /^(opentui(?:-sys)? = \{ path = "[^\n]* version = "=)[^"\n]*(")/gm, 2],
-    ["packages/rust/Cargo.lock", /^(name = "opentui(?:-sys|-ssh)?"\nversion = ")[^"\n]*(")/gm, 3],
+    ["packages/rust/Cargo.toml", /^(romatui(?:-sys)? = \{ path = "[^\n]* version = "=)[^"\n]*(")/gm, 2],
+    ["packages/rust/Cargo.lock", /^(name = "romatui(?:-sys|-ssh)?"\nversion = ")[^"\n]*(")/gm, 3],
     ["packages/native/build.zig.zon", /^( {4}\.version = ")[^"\n]*(")/gm, 1],
-    ["packages/web/src/content/docs/bindings/rust/install.mdx", /(opentui-native-v)\d[^\s`]*?(-linux-x64\.zip)/g, 1],
+    ["packages/web/src/content/docs/bindings/rust/install.mdx", /(romatui-native-v)\d[^\s`]*?(-linux-x64\.zip)/g, 1],
   ] as const) {
     const path = join(rootDir, file)
     const text = readFileSync(path, "utf8")
@@ -314,7 +314,7 @@ function updateCoreOptionalDependencies(packageJson: PackageJson, version: strin
   const updatedDependencyNames: string[] = []
 
   for (const dependencyName of Object.keys(packageJson.optionalDependencies)) {
-    if (!dependencyName.startsWith("@opentui/core-")) {
+    if (!dependencyName.startsWith("@romatui/core-")) {
       continue
     }
 

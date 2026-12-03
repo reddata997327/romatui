@@ -2,7 +2,7 @@
 
 Native video statically links a minimal decode-only FFmpeg 9.0.2 build: MOV/MP4 demuxing, H.264 video decoding,
 AAC audio decoding, file I/O, libswscale, and libswresample. On macOS it also enables VideoToolbox H.264 hardware
-decoding, which playback uses only when the experimental `OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL=1` is set. GPL and nonfree
+decoding, which playback uses only when the experimental `ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL=1` is set. GPL and nonfree
 components are disabled.
 
 - Source: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
@@ -28,5 +28,5 @@ macOS with `bun scripts/build-ffmpeg.ts --target=x86_64-windows` and copy
 `ffmpeg-x86_64-windows` artifact of a Build Core CI run. Without it, Windows builds have no video and native video
 tests fail.
 
-The FFmpeg source is unmodified; OpenTUI integrates it only through `src/video-shim.c`. The OpenTUI source, the build
-script, and the pinned FFmpeg source provide what is needed to rebuild and relink `libopentui` with a modified FFmpeg.
+The FFmpeg source is unmodified; RomaTui integrates it only through `src/video-shim.c`. The RomaTui source, the build
+script, and the pinned FFmpeg source provide what is needed to rebuild and relink `libromatui` with a modified FFmpeg.

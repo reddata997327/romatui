@@ -1,5 +1,5 @@
-//! Input parser vectors. Most come from OpenTUI Core's parse.keypress*.test.ts,
-//! parse.mouse.test.ts, and stdin-parser.test.ts (via the opentui-rust port),
+//! Input parser vectors. Most come from RomaTui Core's parse.keypress*.test.ts,
+//! parse.mouse.test.ts, and stdin-parser.test.ts (via the romatui-rust port),
 //! translated to the native event model (docs/input-parser.md §8):
 //! - Native reports characters as sent: Shift+a from Kitty is code 'a' with Shift
 //!   and text "A"; a typed `A` is code 'A' without Shift.

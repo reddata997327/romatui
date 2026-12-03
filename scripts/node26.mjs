@@ -86,5 +86,5 @@ function parseNodeRuntime(nodeCommand, output) {
 }
 
 function nodeVersionError(actualVersion) {
-  return `Node.js ${NODE26_MIN_VERSION} or later is required, but ${actualVersion}. Select a supported Node.js version before running this command; OpenTUI will not install it automatically.`
+  return `Node.js ${NODE26_MIN_VERSION} or later is required, but ${actualVersion}. Select a supported Node.js version before running this command; RomaTui will not install it automatically.`
 }

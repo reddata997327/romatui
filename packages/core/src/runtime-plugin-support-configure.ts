@@ -1,7 +1,7 @@
 import { plugin as registerBunPlugin } from "bun"
 import { createRuntimePlugin, type CreateRuntimePluginOptions, type RuntimeModuleEntry } from "./runtime-plugin.js"
 
-const runtimePluginSupportInstalledKey = "__opentuiCoreRuntimePluginSupportInstalled__"
+const runtimePluginSupportInstalledKey = "__romatuiCoreRuntimePluginSupportInstalled__"
 
 interface RuntimePluginSupportInstall {
   additionalSpecifiers: ReadonlySet<string>
@@ -33,21 +33,21 @@ function assertCompatibleInstall(install: RuntimePluginSupportInstall, options: 
   for (const specifier of Object.keys(options.additional ?? {})) {
     if (!install.additionalSpecifiers.has(specifier)) {
       throw new Error(
-        `OpenTUI Core runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @opentui/core/runtime-plugin-support/configure before importing @opentui/core/runtime-plugin-support.`,
+        `RomaTui Core runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @romatui/core/runtime-plugin-support/configure before importing @romatui/core/runtime-plugin-support.`,
       )
     }
   }
 
   if (options.core && options.core !== install.core) {
-    throw new Error("OpenTUI Core runtime plugin support is already installed with a different core runtime module.")
+    throw new Error("RomaTui Core runtime plugin support is already installed with a different core runtime module.")
   }
 
   if (options.preserve && normalizePreserveKey(options.preserve) !== install.preserveKey) {
-    throw new Error("OpenTUI Core runtime plugin support is already installed with different preserve options.")
+    throw new Error("RomaTui Core runtime plugin support is already installed with different preserve options.")
   }
 
   if (options.rewrite && normalizeRewriteKey(options.rewrite) !== install.rewriteKey) {
-    throw new Error("OpenTUI Core runtime plugin support is already installed with different rewrite options.")
+    throw new Error("RomaTui Core runtime plugin support is already installed with different rewrite options.")
   }
 }
 

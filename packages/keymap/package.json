@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/keymap",
+  "name": "@romatui/keymap",
   "version": "0.9.12",
-  "description": "Standalone keymap package for OpenTUI",
+  "description": "Standalone keymap package for RomaTui",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opentui",
+    "url": "https://github.com/anomalyco/romatui",
     "directory": "packages/keymap"
   },
   "module": "src/index.ts",
@@ -29,9 +29,9 @@
       "import": "./src/addons/index.ts",
       "types": "./src/addons/index.ts"
     },
-    "./addons/opentui": {
-      "import": "./src/addons/opentui/index.ts",
-      "types": "./src/addons/opentui/index.ts"
+    "./addons/romatui": {
+      "import": "./src/addons/romatui/index.ts",
+      "types": "./src/addons/romatui/index.ts"
     },
     "./testing": {
       "import": "./src/testing/index.ts",
@@ -41,9 +41,9 @@
       "import": "./src/html.ts",
       "types": "./src/html.ts"
     },
-    "./opentui": {
-      "import": "./src/opentui.ts",
-      "types": "./src/opentui.ts"
+    "./romatui": {
+      "import": "./src/romatui.ts",
+      "types": "./src/romatui.ts"
     },
     "./react": {
       "import": "./src/react/index.ts",
@@ -60,24 +60,24 @@
   },
   "scripts": {
     "build": "bun run scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/keymap",
+    "publish": "bun ../../scripts/npm-publish.ts publish @romatui/keymap",
     "test:dist": "bun run scripts/test-packed-consumer.ts",
     "test": "bun run scripts/test.ts"
   },
   "dependencies": {
-    "@opentui/core": "workspace:*"
+    "@romatui/core": "workspace:*"
   },
   "peerDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@romatui/react": "workspace:*",
+    "@romatui/solid": "workspace:*",
     "react": ">=19.2.0",
     "solid-js": "^1.9.12"
   },
   "peerDependenciesMeta": {
-    "@opentui/react": {
+    "@romatui/react": {
       "optional": true
     },
-    "@opentui/solid": {
+    "@romatui/solid": {
       "optional": true
     },
     "react": {
@@ -88,8 +88,8 @@
     }
   },
   "devDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@romatui/react": "workspace:*",
+    "@romatui/solid": "workspace:*",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",

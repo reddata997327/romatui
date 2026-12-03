@@ -10,9 +10,9 @@ import {
   bold,
   fg,
   BoxRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { TextRenderable } from "@opentui/core"
+import { TextRenderable } from "@romatui/core"
 
 let nameInput: InputRenderable | null = null
 let emailInput: InputRenderable | null = null

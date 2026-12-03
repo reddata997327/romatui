@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This suite measures OpenTUI FFI wrapper overhead in Bun and Node without changing native behavior. It exists because an optimization can help one runtime and regress the other.
+This suite measures RomaTui FFI wrapper overhead in Bun and Node without changing native behavior. It exists because an optimization can help one runtime and regress the other.
 
 ## Constraints
 

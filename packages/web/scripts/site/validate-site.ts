@@ -12,7 +12,7 @@ export interface SiteProblem {
 }
 
 export interface ValidateSiteOptions {
-  /** Origin of absolute URLs that count as internal, such as https://opentui.com. */
+  /** Origin of absolute URLs that count as internal, such as https://romatui.com. */
   site: string
   /** URL prefix of the main-branch documentation channel. */
   nextBase: string
@@ -179,7 +179,7 @@ if (import.meta.main) {
     console.error("Usage: bun scripts/site/validate-site.ts <site directory>")
     process.exit(2)
   }
-  const problems = await validateSite(root, { site: "https://opentui.com", nextBase: "/docs/next" })
+  const problems = await validateSite(root, { site: "https://romatui.com", nextBase: "/docs/next" })
   for (const problem of problems) console.error(`${problem.page}: ${problem.message}`)
   console.log(problems.length === 0 ? "Site links are valid." : `${problems.length} site link problems.`)
   process.exit(problems.length === 0 ? 0 : 1)

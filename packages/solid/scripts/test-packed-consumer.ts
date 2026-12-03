@@ -1,5 +1,5 @@
 /**
- * Smoke-tests the packed npm consumer contract for `@opentui/solid`.
+ * Smoke-tests the packed npm consumer contract for `@romatui/solid`.
  *
  * This verifies the built tarballs install in a fresh project, the published
  * `exports` map resolves correctly in Node, a consumer TSX file typechecks, the
@@ -141,7 +141,7 @@ function writeConsumerPackage(
     join(consumerDir, "package.json"),
     JSON.stringify(
       {
-        name: "opentui-solid-dist-test-node",
+        name: "romatui-solid-dist-test-node",
         private: true,
         type: "module",
         dependencies: {
@@ -454,7 +454,7 @@ let tempRoot: string | undefined
 try {
   ensureBuildArtifacts()
 
-  tempRoot = mkdtempSync(join(tmpdir(), "opentui-solid-dist-test-"))
+  tempRoot = mkdtempSync(join(tmpdir(), "romatui-solid-dist-test-"))
   const packDir = join(tempRoot, "packs")
   const nodeDir = join(tempRoot, "node")
 

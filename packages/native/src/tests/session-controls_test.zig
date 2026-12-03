@@ -215,7 +215,7 @@ test "Session controls bound input and output without allocation after attachmen
         .{ .capability_response = &response },
         .{ .capability_response = "\x1bP1+r4d73=7878\x1b\\\x1b_Gi=31337;OK\x1b\\\x1b[?62;4c" },
         .{ .capability_response = "\x1bP0+r\x1b\\\x1bP1+r4d73\x1b\\\x1b[?c\x1b[?2026;0$y" },
-        .{ .capability_response = "\x1b]99;i=opentui-notifications:p=?;p=title\x07\x1b]1337;Capabilities=No\x1b\\\x1b]7501;?:states=idle\x07" },
+        .{ .capability_response = "\x1b]99;i=romatui-notifications:p=?;p=title\x07\x1b]1337;Capabilities=No\x1b\\\x1b]7501;?:states=idle\x07" },
         .{ .mouse = .motion },
         .{ .kitty_keyboard_flags = 31 },
         .restore_modes,

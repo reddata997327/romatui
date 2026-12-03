@@ -94,7 +94,7 @@ test("DataPathsManager constructor uses valid default appName", () => {
   }).not.toThrow()
 
   const manager = new DataPathsManager()
-  expect(manager.appName).toBe("opentui")
+  expect(manager.appName).toBe("romatui")
 })
 
 test("DataPathsManager emits paths:changed event when appName changes", async () => {

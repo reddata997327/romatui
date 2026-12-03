@@ -17,7 +17,7 @@ import {
   type AudioStreamMetadata,
   type AudioStreamStats,
   type KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import { AUDIO_DEMO_PALETTE, AUDIO_SPECTRUM_FFT_SIZE, AudioSpectrumRenderable } from "./lib/AudioSpectrum.js"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 

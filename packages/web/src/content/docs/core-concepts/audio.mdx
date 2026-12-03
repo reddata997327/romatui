@@ -8,7 +8,7 @@ skill:
 
 # Audio
 
-OpenTUI plays, mixes, and captures audio through a native miniaudio engine. The `Audio` class in `@opentui/core` owns the engine and its resources.
+RomaTui plays, mixes, and captures audio through a native miniaudio engine. The `Audio` class in `@romatui/core` owns the engine and its resources.
 
 This page covers the engine and loaded-sound playback. See [Streaming audio](/docs/application-apis/audio-streaming) for PCM or encoded byte sources and radio URLs. See [Audio capture and recording](/docs/application-apis/audio-capture) for input devices, Float32 PCM, and WAV files.
 
@@ -17,7 +17,7 @@ This page covers the engine and loaded-sound playback. See [Streaming audio](/do
 Create one engine and keep it alive while its sounds can play.
 
 ```typescript
-import { Audio, type AudioSound } from "@opentui/core"
+import { Audio, type AudioSound } from "@romatui/core"
 
 const audio = Audio.create({ autoStart: false })
 const click = "click.wav"
@@ -67,7 +67,7 @@ Create another engine to change `sampleRate` or `playbackChannels`. Both values 
 
 | Action              | Failed step                                                  |
 | ------------------- | ------------------------------------------------------------ |
-| `resolveRenderLib`  | Resolve and load the native OpenTUI library                  |
+| `resolveRenderLib`  | Resolve and load the native RomaTui library                  |
 | `createAudioEngine` | Create the native audio engine                               |
 | `start`             | Apply `startOptions` and complete automatic playback startup |
 
@@ -203,7 +203,7 @@ The engine supports 32 active loaded voices, encoded streams, and PCM streams in
 
 Unloading a sound stops all loaded voices that use it. The sound handle becomes invalid, and a later load does not reuse it.
 
-OpenTUI does not emit a loaded-voice completion event or return a completion promise. `play()` only reports whether the voice started.
+RomaTui does not emit a loaded-voice completion event or return a completion promise. `play()` only reports whether the voice started.
 
 ## Mix PCM and inspect the master tap
 
@@ -219,7 +219,7 @@ Only `framesRead * channels` values in the returned `frames` array contain tappe
 
 The master tap combines loaded sounds, encoded streams, and PCM streams. It cannot isolate one voice, group, or stream.
 
-OpenTUI does not calculate a fast Fourier transform (FFT). Run an FFT on tap samples in application code.
+RomaTui does not calculate a fast Fourier transform (FFT). Run an FFT on tap samples in application code.
 
 `getStats()` returns these fields:
 
@@ -269,7 +269,7 @@ An explicit `start(options)` replaces the construction-time `startOptions` for t
 | `started`        | An explicit `start()` started playback                             |
 | `mixerStarted`   | An explicit `startMixer()` changed the mixer to started            |
 | `captureStarted` | Capture input started                                              |
-| `captureStopped` | Capture input stopped, or OpenTUI observed it as stopped           |
+| `captureStopped` | Capture input stopped, or RomaTui observed it as stopped           |
 | `stopped`        | `stop()` stopped the mixer                                         |
 | `disposed`       | Native engine destruction completed                                |
 | `error`          | An operation failed. The payload is `(error, { action, status? })` |

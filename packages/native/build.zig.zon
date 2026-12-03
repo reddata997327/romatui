@@ -1,11 +1,11 @@
 .{
-    .name = .opentui,
+    .name = .romatui,
     .version = "0.9.12",
     .fingerprint = 0x5445027d063f5083,
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .uucode = .{
-            .path = "zig-deps/uucode-opentui",
+            .path = "zig-deps/uucode-romatui",
         },
         .ghostty = .{
             .path = "zig-deps/ghostty",

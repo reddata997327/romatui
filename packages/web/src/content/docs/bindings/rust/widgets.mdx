@@ -106,13 +106,13 @@ Use its children instead.
 
 ## Slots
 
-`opentui::slot` lets plugins add widgets to places that the app names, as Core's [slot tree](/docs/extend/runtime-plugins#nested-slots) does.
+`romatui::slot` lets plugins add widgets to places that the app names, as Core's [slot tree](/docs/extend/runtime-plugins#nested-slots) does.
 A slot path is names joined by dots, and a path contains every path that extends it at a dot.
 A `slot::Tree<I, M>` holds the owners, their claims, and the mounted slots.
 `I` is a slot's input, and `M` is what a claim's render returns, `AnyWidget` by default.
 
 ```rust
-use opentui::slot::{Placement, Tree};
+use romatui::slot::{Placement, Tree};
 
 let tree = Tree::<String>::new();
 let clock = tree.owner("clock");

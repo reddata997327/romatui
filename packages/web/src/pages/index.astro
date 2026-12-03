@@ -1,19 +1,19 @@
 ---
-import OpenTUILogo from "../components/OpenTUILogo.astro"
+import RomaTuiLogo from "../components/RomaTuiLogo.astro"
 import SiteFooter from "../components/SiteFooter.astro"
 import landingVideos from "../data/landing-videos.json"
 import Minimal from "../layouts/Minimal.astro"
 
 const description =
-  "OpenTUI is a library to build terminal user interfaces in Rust, TypeScript, React, or Solid, on a native Zig core with a C API."
-const title = "OpenTUI"
+  "RomaTui is a library to build terminal user interfaces in Rust, TypeScript, React, or Solid, on a native Zig core with a C API."
+const title = "RomaTui"
 const videos = Object.fromEntries(landingVideos.map((video) => [video.slug, video]))
 ---
 
 <Minimal {title} description={description}>
   <main class="reading">
     <header>
-      <h1><OpenTUILogo class="logo" title="OpenTUI" /></h1>
+      <h1><RomaTuiLogo class="logo" title="RomaTui" /></h1>
       <p>A library to build terminal user interfaces.</p>
     </header>
 

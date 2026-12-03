@@ -218,7 +218,7 @@ if (buildNative) {
 
     let copiedFiles = 0
     let libraryFileName: string | null = null
-    for (const name of ["libopentui", "opentui"]) {
+    for (const name of ["libromatui", "romatui"]) {
       for (const ext of [".so", ".dll", ".dylib"]) {
         const src = join(libDir, `${name}${ext}`)
         if (existsSync(src)) {
@@ -239,19 +239,19 @@ if (buildNative) {
       continue
     }
 
-    checkStaticArchive(join(libDir, platform === "win32" ? "opentui-static.lib" : "libopentui.a"))
+    checkStaticArchive(join(libDir, platform === "win32" ? "romatui-static.lib" : "libromatui.a"))
 
     // The Zig build installs the header it compiled beside the libraries. A different header means the libraries
     // are stale, and a C or Rust host would bind declarations they do not implement.
-    const header = readFileSync(join(libDir, "opentui.h"))
+    const header = readFileSync(join(libDir, "romatui.h"))
     const headerHash = fnv1a64(header)
-    const sourceHash = fnv1a64(readFileSync(join(nativeRoot, "include", "opentui.h")))
+    const sourceHash = fnv1a64(readFileSync(join(nativeRoot, "include", "romatui.h")))
     if (headerHash !== sourceHash) {
-      throw new Error(`${libDir}/opentui.h (${headerHash}) is not include/opentui.h (${sourceHash}); rebuild native`)
+      throw new Error(`${libDir}/romatui.h (${headerHash}) is not include/romatui.h (${sourceHash}); rebuild native`)
     }
-    writeFileSync(join(nativeDir, "opentui.h"), header)
+    writeFileSync(join(nativeDir, "romatui.h"), header)
     // A Windows host links the DLL through its import library.
-    if (platform === "win32") copyFileSync(join(libDir, "opentui.lib"), join(nativeDir, "opentui.lib"))
+    if (platform === "win32") copyFileSync(join(libDir, "romatui.lib"), join(nativeDir, "romatui.lib"))
 
     if (!isDev && !skipSymbols && libraryFileName) {
       separateNativeSymbols({
@@ -262,7 +262,7 @@ if (buildNative) {
         version: packageJson.version,
         commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: rootDir, encoding: "utf8" }).trim(),
         abi: abi ?? (platform === "linux" || platform === "win32" ? "gnu" : undefined),
-        pdb: join(libDir, "opentui.pdb"),
+        pdb: join(libDir, "romatui.pdb"),
         buildDir: nativeRoot,
       })
     }
@@ -319,11 +319,11 @@ export default module.default
       join(nativeDir, "README.md"),
       replaceLinks(
         `## ${nativeName}\n\n> Prebuilt ${platform}-${arch}${abi ? `-${abi}` : ""} binaries for \`${packageJson.name}\`.\n\n` +
-          `\`opentui.h\` beside \`${libraryFileName}\` is the C ABI header that this library was built from ` +
+          `\`romatui.h\` beside \`${libraryFileName}\` is the C ABI header that this library was built from ` +
           `(FNV-1a 64 \`${headerHash}\`). A C host compiles against it and links the library in this directory` +
-          `${platform === "win32" ? " through `opentui.lib`" : ""}. For the Rust crates in packages/rust, set ` +
-          `\`OPENTUI_LIB_DIR\` to this directory${platform === "win32" ? "" : " and turn off their default `static` feature (`default-features = false`), since this package has no static library"}; their build fails when the header differs from the one their bindings were generated from. ` +
-          `See [C](https://opentui.com/docs/native/c).`,
+          `${platform === "win32" ? " through `romatui.lib`" : ""}. For the Rust crates in packages/rust, set ` +
+          `\`ROMATUI_LIB_DIR\` to this directory${platform === "win32" ? "" : " and turn off their default `static` feature (`default-features = false`), since this package has no static library"}; their build fails when the header differs from the one their bindings were generated from. ` +
+          `See [C](https://romatui.com/docs/native/c).`,
       ),
     )
 
@@ -348,7 +348,7 @@ export default module.default
       if (!existsSync(source)) throw new Error(`Required native license file is missing: ${source}`)
       copyFileSync(source, join(nativeDir, destination))
     }
-    console.log("Built:", nativeName, `opentui.h FNV-1a 64 ${headerHash}`)
+    console.log("Built:", nativeName, `romatui.h FNV-1a 64 ${headerHash}`)
   }
 }
 
@@ -389,7 +389,7 @@ if (buildLib) {
 
   // Keep runtime assets external so Bun consumers can discover literal file imports
   // and Node consumers can resolve package-relative files.
-  const externalPatterns = [...externalDeps, "@opentui/core/parser.worker", "*.wasm", "*.scm"]
+  const externalPatterns = [...externalDeps, "@romatui/core/parser.worker", "*.wasm", "*.scm"]
 
   const portableEntryPoints = [packageJson.module, "src/testing.ts", "src/yoga.ts"]
 

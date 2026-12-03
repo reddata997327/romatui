@@ -1,6 +1,6 @@
 ---
 title: Quickstart
-description: Build and run an interactive OpenTUI app with Bun
+description: Build and run an interactive RomaTui app with Bun
 skill:
   entry: true
   intents: [installation, quickstart]
@@ -19,12 +19,12 @@ and explicit cleanup.
 This guide uses [Bun](https://bun.sh) to run TypeScript source. See [Runtime and platform support](/docs/getting-started/runtime-support)
 for other runtime and platform requirements.
 
-Create an empty project and add OpenTUI:
+Create an empty project and add RomaTui:
 
 ```bash
 mkdir my-tui && cd my-tui
 bun init -y
-bun add @opentui/core
+bun add @romatui/core
 ```
 
 ## Create the app
@@ -32,7 +32,7 @@ bun add @opentui/core
 Create `index.ts`:
 
 ```typescript
-import { BoxRenderable, TextRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer({
   exitOnCtrlC: true,
@@ -63,7 +63,7 @@ const content = new BoxRenderable(renderer, {
   alignItems: "center",
 })
 
-content.add(new TextRenderable(renderer, { content: "Hello, OpenTUI!", fg: "#DCE3FF" }))
+content.add(new TextRenderable(renderer, { content: "Hello, RomaTui!", fg: "#DCE3FF" }))
 content.add(counter)
 content.add(new TextRenderable(renderer, { content: "left/right change | q quit", fg: "#AEBBFF" }))
 panel.add(content)
@@ -119,7 +119,7 @@ path.
 
 ## Continue
 
-- Return to the [OpenTUI introduction](/docs) for the documentation map.
+- Return to the [RomaTui introduction](/docs) for the documentation map.
 - [React bindings](/docs/bindings/react) apply the shared model through React.
 - [Solid bindings](/docs/bindings/solid) apply the shared model through Solid.
 - [Components](/docs/components) compares component availability across Core, React, and Solid.

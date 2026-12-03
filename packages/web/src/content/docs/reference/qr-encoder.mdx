@@ -8,23 +8,23 @@ skill:
 
 # QR encoder
 
-The [QR code component](/docs/components/qr-code) displays a QR code in an OpenTUI render tree. The
-`@opentui/qrcode` package root owns the separate QR code Model 2 encoder.
+The [QR code component](/docs/components/qr-code) displays a QR code in an RomaTui render tree. The
+`@romatui/qrcode` package root owns the separate QR code Model 2 encoder.
 
 Use the encoder when you need a module matrix, terminal string, SVG, raw-byte input, explicit segments, GS1/FNC1,
 extended channel interpretation (ECI), or structured append. See
 [Package entry points](/docs/reference/package-entrypoints) for the framework registration paths.
 
 ```bash
-bun add @opentui/qrcode
+bun add @romatui/qrcode
 ```
 
 ## Encode text
 
 ```typescript
-import { ErrorCorrectionLevel, QRCode } from "@opentui/qrcode"
+import { ErrorCorrectionLevel, QRCode } from "@romatui/qrcode"
 
-const qr = QRCode.encodeText("https://opentui.com", ErrorCorrectionLevel.M)
+const qr = QRCode.encodeText("https://romatui.com", ErrorCorrectionLevel.M)
 
 console.log(`version=${qr.version} size=${qr.size} mask=${qr.mask}`)
 console.log(qr.toTerminalString({ ansi: true }))
@@ -104,7 +104,7 @@ All encoder methods default to error-correction level M and `EncodeOptions = {}`
 Add the ECI segment explicitly when raw bytes need an ECI designator:
 
 ```typescript
-import { EciAssignment, ErrorCorrectionLevel, QRCode, QrSegment } from "@opentui/qrcode"
+import { EciAssignment, ErrorCorrectionLevel, QRCode, QrSegment } from "@romatui/qrcode"
 
 const qr = QRCode.encodeSegments(
   [QrSegment.makeEci(EciAssignment.ISO_8859_1), QrSegment.makeBytes([0x48, 0xe9])],
@@ -258,9 +258,9 @@ gap is a known limitation.
 For a text-to-SVG shortcut:
 
 ```typescript
-import { createQrSvg, ErrorCorrectionLevel } from "@opentui/qrcode"
+import { createQrSvg, ErrorCorrectionLevel } from "@romatui/qrcode"
 
-const svg = createQrSvg("https://opentui.com", {
+const svg = createQrSvg("https://romatui.com", {
   ecl: ErrorCorrectionLevel.H,
   border: 4,
   moduleSize: 8,
@@ -272,13 +272,13 @@ options to `encodeText()`.
 
 ## Root exports and limits
 
-The `@opentui/qrcode` root exports these encoder values: `QRCode`, `QrSegment`, `ErrorCorrectionLevel`,
+The `@romatui/qrcode` root exports these encoder values: `QRCode`, `QrSegment`, `ErrorCorrectionLevel`,
 `EciAssignment`, `encodeTextBytes`, and `createQrSvg`.
 
 It exports these encoder types: `ByteEncoding`, `EncodeOptions`, `StructuredAppendInfo`, `Fnc1SecondPositionInfo`,
 `Gs1Element`, and `TerminalRenderOptions`.
 
-The same root exports `QRCodeRenderable`, `QRCodeOptions`, and `QRCodeFitMode` for OpenTUI display. The React and Solid
+The same root exports `QRCodeRenderable`, `QRCodeOptions`, and `QRCodeFitMode` for RomaTui display. The React and Solid
 registration entry points re-export the package root and add `registerQRCode()`. Read the
 [QR code component](/docs/components/qr-code) for display and registration. Read
 [Package entry points](/docs/reference/package-entrypoints) for the full entry point list.

@@ -167,7 +167,7 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
 
   renderer.root.add(
     new MarkdownRenderable(renderer, {
-      content: "| Link |\n| --- |\n| [OpenTUI](https://github.com/anomalyco/opentui) |\n| https://example.com/path |",
+      content: "| Link |\n| --- |\n| [RomaTui](https://github.com/anomalyco/romatui) |\n| https://example.com/path |",
       syntaxStyle,
       tableOptions: { style: "columns", widthMode: "content" },
     }),
@@ -176,7 +176,7 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
   await flushWritable(stdout)
 
   const initialFrame = new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))
-  expect(initialFrame).toContain("OpenTUI (https://github.com/anomalyco/opentui)")
+  expect(initialFrame).toContain("RomaTui (https://github.com/anomalyco/romatui)")
   expect(initialFrame.match(/https:\/\/example\.com\/path/g)).toHaveLength(1)
   expect(stdout.bytes().toString("binary")).not.toContain("\x1b]8;id=")
 
@@ -188,10 +188,10 @@ test("late Ghostty capability detection emits OSC 8 for compact Markdown links",
   const finalFrame = new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))
   const output = stdout.bytes().toString("binary")
   expect(renderer.capabilities?.hyperlinks).toBe(true)
-  expect(finalFrame).toContain("OpenTUI")
-  expect(finalFrame).not.toContain("github.com/anomalyco/opentui")
+  expect(finalFrame).toContain("RomaTui")
+  expect(finalFrame).not.toContain("github.com/anomalyco/romatui")
   expect(finalFrame.match(/https:\/\/example\.com\/path/g)).toHaveLength(1)
-  expect(output).toContain(";https://github.com/anomalyco/opentui\x1b\\")
+  expect(output).toContain(";https://github.com/anomalyco/romatui\x1b\\")
   expect(output).toContain(";https://example.com/path\x1b\\")
   expect(output).toContain("\x1b]8;;\x1b\\")
 })
@@ -262,7 +262,7 @@ test("unidentified truecolor terminals preserve the visible Markdown link fallba
     destroyFns.push(() => syntaxStyle.destroy())
     renderer.root.add(
       new MarkdownRenderable(renderer, {
-        content: "| Link |\n|---|\n| [OpenTUI](https://example.com/docs) |",
+        content: "| Link |\n|---|\n| [RomaTui](https://example.com/docs) |",
         syntaxStyle,
         tableOptions: { style: "columns", widthMode: "content" },
       }),
@@ -274,7 +274,7 @@ test("unidentified truecolor terminals preserve the visible Markdown link fallba
     expect(renderer.capabilities?.rgb).toBe(true)
     expect(renderer.capabilities?.hyperlinks).toBe(false)
     expect(new TextDecoder().decode(renderer.currentRenderBuffer.getRealCharBytes(true))).toContain(
-      "OpenTUI (https://example.com/docs)",
+      "RomaTui (https://example.com/docs)",
     )
     expect(stdout.bytes().toString("binary")).not.toContain("\x1b]8;id=")
   } finally {
@@ -1454,8 +1454,8 @@ test("omitting stdin/stdout uses process streams", async () => {
 })
 
 test("custom stdout defaults to remote env behavior", async () => {
-  const previous = process.env.OPENTUI_FORCE_WCWIDTH
-  process.env.OPENTUI_FORCE_WCWIDTH = "1"
+  const previous = process.env.ROMATUI_FORCE_WCWIDTH
+  process.env.ROMATUI_FORCE_WCWIDTH = "1"
 
   try {
     const defaultRemoteRenderer = await createCliRenderer({
@@ -1476,9 +1476,9 @@ test("custom stdout defaults to remote env behavior", async () => {
     expect(localRenderer.widthMethod).toBe("wcwidth")
   } finally {
     if (previous === undefined) {
-      delete process.env.OPENTUI_FORCE_WCWIDTH
+      delete process.env.ROMATUI_FORCE_WCWIDTH
     } else {
-      process.env.OPENTUI_FORCE_WCWIDTH = previous
+      process.env.ROMATUI_FORCE_WCWIDTH = previous
     }
   }
 })

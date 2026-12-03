@@ -83,7 +83,7 @@ import {
   isOverflowType,
 } from "./lib/renderable.validations.js"
 
-const BrandedRenderable: unique symbol = Symbol.for("@opentui/core/Renderable")
+const BrandedRenderable: unique symbol = Symbol.for("@romatui/core/Renderable")
 const hookNames = [
   "renderSelf",
   "onResize",

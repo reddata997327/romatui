@@ -1,8 +1,8 @@
 const std = @import("std");
-const opentui = @import("opentui");
+const romatui = @import("romatui");
 
 test "Yoga layout is available through the public Zig module" {
-    const yoga = opentui.yoga_c;
+    const yoga = romatui.yoga_c;
     const node = yoga.YGNodeNew();
     defer yoga.YGNodeFree(node);
 
@@ -15,8 +15,8 @@ test "Yoga layout is available through the public Zig module" {
 }
 
 test "audio engine is available through the public Zig module" {
-    const engine = opentui.audio.create(std.testing.allocator, null) orelse return error.AudioEngineCreationFailed;
-    opentui.audio.destroy(engine);
+    const engine = romatui.audio.create(std.testing.allocator, null) orelse return error.AudioEngineCreationFailed;
+    romatui.audio.destroy(engine);
 }
 
 const MemorySink = struct {
@@ -42,7 +42,7 @@ test "styled text renders through the public Zig module without JavaScript" {
     defer environment.deinit();
     var sink: MemorySink = .{};
 
-    const owner = try opentui.Context.init(allocator, std.testing.io, .{
+    const owner = try romatui.Context.init(allocator, std.testing.io, .{
         .object_capacity = 1,
         .render_cells_max = 8,
     });
@@ -54,24 +54,24 @@ test "styled text renders through the public Zig module without JavaScript" {
     renderer.terminal.caps.hyperlinks = true;
     renderer.terminal.caps.rgb = true;
 
-    const text_buffer = try opentui.UnifiedTextBuffer.init(allocator, &owner.graphemes, &owner.links, .unicode);
+    const text_buffer = try romatui.UnifiedTextBuffer.init(allocator, &owner.graphemes, &owner.links, .unicode);
     defer text_buffer.deinit();
-    const view = try opentui.UnifiedTextBufferView.init(allocator, text_buffer);
+    const view = try romatui.UnifiedTextBufferView.init(allocator, text_buffer);
     defer view.deinit();
     view.setViewport(.{ .x = 0, .y = 0, .width = 8, .height = 1 });
 
-    const amber = opentui.rgbColor(255, 180, 40, 255);
-    const cyan = opentui.rgbColor(80, 220, 255, 255);
-    const link_url = "https://opentui.com/native";
-    var link_tracker = opentui.LinkTracker.init(allocator, &owner.links);
+    const amber = romatui.rgbColor(255, 180, 40, 255);
+    const cyan = romatui.rgbColor(80, 220, 255, 255);
+    const link_url = "https://romatui.com/native";
+    var link_tracker = romatui.LinkTracker.init(allocator, &owner.links);
     defer link_tracker.deinit();
     const link_id = try link_tracker.trackUrl(link_url);
-    const text = try allocator.dupe(u8, "OpenTUI");
+    const text = try allocator.dupe(u8, "RomaTui");
     var transferred = false;
     errdefer if (!transferred) allocator.free(text);
-    const chunks = [_]opentui.text_buffer.OwnedStyledChunk{
-        .{ .byte_count = 4, .style = .{ .fg = amber, .bg = null, .attributes = opentui.TextAttributes.BOLD } },
-        .{ .byte_count = 3, .style = .{ .fg = cyan, .bg = null, .attributes = opentui.TextAttributes.setLinkId(opentui.TextAttributes.UNDERLINE, link_id) } },
+    const chunks = [_]romatui.text_buffer.OwnedStyledChunk{
+        .{ .byte_count = 4, .style = .{ .fg = amber, .bg = null, .attributes = romatui.TextAttributes.BOLD } },
+        .{ .byte_count = 3, .style = .{ .fg = cyan, .bg = null, .attributes = romatui.TextAttributes.setLinkId(romatui.TextAttributes.UNDERLINE, link_id) } },
     };
     _ = try text_buffer.replaceOwnedStyledText(text, null, &chunks, &link_tracker);
     transferred = true;
@@ -95,23 +95,23 @@ test "styled text renders through the public Zig module without JavaScript" {
     try std.testing.expect(cyan_index < tui_index);
     try std.testing.expect(std.mem.find(u8, output, "\x1b[1m") != null);
     try std.testing.expect(std.mem.find(u8, output, "\x1b[4m") != null);
-    try std.testing.expect(std.mem.find(u8, output, ";https://opentui.com/native\x1b\\") != null);
+    try std.testing.expect(std.mem.find(u8, output, ";https://romatui.com/native\x1b\\") != null);
 }
 
-test "NativeRenderable owns an OpenTUI Yoga node without JavaScript" {
-    var renderable = try opentui.NativeRenderable.init();
+test "NativeRenderable owns an RomaTui Yoga node without JavaScript" {
+    var renderable = try romatui.NativeRenderable.init();
     defer renderable.deinit();
 
     const node = renderable.getYogaNode();
     try std.testing.expect(node != null);
-    const config = opentui.yoga.yogaNodeGetConfig(node);
-    try std.testing.expectEqual(@as(f32, 1), opentui.yoga.yogaConfigGetPointScaleFactor(config));
+    const config = romatui.yoga.yogaNodeGetConfig(node);
+    try std.testing.expectEqual(@as(f32, 1), romatui.yoga.yogaConfigGetPointScaleFactor(config));
 }
 
 test "Session owns scene nodes and borrows shared measured text through the public Zig module" {
     var environment = std.process.Environ.Map.init(std.testing.allocator);
     defer environment.deinit();
-    const owner = try opentui.Context.init(std.testing.allocator, std.testing.io, .{
+    const owner = try romatui.Context.init(std.testing.allocator, std.testing.io, .{
         .object_capacity = 5,
         .render_cells_max = 8,
     });
@@ -150,7 +150,7 @@ test "Session owns scene nodes and borrows shared measured text through the publ
 test "Session terminal lifecycle renders and restores through the public Zig pump" {
     var environment = std.process.Environ.Map.init(std.testing.allocator);
     defer environment.deinit();
-    const owner = try opentui.Context.init(std.testing.allocator, std.testing.io, .{
+    const owner = try romatui.Context.init(std.testing.allocator, std.testing.io, .{
         .object_capacity = 3,
         .render_cells_max = 8,
     });
@@ -185,8 +185,8 @@ test "Session terminal lifecycle renders and restores through the public Zig pum
             .idle => {
                 try std.testing.expectEqual(.active, (try owner.getSessionTerminalState(id)).phase);
                 const source = try owner.createBuffer(8, 1, .{});
-                try owner.clearBuffer(source, opentui.rgbColor(0, 0, 0, 255));
-                try owner.drawBufferText(source, "pumped\u{754c}", 0, 0, opentui.rgbColor(255, 180, 40, 255), null, 0);
+                try owner.clearBuffer(source, romatui.rgbColor(0, 0, 0, 255));
+                try owner.drawBufferText(source, "pumped\u{754c}", 0, 0, romatui.rgbColor(255, 180, 40, 255), null, 0);
                 try owner.drawSessionBuffer(id, source, 0, 0);
                 {
                     const lease = try owner.acquireSessionBufferLease(id, .next);
@@ -208,8 +208,8 @@ test "Session terminal lifecycle renders and restores through the public Zig pum
     try std.testing.expect(restored);
     try std.testing.expectEqual(.restored, (try owner.getSessionTerminalState(id)).phase);
     try std.testing.expectEqual(@as(u64, 1), renderer.getRenderStats().frameCount);
-    try std.testing.expectEqual(2 * opentui.session.cursor_settle_ns, now_ns);
+    try std.testing.expectEqual(2 * romatui.session.cursor_settle_ns, now_ns);
     try std.testing.expect(std.mem.startsWith(u8, output.slice(), "prefix"));
     try std.testing.expect(std.mem.find(u8, output.slice(), "pumped\u{754c}") != null);
-    try std.testing.expect(std.mem.find(u8, output.slice(), opentui.ansi.ANSI.switchToMainScreen) != null);
+    try std.testing.expect(std.mem.find(u8, output.slice(), romatui.ansi.ANSI.switchToMainScreen) != null);
 }

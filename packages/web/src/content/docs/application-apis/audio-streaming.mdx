@@ -8,7 +8,7 @@ skill:
 
 # Streaming audio
 
-OpenTUI streams PCM, MP3, or FLAC bytes into the native audio mixer. Streaming starts before the complete source arrives.
+RomaTui streams PCM, MP3, or FLAC bytes into the native audio mixer. Streaming starts before the complete source arrives.
 
 Use streaming for generated audio, external decoders, long media, or internet radio. Use [loaded sounds](/docs/core-concepts/audio#load-sounds) for short, reusable audio.
 
@@ -17,7 +17,7 @@ Use streaming for generated audio, external decoders, long media, or internet ra
 Pass `format: "pcm"`, `sampleFormat: "f32le"`, `sampleRate`, and `channels` to `audio.playStream()`. The source is a `ReadableStream<Uint8Array>` or `AsyncIterable<Uint8Array>`, just like encoded audio. Playback returns the same `AudioStream` with the same controls, metadata, statistics, and lifecycle.
 
 ```typescript
-import { Audio, type AudioStream } from "@opentui/core"
+import { Audio, type AudioStream } from "@romatui/core"
 
 const audio = Audio.create({ autoStart: false })
 audio.on("error", (error) => console.error(error))
@@ -62,8 +62,8 @@ try {
 
 - Each sample is a finite 32-bit float encoded in little-endian byte order, nominally in `[-1, 1]`. Input is interleaved: mono is one sample per frame; stereo is left, right, left, right.
 - `channels` is `1` or `2`. `sampleRate` is an integer from `8000` through `192000` Hz. The engine rate must be in that range too. Native conversion duplicates mono into stereo and resamples to the engine rate, preserving conversion history between chunks.
-- Byte chunks may split samples or frames at any boundary. OpenTUI carries incomplete input between reads. EOF with a partial final frame is an error. Empty chunks are accepted.
-- Do not mutate, transfer, or detach a chunk while OpenTUI consumes it. An async generator may reuse its yielded buffer when the generator resumes. A `ReadableStream` producer must not reuse a queued buffer before it is consumed. Shared backing memory is rejected.
+- Byte chunks may split samples or frames at any boundary. RomaTui carries incomplete input between reads. EOF with a partial final frame is an error. Empty chunks are accepted.
+- Do not mutate, transfer, or detach a chunk while RomaTui consumes it. An async generator may reuse its yielded buffer when the generator resumes. A `ReadableStream` producer must not reuse a queued buffer before it is consumed. Shared backing memory is rejected.
 
 For generated or captured `Float32Array` samples, encode bytes explicitly rather than relying on the machine's native byte order:
 
@@ -82,7 +82,7 @@ async function* pcmBytes(source: AsyncIterable<Float32Array>): AsyncGenerator<Ui
 
 Pass `pcmBytes(source)` to `playStream()` with the source's sample rate and channel count. For direct capture reads, encode only the first `framesRead * channels` samples.
 
-An external decoder's `f32le` byte pipe can be passed directly as the source. Applications own decoder processes and must stop them on cancellation. OpenTUI cancels the reader or returns the iterator; the source must release its resources in `cancel()`, iterator cleanup, or a connector's `close()` callback. Make pending external reads respond to cancellation too.
+An external decoder's `f32le` byte pipe can be passed directly as the source. Applications own decoder processes and must stop them on cancellation. RomaTui cancels the reader or returns the iterator; the source must release its resources in `cancel()`, iterator cleanup, or a connector's `close()` callback. Make pending external reads respond to cancellation too.
 
 ### PCM buffering and completion
 
@@ -100,14 +100,14 @@ The same PCM options work with `playStreamUrl()` and `playStreamSource()`, inclu
 
 PCM uses the shared [statistics](#members-state-and-statistics): `bytesReceived` counts accepted input bytes, including a pending partial frame; `framesDecoded` counts converted engine-rate output, including the conversion tail. There is no separate input-frame counter.
 
-Run the [generated-tone example](https://github.com/anomalyco/opentui/blob/main/packages/examples/src/pcm-playback.ts) from the examples package with `bun src/pcm-playback.ts`. Add `--headless` to exercise conversion and mixing without an output device.
+Run the [generated-tone example](https://github.com/anomalyco/romatui/blob/main/packages/examples/src/pcm-playback.ts) from the examples package with `bun src/pcm-playback.ts`. Add `--headless` to exercise conversion and mixing without an output device.
 
 ## Play a URL
 
 The engine does not start output when it creates a stream. Start a playback device first, or consume headless output with `mixFrames()`.
 
 ```typescript
-import { Audio, AudioStreamError, type AudioStream } from "@opentui/core"
+import { Audio, AudioStreamError, type AudioStream } from "@romatui/core"
 
 const audio = Audio.create({ autoStart: false })
 const controller = new AbortController()
@@ -213,7 +213,7 @@ After playback starts, starvation changes the stream to `buffering` and incremen
 
 If input reaches EOF with some PCM, playback can start or resume below either threshold. It drains the final frames before the stream ends.
 
-Clean source EOF first flushes the demuxer. OpenTUI then finishes decoding or flushes the PCM converter and waits for output to drain.
+Clean source EOF first flushes the demuxer. RomaTui then finishes decoding or flushes the PCM converter and waits for output to drain.
 
 `ended` and `closed` can remain pending when no output consumes the decoded ring. Call `start()`, or call `startMixer()` and `mixFrames()` at a regular cadence.
 
@@ -221,7 +221,7 @@ During a reconnect, a stream that already started can play PCM left in its decod
 
 ## Buffering and backpressure
 
-OpenTUI bounds these internal layers:
+RomaTui bounds these internal layers:
 
 | Layer                    | Bound                                                  |
 | ------------------------ | ------------------------------------------------------ |
@@ -230,15 +230,15 @@ OpenTUI bounds these internal layers:
 | Native PCM conversion    | `2048` input frames per batch plus one partial frame   |
 | JavaScript source demand | One active `read()` or iterator `next()`               |
 
-OpenTUI copies the current source chunk into the native input queue before it requests the next chunk. A full input queue applies backpressure to that chunk. `buffer.capacityMs` bounds the output ring, not audio also waiting in the input queue or worker batch.
+RomaTui copies the current source chunk into the native input queue before it requests the next chunk. A full input queue applies backpressure to that chunk. `buffer.capacityMs` bounds the output ring, not audio also waiting in the input queue or worker batch.
 
 A blocked native write retries at 5 ms intervals. This polling exists only while that write has no space.
 
 An empty input chunk yields with a zero-delay timer. This prevents an endless empty source from blocking cancellation.
 
-OpenTUI does not limit the size of one supplied chunk. It also does not limit one custom demuxer output or the number of outputs in its iterable.
+RomaTui does not limit the size of one supplied chunk. It also does not limit one custom demuxer output or the number of outputs in its iterable.
 
-Source implementations can maintain their own queues before OpenTUI calls `read()` or `next()`. Those external queues are outside OpenTUI's bounds.
+Source implementations can maintain their own queues before RomaTui calls `read()` or `next()`. Those external queues are outside RomaTui's bounds.
 
 Readiness and EOF use short-lived polling. The stream does not keep a persistent idle statistics timer.
 
@@ -258,7 +258,7 @@ Use `contentTypePolicy: "ignore"` when the server has an incorrect label. Audio 
 
 A callback policy receives `{ format, contentType, status, url }` and must return a boolean. The `url` is the effective response URL after redirects.
 
-The `request` option accepts `RequestInit` except `body` and `signal`. OpenTUI also strips those two fields at runtime.
+The `request` option accepts `RequestInit` except `body` and `signal`. RomaTui also strips those two fields at runtime.
 
 Use the stream-level `signal` option for cancellation. Request headers and other request options apply again to every reconnect.
 
@@ -266,19 +266,19 @@ Use the stream-level `signal` option for cancellation. Request headers and other
 
 URL streams add `Icy-MetaData: 1` unless `request.headers` already contains that header. Set the header to `0` to disable negotiation explicitly.
 
-OpenTUI copies every `icy-*` response header into an immutable metadata snapshot. Header names become lowercase.
+RomaTui copies every `icy-*` response header into an immutable metadata snapshot. Header names become lowercase.
 
 A non-negative safe integer `icy-metaint` controls in-band framing. A positive value enables metadata blocks, while zero exposes headers without framing.
 
-OpenTUI does not infer framing from a URL, content type, server name, or station header. An invalid or ambiguous interval rejects the response.
+RomaTui does not infer framing from a URL, content type, server name, or station header. An invalid or ambiguous interval rejects the response.
 
 `getMetadata()` returns the latest `{ format: "icy", headers, fields }` snapshot or `null`. In-band field names keep their source case.
 
 Unknown fields remain in the snapshot. Zero-length blocks, invalid field text, and repeated equivalent fields do not emit a change.
 
-ICY does not define one text encoding. OpenTUI defaults to ISO-8859-1, which the Encoding Standard decodes as `windows-1252`.
+ICY does not define one text encoding. RomaTui defaults to ISO-8859-1, which the Encoding Standard decodes as `windows-1252`.
 
-Set `metadataEncoding` when a station uses another encoding. OpenTUI validates the encoding before it sends a request.
+Set `metadataEncoding` when a station uses another encoding. RomaTui validates the encoding before it sends a request.
 
 Metadata is untrusted text. Remove terminal control characters before display, and do not open a metadata URL without validation.
 
@@ -286,7 +286,7 @@ Metadata follows response ingestion, not audible playback. A title can arrive be
 
 Events are asynchronous and rapid changes can coalesce. `getMetadata()` always returns the latest snapshot.
 
-Metadata found during setup remains available after the promise resolves. OpenTUI schedules its event so an immediate listener can observe it.
+Metadata found during setup remains available after the promise resolves. RomaTui schedules its event so an immediate listener can observe it.
 
 During reconnect, the old snapshot remains until the replacement demuxer starts. Replacement ICY fields replace the old fields.
 
@@ -323,9 +323,9 @@ Valid `Retry-After` seconds or dates replace normal backoff, up to `maxDelayMs`.
 
 Return `false` to stop. Return `{}` to keep a transport delay or normal backoff.
 
-Return `{ delayMs }` to set a finite non-negative integer delay. OpenTUI caps that value at `maxDelayMs`.
+Return `{ delayMs }` to set a finite non-negative integer delay. RomaTui caps that value at `maxDelayMs`.
 
-The callback can override default URL response classification. OpenTUI does not call it for a clean EOF retry from `retryOnEnd`.
+The callback can override default URL response classification. RomaTui does not call it for a clean EOF retry from `retryOnEnd`.
 
 Initial retries occur while `playStreamUrl()` is pending. They call `retry`, but they do not emit `reconnecting` because callers do not have the stream yet.
 
@@ -377,7 +377,7 @@ interface AudioStreamDemuxer<M> {
 }
 ```
 
-OpenTUI consumes outputs in iterable order. It sends audio outputs to the decoder or PCM converter and publishes metadata outputs. For `format: "pcm"`, demuxer audio outputs contain `f32le` bytes and may split samples or frames.
+RomaTui consumes outputs in iterable order. It sends audio outputs to the decoder or PCM converter and publishes metadata outputs. For `format: "pcm"`, demuxer audio outputs contain `f32le` bytes and may split samples or frames.
 
 Clean EOF calls `flush()` and consumes all flush outputs before native EOF. An interruption calls `abort()` instead of `flush()`.
 
@@ -391,17 +391,17 @@ The public ICY demuxer uses the same `windows-1252` default. It copies headers a
 
 ## Connection cleanup
 
-OpenTUI waits for an active resource acquisition to finish before it cleans that connection.
+RomaTui waits for an active resource acquisition to finish before it cleans that connection.
 
 Cleanup first calls `demuxer.abort()` when the demuxer did not finish. It then cancels the reader or returns the async iterator.
 
-OpenTUI calls `connection.close()` after it requests source release. It waits for source and connection cleanup together.
+RomaTui calls `connection.close()` after it requests source release. It waits for source and connection cleanup together.
 
 A reconnect waits for the previous connection cleanup before it opens the replacement. This prevents two custom connections from overlapping.
 
 Terminal shutdown gives uncooperative cleanup 50 ms of grace. The `closed` promise can then resolve while an external cleanup promise remains pending.
 
-OpenTUI calls `close()` at most once for each returned connection. It ignores exceptions from cleanup callbacks.
+RomaTui calls `close()` at most once for each returned connection. It ignores exceptions from cleanup callbacks.
 
 `dispose()` can throw `AudioStreamError` with action `destroy` when native close fails. The stream retains its native ownership so a later `dispose()` can retry.
 
@@ -485,7 +485,7 @@ Built-in streaming decoders do not support WAV, AAC, Ogg, Opus, or HLS playlists
 
 The `restart` error action belongs to internal reconnect work. It is not an `AudioStream` method.
 
-Streams use the combined master tap. OpenTUI does not expose an isolated stream tap.
+Streams use the combined master tap. RomaTui does not expose an isolated stream tap.
 
 ## Next
 

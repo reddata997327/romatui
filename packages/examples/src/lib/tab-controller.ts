@@ -1,9 +1,9 @@
-import { Renderable, type RenderableOptions, RenderableEvents } from "@opentui/core"
-import { OptimizedBuffer } from "@opentui/core"
-import { BoxRenderable } from "@opentui/core"
-import { TabSelectRenderable, TabSelectRenderableEvents } from "@opentui/core"
-import type { CliRenderer, TabSelectOption } from "@opentui/core"
-import { parseColor, type ColorInput } from "@opentui/core"
+import { Renderable, type RenderableOptions, RenderableEvents } from "@romatui/core"
+import { OptimizedBuffer } from "@romatui/core"
+import { BoxRenderable } from "@romatui/core"
+import { TabSelectRenderable, TabSelectRenderableEvents } from "@romatui/core"
+import type { CliRenderer, TabSelectOption } from "@romatui/core"
+import { parseColor, type ColorInput } from "@romatui/core"
 
 export interface TabObject {
   title: string

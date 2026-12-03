@@ -1,5 +1,5 @@
 {
-  "name": "@opentui/solid-external-plugin-example",
+  "name": "@romatui/solid-external-plugin-example",
   "private": true,
   "type": "module",
   "dependencies": {

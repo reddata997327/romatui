@@ -1,4 +1,4 @@
-// Generated from packages/native/include/opentui.h and scripts/native-abi-pointers.ts.
+// Generated from packages/native/include/romatui.h and scripts/native-abi-pointers.ts.
 // Run `bun run generate:abi` in packages/core. Do not edit.
 // Inspect audit input: bun scripts/native-abi.ts --audit
 // ABI audit SHA-256: d3566b262e1248a72d2eb4eaa6f8852dc82c14f532d5141156cad517a84951d8

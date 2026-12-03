@@ -14,7 +14,7 @@ This page covers both, and then the debug console.
 
 ## Tests with TestApp
 
-`opentui::testing::TestApp` runs an app with a manual clock.
+`romatui::testing::TestApp` runs an app with a manual clock.
 The test types into it, presses keys, and checks what it drew:
 
 ```rust
@@ -128,7 +128,7 @@ A headless app does not cover these:
 
 ## Debugging
 
-`app.console()` is a debug console: an overlay, hidden until you show it, that lists the messages you log with `opentui::console::{info, warn, error, ...}`.
+`app.console()` is a debug console: an overlay, hidden until you show it, that lists the messages you log with `romatui::console::{info, warn, error, ...}`.
 You can log from any thread.
 
 - With the `log` feature, `console::init_logger` sends the `log` crate's macros to the console.

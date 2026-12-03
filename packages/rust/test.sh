@@ -13,57 +13,57 @@ case $(uname -s)/$(uname -m) in
     Darwin/x86_64) platform=x86_64-macos ;;
     # Git Bash and other MSYS shells.
     MINGW*/x86_64 | MSYS*/x86_64) platform=x86_64-windows ;;
-    *) printf '%s\n' 'SKIP: OpenTUI Rust checks support Linux x86_64, macOS, and Windows x86_64 only.' >&2; exit 77 ;;
+    *) printf '%s\n' 'SKIP: RomaTui Rust checks support Linux x86_64, macOS, and Windows x86_64 only.' >&2; exit 77 ;;
 esac
 case ${1:-all} in
     all) modes='shared static' ;;
     shared|static) modes=$1 ;;
     *) usage ;;
 esac
-# Without OPENTUI_LIB_DIR, the crates link this checkout's packages/native/lib/$platform.
-if [ -n "${OPENTUI_LIB_DIR:-}" ]; then
+# Without ROMATUI_LIB_DIR, the crates link this checkout's packages/native/lib/$platform.
+if [ -n "${ROMATUI_LIB_DIR:-}" ]; then
     # Cargo on Windows needs a Windows path, which MSYS's `pwd -W` prints.
-    OPENTUI_LIB_DIR=$(CDPATH='' cd -- "$OPENTUI_LIB_DIR" && if [ "$platform" = x86_64-windows ]; then pwd -W; else pwd; fi)
-    export OPENTUI_LIB_DIR
+    ROMATUI_LIB_DIR=$(CDPATH='' cd -- "$ROMATUI_LIB_DIR" && if [ "$platform" = x86_64-windows ]; then pwd -W; else pwd; fi)
+    export ROMATUI_LIB_DIR
 fi
 cargo=${CARGO:-cargo}
 manifest=$here/Cargo.toml
 
 "$cargo" fmt --all --check --manifest-path "$manifest"
 # Each crate turns on the static feature by default, and --no-default-features turns it off through every edge.
-for package in opentui-sys opentui opentui-ssh; do
+for package in romatui-sys romatui romatui-ssh; do
     for defaults in '' --no-default-features; do
-        tree=$("$cargo" tree --locked --manifest-path "$manifest" -p "$package" $defaults -e features -i opentui-sys)
-        case $tree in *'opentui-sys feature "static"'*) resolved=static ;; *) resolved=shared ;; esac
+        tree=$("$cargo" tree --locked --manifest-path "$manifest" -p "$package" $defaults -e features -i romatui-sys)
+        case $tree in *'romatui-sys feature "static"'*) resolved=static ;; *) resolved=shared ;; esac
         case $defaults in '') expected=static ;; *) expected=shared ;; esac
         [ "$resolved" = "$expected" ] ||
             { printf 'FAIL: %s %s resolves to %s linking\n' "$package" "${defaults:-defaults}" "$resolved" >&2; exit 1; }
     done
 done
 for linkage in $modes; do
-    features=opentui/tokio,opentui/log,opentui/tree-sitter
+    features=romatui/tokio,romatui/log,romatui/tree-sitter
     # The static feature is a default one.
     defaults=
     [ "$linkage" = static ] || defaults=--no-default-features
     export CARGO_TARGET_DIR="$here/target/test-$linkage"
     # Without optional features, highlighting falls back to plain text. CI only lints that; the run below repeats the rest.
     if [ "$linkage" = shared ]; then
-        "$cargo" clippy --locked --manifest-path "$manifest" -p opentui --all-targets $defaults -- -D warnings
-        [ "${CI:-}" = true ] || "$cargo" test --locked --manifest-path "$manifest" -p opentui $defaults
+        "$cargo" clippy --locked --manifest-path "$manifest" -p romatui --all-targets $defaults -- -D warnings
+        [ "${CI:-}" = true ] || "$cargo" test --locked --manifest-path "$manifest" -p romatui $defaults
     fi
     "$cargo" clippy --locked --manifest-path "$manifest" --workspace --all-targets $defaults --features "$features" \
         -- -D warnings
     "$cargo" test --locked --manifest-path "$manifest" --workspace $defaults --features "$features"
-    "$cargo" build --locked --manifest-path "$manifest" -p opentui -p opentui-ssh --examples $defaults \
+    "$cargo" build --locked --manifest-path "$manifest" -p romatui -p romatui-ssh --examples $defaults \
         --features "$features"
-    RUSTDOCFLAGS='-D warnings' "$cargo" doc --locked --manifest-path "$manifest" -p opentui -p opentui-ssh --no-deps \
+    RUSTDOCFLAGS='-D warnings' "$cargo" doc --locked --manifest-path "$manifest" -p romatui -p romatui-ssh --no-deps \
         $defaults --features "$features"
-    # An app on opentui's features of this pass links as the pass says. Built alone, since opentui-ssh's defaults would
+    # An app on romatui's features of this pass links as the pass says. Built alone, since romatui-ssh's defaults would
     # turn on the static feature too.
     if [ "$platform" = x86_64-linux ]; then
-        "$cargo" build --locked --manifest-path "$manifest" -p opentui --example hello $defaults
+        "$cargo" build --locked --manifest-path "$manifest" -p romatui --example hello $defaults
         dynamic=$(readelf -d "$CARGO_TARGET_DIR/debug/examples/hello")
-        case $dynamic in *libopentui.so*) linked=shared ;; *) linked=static ;; esac
+        case $dynamic in *libromatui.so*) linked=shared ;; *) linked=static ;; esac
         [ "$linked" = "$linkage" ] || { printf 'FAIL: the %s pass links %s\n' "$linkage" "$linked" >&2; exit 1; }
     fi
     # More lifecycle checks, with signals and job control, under a pseudo-terminal from Python's standard library.

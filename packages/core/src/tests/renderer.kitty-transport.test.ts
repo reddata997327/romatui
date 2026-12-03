@@ -240,7 +240,7 @@ fileTest("Kitty file integration keeps bytes alive across frames and consumes on
 })
 
 fileTest("Kitty file probes use runtime TMPDIR set before renderer creation and clean up there", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "opentui-kitty-env-"))
+  const directory = mkdtempSync(join(tmpdir(), "romatui-kitty-env-"))
   let renderer: CliRenderer | undefined
   try {
     process.env.TMPDIR = directory
@@ -259,7 +259,7 @@ fileTest("Kitty file probes use runtime TMPDIR set before renderer creation and 
 })
 
 fileTest("a failed Kitty file write falls back to raw and keeps the renderer running", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "opentui-kitty-gone-"))
+  const directory = mkdtempSync(join(tmpdir(), "romatui-kitty-gone-"))
   try {
     process.env.TMPDIR = directory
     const { renderer, terminal } = await setup("file")

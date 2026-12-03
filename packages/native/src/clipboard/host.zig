@@ -2647,7 +2647,7 @@ test "clipboard Wayland connection takes WSL detection from the service" {
     // No socket has this name in either directory, so no connect reaches the caller's compositor.
     test_env.set("WAYLAND_SOCKET", null);
     test_env.set("XDG_RUNTIME_DIR", "");
-    test_env.set("WAYLAND_DISPLAY", "opentui-absent-wayland");
+    test_env.set("WAYLAND_DISPLAY", "romatui-absent-wayland");
     const previous = clipboard_linux.testSwapWaylandSymbols(clipboard_wayland.testSymbols());
     defer _ = clipboard_linux.testSwapWaylandSymbols(previous);
     for ([_]bool{ false, true }) |is_wsl| {

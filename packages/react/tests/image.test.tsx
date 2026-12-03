@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from "bun:test"
-import { ImageRenderable } from "@opentui/core"
+import { ImageRenderable } from "@romatui/core"
 import { act, useState } from "react"
 import { testRender } from "../src/test-utils.js"
 

@@ -10,7 +10,7 @@
 // publishes the agent skill of each channel, writes the sitemap, and validates every link in the result.
 //
 // Usage: bun scripts/build-site.ts [--out <dir>] [--release <version>] [--keep]
-//   --release  the release /docs documents (default: the npm "latest" dist-tag of @opentui/core)
+//   --release  the release /docs documents (default: the npm "latest" dist-tag of @romatui/core)
 //   --keep     keep the temporary build directories
 
 import { spawn, spawnSync } from "node:child_process"
@@ -25,7 +25,7 @@ import { publishSkill, readSkillFiles } from "./site/skill-archive"
 import { writeSitemap } from "./site/sitemap"
 import { listFiles, validateSite } from "./site/validate-site"
 
-const SITE = "https://opentui.com"
+const SITE = "https://romatui.com"
 const WEB = "packages/web"
 const CONTENT = `${WEB}/src/content`
 
@@ -48,10 +48,10 @@ const { values } = parseArgs({
 })
 
 const out = resolve(values.out!)
-const release = values.release ?? (await npmLatest("@opentui/core"))
+const release = values.release ?? (await npmLatest("@romatui/core"))
 if (!/^\d+\.\d+\.\d+$/.test(release)) throw new Error(`Invalid release version: ${release}`)
 
-const temp = await mkdtemp(join(process.env.RUNNER_TEMP ?? tmpdir(), "opentui-site-"))
+const temp = await mkdtemp(join(process.env.RUNNER_TEMP ?? tmpdir(), "romatui-site-"))
 const started = performance.now()
 
 try {
@@ -64,18 +64,18 @@ try {
   const apiCurrent = join(temp, "api-current.txt")
   run("bun", ["scripts/api.ts", "current", "--out", apiCurrent], nextWeb)
 
-  const nextEnv = { OPENTUI_DOCS_CHANNEL: "next", OPENTUI_DOCS_RELEASE: release, OPENTUI_API_CURRENT: apiCurrent }
-  const releaseEnv = { OPENTUI_DOCS_CHANNEL: "stable", OPENTUI_DOCS_RELEASE: release }
+  const nextEnv = { ROMATUI_DOCS_CHANNEL: "next", ROMATUI_DOCS_RELEASE: release, ROMATUI_API_CURRENT: apiCurrent }
+  const releaseEnv = { ROMATUI_DOCS_CHANNEL: "stable", ROMATUI_DOCS_RELEASE: release }
   const pages = join(temp, "pages.json")
   await Bun.write(pages, JSON.stringify({ stable: routes(releaseWeb, releaseEnv), next: routes(nextWeb, nextEnv) }))
 
   const nextOut = join(temp, "next")
   const releaseOut = join(temp, "release")
-  await astroBuild(nextWeb, nextOut, { ...nextEnv, OPENTUI_DOCS_PAGES: pages })
+  await astroBuild(nextWeb, nextOut, { ...nextEnv, ROMATUI_DOCS_PAGES: pages })
   await astroBuild(releaseWeb, releaseOut, {
     ...releaseEnv,
-    OPENTUI_DOCS_PAGES: pages,
-    OPENTUI_ASTRO_ASSETS: "docs/_astro",
+    ROMATUI_DOCS_PAGES: pages,
+    ROMATUI_ASTRO_ASSETS: "docs/_astro",
   })
 
   await rm(out, { recursive: true, force: true })

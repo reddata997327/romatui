@@ -10,7 +10,7 @@ The console overlay captures global console logs and draws them above the render
 ## Enable capture
 
 ```typescript
-import { createCliRenderer, ConsolePosition } from "@opentui/core"
+import { createCliRenderer, ConsolePosition } from "@romatui/core"
 
 const renderer = await createCliRenderer({
   consoleOptions: {
@@ -41,13 +41,13 @@ renderer.consoleMode = "console-overlay"
 
 Setting the mode to `"disabled"` does not call `renderer.console.hide()`. Hide a visible surface separately when needed. Renderer destruction destroys the surface and restores the original console.
 
-Set `OTUI_USE_CONSOLE=false` before the process starts to disable capture completely. With this value, activation returns before OpenTUI replaces the global console object or its methods. This applies even when `consoleMode` is `"console-overlay"`.
+Set `OTUI_USE_CONSOLE=false` before the process starts to disable capture completely. With this value, activation returns before RomaTui replaces the global console object or its methods. This applies even when `consoleMode` is `"console-overlay"`.
 
-Capture state is process-wide. A renderer that activates or deactivates capture changes the global console for every renderer in that process. Use one active console owner. Remote session renderers, including `@opentui/ssh` sessions, normally use `consoleMode: "disabled"`.
+Capture state is process-wide. A renderer that activates or deactivates capture changes the global console for every renderer in that process. Use one active console owner. Remote session renderers, including `@romatui/ssh` sessions, normally use `consoleMode: "disabled"`.
 
 ## Captured calls
 
-OpenTUI replaces the global console with a `node:console.Console` whose output streams write to an internal capture. It overrides these five methods for the overlay log:
+RomaTui replaces the global console with a `node:console.Console` whose output streams write to an internal capture. It overrides these five methods for the overlay log:
 
 - `console.log()`
 - `console.info()`
@@ -93,7 +93,7 @@ renderer.console.clear()
 
 `Escape` blurs the console but does not hide it. The public `visible` property reports visibility. The public `bounds` property reports its current `x`, `y`, `width`, and `height`.
 
-OpenTUI does not reserve a global toggle key. Add one through the renderer keyboard API:
+RomaTui does not reserve a global toggle key. Add one through the renderer keyboard API:
 
 ```typescript
 renderer.keyInput.on("keypress", (key) => {
@@ -131,7 +131,7 @@ Custom `keyBindings` merge with the defaults. `keyAliasMap` extends the normal k
 `ConsolePosition` has four values:
 
 ```typescript
-import { ConsolePosition } from "@opentui/core"
+import { ConsolePosition } from "@romatui/core"
 
 ConsolePosition.TOP
 ConsolePosition.RIGHT

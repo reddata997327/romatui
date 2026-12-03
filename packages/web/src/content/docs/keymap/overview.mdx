@@ -1,6 +1,6 @@
 ---
 title: Keymap
-description: Register, dispatch, and query shared key bindings in an OpenTUI app
+description: Register, dispatch, and query shared key bindings in an RomaTui app
 skill:
   entry: true
   intents: [keymap, keybindings, shortcuts, commands, leader, ex-commands]
@@ -8,7 +8,7 @@ skill:
 
 # Keymap
 
-`@opentui/keymap` is an independent, host-agnostic package for layered key bindings, commands, and key sequences.
+`@romatui/keymap` is an independent, host-agnostic package for layered key bindings, commands, and key sequences.
 
 The package lets an app register an action once and resolve it from the current focus. An editor can save from every
 view, close only the focused dialog, and show its current shortcuts.
@@ -16,19 +16,19 @@ view, close only the focused dialog, and show its current shortcuts.
 ## Install
 
 ```bash
-bun add @opentui/keymap
+bun add @romatui/keymap
 ```
 
-The engine is JavaScript. The OpenTUI adapter connects it to terminal input from `CliRenderer`.
+The engine is JavaScript. The RomaTui adapter connects it to terminal input from `CliRenderer`.
 The HTML adapter connects the same engine to browser keyboard events.
 
-## Create an OpenTUI keymap
+## Create an RomaTui keymap
 
-Create the renderer first. Then create a default OpenTUI keymap and register an application layer.
+Create the renderer first. Then create a default RomaTui keymap and register an application layer.
 
 ```ts
-import { createCliRenderer } from "@opentui/core"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createCliRenderer } from "@romatui/core"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 
 const renderer = await createCliRenderer()
 const keymap = createDefaultOpenTuiKeymap(renderer)
@@ -99,15 +99,15 @@ Move to Keymap when the same application command has more than one owner or cont
 - named commands for palettes and help
 - one command model across Core, React, and Solid code
 
-Keymap does not replace component text input. The OpenTUI textarea addon can route editing commands through Keymap when
+Keymap does not replace component text input. The RomaTui textarea addon can route editing commands through Keymap when
 an application needs to manage those key bindings centrally.
 
 ## Hosts and framework state
 
-The [Hosts](/docs/keymap/hosts) page defines `KeymapHost` and the built-in OpenTUI and HTML adapters.
+The [Hosts](/docs/keymap/hosts) page defines `KeymapHost` and the built-in RomaTui and HTML adapters.
 Hosts supply focus, hierarchy, key events, metadata, and lifecycle signals.
 
-React and Solid do not create a keymap. Their providers consume a pre-created OpenTUI keymap and expose reactive state:
+React and Solid do not create a keymap. Their providers consume a pre-created RomaTui keymap and expose reactive state:
 
 - [React keymap integration](/docs/keymap/react) supplies React context and hooks.
 - [Solid keymap integration](/docs/keymap/solid) supplies Solid context, selectors, and hooks.
@@ -115,9 +115,9 @@ React and Solid do not create a keymap. Their providers consume a pre-created Op
 ## Add features
 
 The bare engine has no fixed key language. Addons install parsers, field compilers, sequence behavior, diagnostics, and
-OpenTUI integrations through public registration APIs.
+RomaTui integrations through public registration APIs.
 
-- [Built-in keymap addons](/docs/keymap/addons) lists every shipped universal and OpenTUI addon.
+- [Built-in keymap addons](/docs/keymap/addons) lists every shipped universal and RomaTui addon.
 - [Custom keymap addons](/docs/keymap/custom-addons) explains addon callbacks, ordering, cleanup, and tests.
 
 ## Next

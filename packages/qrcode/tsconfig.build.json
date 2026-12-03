@@ -10,11 +10,11 @@
     "types": ["bun", "node"],
     "baseUrl": ".",
     "paths": {
-      "@opentui/core": ["../core/dist"],
-      "@opentui/core/*": ["../core/dist/*"],
-      "@opentui/react": ["./src/framework-react.d.ts"],
-      "@opentui/solid": ["./src/framework-solid.d.ts"],
-      "@opentui/solid/components": ["./src/framework-solid.d.ts"]
+      "@romatui/core": ["../core/dist"],
+      "@romatui/core/*": ["../core/dist/*"],
+      "@romatui/react": ["./src/framework-react.d.ts"],
+      "@romatui/solid": ["./src/framework-solid.d.ts"],
+      "@romatui/solid/components": ["./src/framework-solid.d.ts"]
     },
     "skipLibCheck": true,
     "module": "ESNext",

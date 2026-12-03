@@ -1,8 +1,8 @@
-import type { RenderableOptions } from "@opentui/core"
-import { RGBA } from "@opentui/core"
-import { FrameBufferRenderable, type FrameBufferOptions } from "@opentui/core"
-import type { RenderContext } from "@opentui/core"
-import { TextAttributes } from "@opentui/core"
+import type { RenderableOptions } from "@romatui/core"
+import { RGBA } from "@romatui/core"
+import { FrameBufferRenderable, type FrameBufferOptions } from "@romatui/core"
+import type { RenderContext } from "@romatui/core"
+import { TextAttributes } from "@romatui/core"
 
 export interface HexListOptions extends Omit<RenderableOptions<HexListRenderable>, "width" | "height"> {
   colors: string[]

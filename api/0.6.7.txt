@@ -1,15 +1,15 @@
 base 0.6.6
-+ @opentui/core: interface DiffGutterOptions
-+ @opentui/core: interface GutterLayout
-+ @opentui/core: method LineNumberRenderable.getGutterLayout(): GutterLayout
-+ @opentui/core: method LineNumberRenderable.setGutterLayout(layout: GutterLayout): void
-+ @opentui/core: property DiffGutterOptions.minDigits?: number
-+ @opentui/core: property DiffGutterOptions.paddingLeft?: number
-+ @opentui/core: property DiffGutterOptions.paddingRight?: number
-+ @opentui/core: property DiffRenderable.gutter: DiffGutterOptions
-+ @opentui/core: property DiffRenderableOptions.gutter?: DiffGutterOptions
-+ @opentui/core: property GutterLayout.minAfterWidth: number
-+ @opentui/core: property GutterLayout.minDigits: number
-+ @opentui/core: property GutterLayout.minWidth: number
-+ @opentui/core: property GutterLayout.paddingLeft: number
-+ @opentui/core: property GutterLayout.paddingRight: number
++ @romatui/core: interface DiffGutterOptions
++ @romatui/core: interface GutterLayout
++ @romatui/core: method LineNumberRenderable.getGutterLayout(): GutterLayout
++ @romatui/core: method LineNumberRenderable.setGutterLayout(layout: GutterLayout): void
++ @romatui/core: property DiffGutterOptions.minDigits?: number
++ @romatui/core: property DiffGutterOptions.paddingLeft?: number
++ @romatui/core: property DiffGutterOptions.paddingRight?: number
++ @romatui/core: property DiffRenderable.gutter: DiffGutterOptions
++ @romatui/core: property DiffRenderableOptions.gutter?: DiffGutterOptions
++ @romatui/core: property GutterLayout.minAfterWidth: number
++ @romatui/core: property GutterLayout.minDigits: number
++ @romatui/core: property GutterLayout.minWidth: number
++ @romatui/core: property GutterLayout.paddingLeft: number
++ @romatui/core: property GutterLayout.paddingRight: number

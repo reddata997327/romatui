@@ -4,7 +4,7 @@ The repository contains `zig-deps.tar.gz`, so native commands do not use remote 
 The package scripts extract the archive to the ignored `packages/native/zig-deps` directory.
 
 Run `bun run vendor:update:zig` from `packages/core` to create the archive from pinned upstream sources.
-The update script checks each download and applies the OpenTUI changes in `vendor/zig-deps`.
+The update script checks each download and applies the RomaTui changes in `vendor/zig-deps`.
 It removes unused source, creates a deterministic archive, and writes `zig-deps.sha256`.
 The script requires `curl`, `git`, GNU `tar`, `gzip`, and either `sha256sum` or `shasum`.
 
@@ -20,7 +20,7 @@ The Ghostty pin supports Zig 0.16. `ghostty-zig-0.17.patch` makes it compile on 
 library names, and the new reflection fields. Ghostty's own Zig 0.17 port (ghostty-org/ghostty#14519) landed
 in commit `3d07ef9`, after the pin, and makes the same kind of changes. Remove the patch when the pin moves
 to that commit or later.
-The OpenTUI uucode copy uses commit `d500967`, a Zig 0.17 port of commit `2826a37`, which contains the former
+The RomaTui uucode copy uses commit `d500967`, a Zig 0.17 port of commit `2826a37`, which contains the former
 pin `8ad04b7`. The Ghostty copy uses commit `ea62149`, a Zig 0.17 port of Ghostty's uucode pin, `9d55524`.
 Both ports change only Zig code, and the update script gives both copies the same Unicode data, so the
 generated tables do not change.

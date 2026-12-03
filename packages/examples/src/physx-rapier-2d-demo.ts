@@ -8,18 +8,18 @@ import {
   BoxRenderable,
   createCliRenderer,
   type KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import * as THREE from "three"
-import { SpriteAnimator, TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@opentui/three"
-import { SpriteResourceManager, type ResourceConfig } from "@opentui/three"
-import { PhysicsExplosionManager, type PhysicsExplosionHandle } from "@opentui/three"
-import { RapierPhysicsWorld } from "@opentui/three"
+import { SpriteAnimator, TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@romatui/three"
+import { SpriteResourceManager, type ResourceConfig } from "@romatui/three"
+import { PhysicsExplosionManager, type PhysicsExplosionHandle } from "@romatui/three"
+import { RapierPhysicsWorld } from "@romatui/three"
 import type { Collider, RigidBody, World } from "@dimforge/rapier2d-simd-compat"
 // @ts-expect-error Rapier does not publish types for its ESM subpath.
 import * as RAPIER from "@dimforge/rapier2d-simd-compat/rapier.es.js"
 import { MeshLambertNodeMaterial } from "three/webgpu"
-import { ThreeCliRenderer } from "@opentui/three"
+import { ThreeCliRenderer } from "@romatui/three"
 
 // @ts-ignore
 import cratePath from "./assets/concrete.png" with { type: "image/png" }

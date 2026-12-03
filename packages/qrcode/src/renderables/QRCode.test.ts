@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test"
-import { BoxRenderable, OptimizedBuffer } from "@opentui/core"
-import { createTestRenderer, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, OptimizedBuffer } from "@romatui/core"
+import { createTestRenderer, type TestRenderer } from "@romatui/core/testing"
 import { ErrorCorrectionLevel, QRCode, QrSegment } from "../lib/qrcode.js"
 import { QRCodeRenderable } from "./QRCode.js"
 
@@ -202,7 +202,7 @@ describe("QRCodeRenderable (native)", () => {
       flexDirection: "column",
     })
     const qr = new QRCodeRenderable(testRenderer, {
-      content: "https://opentui.com/docs/getting-started",
+      content: "https://romatui.com/docs/getting-started",
       quietZone: 4,
       scale: 2,
     })
@@ -224,7 +224,7 @@ describe("QRCodeRenderable (native)", () => {
       flexDirection: "column",
     })
     const qr = new QRCodeRenderable(testRenderer, {
-      content: "https://opentui.com/docs/getting-started",
+      content: "https://romatui.com/docs/getting-started",
       quietZone: 4,
       scale: 2,
       fallbackContent: "Resize for QR",
@@ -252,7 +252,7 @@ describe("QRCodeRenderable (native)", () => {
       justifyContent: "center",
     })
     const qr = new QRCodeRenderable(testRenderer, {
-      content: "opentui.com",
+      content: "romatui.com",
       quietZone: 4,
       scale: 2,
       fallbackContent: "Resize for QR",
@@ -340,7 +340,7 @@ describe("QRCodeRenderable (native)", () => {
       expect(paintTracker.counts.setCell).toBe(afterColorPaint.setCell)
       expect(paintTracker.counts.drawFrameBuffer).toBeGreaterThan(afterColorPaint.drawFrameBuffer)
 
-      qr.content = "HELLO OPENTUI"
+      qr.content = "HELLO ROMATUI"
       await renderOnce()
 
       expect(paintTracker.counts.fillRect).toBeGreaterThan(afterColorPaint.fillRect)

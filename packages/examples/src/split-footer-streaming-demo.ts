@@ -9,12 +9,12 @@ import {
   type CliRenderer,
   type KeyEvent,
   type ScrollbackSurface,
-} from "@opentui/core"
-import { RGBA, parseColor } from "@opentui/core"
-import { getTreeSitterClient } from "@opentui/core"
-import type { TextTableContent } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
-import type { TextChunk } from "@opentui/core"
+} from "@romatui/core"
+import { RGBA, parseColor } from "@romatui/core"
+import { getTreeSitterClient } from "@romatui/core"
+import type { TextTableContent } from "@romatui/core"
+import { SyntaxStyle } from "@romatui/core"
+import type { TextChunk } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const FOOTER_HEIGHT = 10

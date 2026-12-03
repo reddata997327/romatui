@@ -1,11 +1,11 @@
 ---
 title: Editing buffers and views
-description: Choose, operate, and dispose OpenTUI text and editing buffers without mixing byte, string, grapheme, or cell offsets
+description: Choose, operate, and dispose RomaTui text and editing buffers without mixing byte, string, grapheme, or cell offsets
 ---
 
 # Editing buffers and views
 
-This advanced reference is for component authors who need OpenTUI's public native text-buffer and editor layers.
+This advanced reference is for component authors who need RomaTui's public native text-buffer and editor layers.
 
 Use [Input](/docs/components/input), [Textarea](/docs/components/textarea), or [Code](/docs/components/code) for normal
 application UI. Use these classes when a custom renderable must own native text storage, wrapping, selection, editing,
@@ -26,7 +26,7 @@ Buffers and styles require an explicit owner. Use the destination's `renderer.na
 `ResourceContext` for standalone work. Views inherit their source buffer's owner and do not extend its lifetime.
 
 ```typescript
-import { ResourceContext, TextBuffer, TextBufferView } from "@opentui/core"
+import { ResourceContext, TextBuffer, TextBufferView } from "@romatui/core"
 
 const owner = new ResourceContext({ objectCapacity: 2, renderCellsMax: 1 })
 try {
@@ -196,7 +196,7 @@ settings of the editor that will hold the text. `Textarea` and `Input` use the r
 tab width:
 
 ```typescript
-import { createCliRenderer, measureEditText } from "@opentui/core"
+import { createCliRenderer, measureEditText } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 measureEditText("\f@file", { widthMethod: renderer.widthMethod }) // 7: ^L takes two cells
@@ -312,8 +312,8 @@ import {
   type NativeRenderableIntegration,
   type RenderContext,
   type TextBufferOptions,
-} from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+} from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 
 class SharedText extends TextBufferRenderable {
   static override readonly nativeIntegration: NativeRenderableIntegration = {

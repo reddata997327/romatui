@@ -17,7 +17,7 @@
 // changed documentation. opencode reads it and replies with the file; it can also read the repository and load the
 // writing-rsc and writing-ste skills. The reply must pass the release notes format check, or the draft is retried
 // once with the problems. The draft uses Claude Opus 5.5 with high reasoning through OpenCode; set
-// OPENTUI_RELEASE_NOTES_MODEL (provider/model#variant) to choose another model.
+// ROMATUI_RELEASE_NOTES_MODEL (provider/model#variant) to choose another model.
 import { spawnSync } from "node:child_process"
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
@@ -31,7 +31,7 @@ import { REPO_ROOT } from "../src/lib/repo-root"
 
 const NOTES_ROOT = join(REPO_ROOT, "packages/web/src/content/docs/releases")
 const API_ROOT = join(REPO_ROOT, "api")
-const SITE = "https://opentui.com"
+const SITE = "https://romatui.com"
 const PULL_REQUEST_BODY_LIMIT = 3000
 const DEFAULT_MODEL = "opencode/claude-opus-5-5#high"
 const COMMANDS = ["draft", "context", "github"]
@@ -84,7 +84,7 @@ async function draft(version: string, from: string | undefined, force: boolean) 
     console.log(`Keeping ${shown}. Pass --force to draft it again.`)
     return
   }
-  const directory = mkdtempSync(join(tmpdir(), "opentui-release-notes-"))
+  const directory = mkdtempSync(join(tmpdir(), "romatui-release-notes-"))
   const contextFile = join(directory, "context.md")
   writeFileSync(contextFile, await context(version, from))
 
@@ -118,7 +118,7 @@ function today(): string {
 }
 
 function opencode(message: string, file: string): string {
-  const model = process.env.OPENTUI_RELEASE_NOTES_MODEL || DEFAULT_MODEL
+  const model = process.env.ROMATUI_RELEASE_NOTES_MODEL || DEFAULT_MODEL
   const result = spawnSync("opencode", ["run", "--standalone", "--model", model, "--file", file, message], {
     cwd: REPO_ROOT,
     encoding: "utf8",
@@ -180,9 +180,9 @@ async function context(version: string, from = previousVersion(version)): Promis
     })
 
   return [
-    `# Release notes for OpenTUI ${version}`,
+    `# Release notes for RomaTui ${version}`,
     "",
-    `Write the release notes of OpenTUI ${version}, released on ${date}. The previous release is ${from}, so the`,
+    `Write the release notes of RomaTui ${version}, released on ${date}. The previous release is ${from}, so the`,
     `notes cover the changes from ${fromRef} to ${toRef}. Reply with only the file, starting with its frontmatter.`,
     "",
     "## Format",
@@ -195,7 +195,7 @@ async function context(version: string, from = previousVersion(version)): Promis
     "",
     "## Added",
     "",
-    "- **core:** `renderer.hitTest(x, y)` returns the renderable at a cell. See [Renderer](/docs/core-concepts/renderer). ([#1479](https://github.com/anomalyco/opentui/pull/1479))",
+    "- **core:** `renderer.hitTest(x, y)` returns the renderable at a cell. See [Renderer](/docs/core-concepts/renderer). ([#1479](https://github.com/anomalyco/romatui/pull/1479))",
     "```",
     "",
     `- Use only these sections, in this order, and only when they have entries: ${RELEASE_SECTIONS.join(", ")}.`,
@@ -215,7 +215,7 @@ async function context(version: string, from = previousVersion(version)): Promis
     "- Name APIs in backticks as they are exported. Use short, factual sentences. Do not use promotional words.",
     "- Write Markdown without HTML. Link only /docs pages and https URLs.",
     "- Link the documentation page of each change with a /docs URL from the list below, and only those URLs.",
-    "- End each bullet with its pull request links, such as ([#1479](https://github.com/anomalyco/opentui/pull/1479)).",
+    "- End each bullet with its pull request links, such as ([#1479](https://github.com/anomalyco/romatui/pull/1479)).",
     "- Cover each API change in the list below that application code would use or that breaks it. The release",
     "  page lists every API change separately, so do not copy the list.",
     "",
@@ -238,7 +238,7 @@ async function context(version: string, from = previousVersion(version)): Promis
     "",
     "## API changes",
     "",
-    "Lines from the published type declarations and, for opentui.h, the C ABI header: `-` removed, `+` added. A `-`",
+    "Lines from the published type declarations and, for romatui.h, the C ABI header: `-` removed, `+` added. A `-`",
     "and `+` of the same name is a change.",
     "",
     api ? ["```text", api, "```"].join("\n") : "No API changes.",

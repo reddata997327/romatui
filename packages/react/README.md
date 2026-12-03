@@ -1,6 +1,6 @@
-# @opentui/react
+# @romatui/react
 
-A React renderer for [OpenTUI Core](https://github.com/anomalyco/opentui). Build terminal user interfaces with React components, hooks, and state.
+A React renderer for [RomaTui Core](https://github.com/anomalyco/romatui). Build terminal user interfaces with React components, hooks, and state.
 
 ## Installation
 
@@ -13,14 +13,14 @@ bun create tui --template react
 Manual installation:
 
 ```bash
-bun install @opentui/react @opentui/core react
+bun install @romatui/react @romatui/core react
 ```
 
 ## Quick Start
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 function App() {
   return <text>Hello, world!</text>
@@ -42,7 +42,7 @@ Configure your `tsconfig.json`:
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@romatui/react",
     "strict": true,
     "skipLibCheck": true
   }
@@ -93,7 +93,7 @@ Configure your `tsconfig.json`:
 
 ### Components
 
-OpenTUI React includes these built-in components. Each component maps to an OpenTUI Core renderable:
+RomaTui React includes these built-in components. Each component maps to an RomaTui Core renderable:
 
 **Layout & Display:**
 
@@ -102,7 +102,7 @@ OpenTUI React includes these built-in components. Each component maps to an Open
 - **`<scrollbox>`** - A scrollable box
 - **`<ascii-font>`** - Display ASCII art text with different font styles
 
-For QR codes, call `registerQRCode()` from `@opentui/qrcode/react`. It registers the `<qr-code>` element.
+For QR codes, call `registerQRCode()` from `@romatui/qrcode/react`. It registers the `<qr-code>` element.
 
 **Input Components:**
 
@@ -144,8 +144,8 @@ Style a component with props or with the `style` prop:
 Creates a root for rendering a React tree with the given CLI renderer.
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 const renderer = await createCliRenderer({
   // Optional renderer configuration
@@ -163,16 +163,16 @@ createRoot(renderer).render(<App />)
 
 ### `render(element, config?)` (Removed)
 
-> **Removed:** `@opentui/react` does not export `render()`. Use `createRoot(renderer).render(node)` instead.
+> **Removed:** `@romatui/react` does not export `render()`. Use `createRoot(renderer).render(node)` instead.
 
 ### Hooks
 
 #### `useRenderer()`
 
-Access the OpenTUI renderer instance.
+Access the RomaTui renderer instance.
 
 ```tsx
-import { useRenderer } from "@opentui/react"
+import { useRenderer } from "@romatui/react"
 import { useEffect } from "react"
 
 function App() {
@@ -192,7 +192,7 @@ function App() {
 Handle keyboard events.
 
 ```tsx
-import { useKeyboard } from "@opentui/react"
+import { useKeyboard } from "@romatui/react"
 
 function App() {
   useKeyboard((key) => {
@@ -216,7 +216,7 @@ By default, the handler gets press events only. Press events include key repeats
 **Example with release events:**
 
 ```tsx
-import { useKeyboard } from "@opentui/react"
+import { useKeyboard } from "@romatui/react"
 import { useState } from "react"
 
 function App() {
@@ -250,8 +250,8 @@ function App() {
 Handle terminal paste events (bracketed paste).
 
 ```tsx
-import { decodePasteBytes } from "@opentui/core"
-import { usePaste } from "@opentui/react"
+import { decodePasteBytes } from "@romatui/core"
+import { usePaste } from "@romatui/react"
 
 function App() {
   usePaste((event) => {
@@ -265,14 +265,14 @@ function App() {
 
 **Parameters:**
 
-- `handler`: Callback function that receives a `PasteEvent` object with `bytes: Uint8Array` (decode with `decodePasteBytes` from `@opentui/core`)
+- `handler`: Callback function that receives a `PasteEvent` object with `bytes: Uint8Array` (decode with `decodePasteBytes` from `@romatui/core`)
 
 #### `useFocus(handler)`
 
 Subscribe to terminal window focus events. The handler runs when the terminal window gains focus.
 
 ```tsx
-import { useFocus } from "@opentui/react"
+import { useFocus } from "@romatui/react"
 
 function App() {
   useFocus(() => {
@@ -292,7 +292,7 @@ function App() {
 Subscribe to terminal window blur events. The handler runs when the terminal window loses focus.
 
 ```tsx
-import { useBlur } from "@opentui/react"
+import { useBlur } from "@romatui/react"
 
 function App() {
   useBlur(() => {
@@ -312,7 +312,7 @@ function App() {
 Handle text selection events, such as a mouse drag selection.
 
 ```tsx
-import { useSelectionHandler } from "@opentui/react"
+import { useSelectionHandler } from "@romatui/react"
 
 function App() {
   useSelectionHandler((selection) => {
@@ -333,7 +333,7 @@ function App() {
 Handle terminal resize events.
 
 ```tsx
-import { useOnResize, useRenderer } from "@opentui/react"
+import { useOnResize, useRenderer } from "@romatui/react"
 import { useEffect } from "react"
 
 function App() {
@@ -356,7 +356,7 @@ function App() {
 Get the current terminal dimensions. The hook updates them when the terminal resizes.
 
 ```tsx
-import { useTerminalDimensions } from "@opentui/react"
+import { useTerminalDimensions } from "@romatui/react"
 
 function App() {
   const { width, height } = useTerminalDimensions()
@@ -381,7 +381,7 @@ function App() {
 Create one `Timeline` for animations. The hook registers the timeline with the animation engine after mount. It pauses and unregisters the timeline during React effect cleanup.
 
 ```tsx
-import { useTimeline } from "@opentui/react"
+import { useTimeline } from "@romatui/react"
 import { useEffect, useState } from "react"
 
 function App() {
@@ -621,8 +621,8 @@ function App() {
 #### Textarea Component
 
 ```tsx
-import type { TextareaRenderable } from "@opentui/core"
-import { useKeyboard, useRenderer } from "@opentui/react"
+import type { TextareaRenderable } from "@romatui/core"
+import { useKeyboard, useRenderer } from "@romatui/react"
 import { useEffect, useRef } from "react"
 
 function App() {
@@ -652,7 +652,7 @@ function App() {
 Choose one option from a vertical list.
 
 ```tsx
-import type { SelectOption } from "@opentui/core"
+import type { SelectOption } from "@romatui/core"
 import { useState } from "react"
 
 function App() {
@@ -687,8 +687,8 @@ function App() {
 Create a theme once for its renderer, not during a component render. Release it after you destroy its consumers.
 
 ```tsx
-import { createCliRenderer, RGBA, SyntaxStyle } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer, RGBA, SyntaxStyle } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 const renderer = await createCliRenderer()
 const syntaxStyle = SyntaxStyle.fromStyles(
@@ -733,9 +733,9 @@ try {
 Display code with line numbers, and optionally add diff highlights or diagnostic indicators.
 
 ```tsx
-import type { LineNumberRenderable } from "@opentui/core"
-import { createCliRenderer, RGBA, SyntaxStyle } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import type { LineNumberRenderable } from "@romatui/core"
+import { createCliRenderer, RGBA, SyntaxStyle } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 import { useEffect, useRef } from "react"
 
 const renderer = await createCliRenderer()
@@ -808,8 +808,8 @@ For a complete interactive example with theme switching and keybindings, see [`e
 ### Login Form
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, useKeyboard } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot, useKeyboard } from "@romatui/react"
 import { useCallback, useState } from "react"
 
 function App() {
@@ -872,8 +872,8 @@ createRoot(renderer).render(<App />)
 ### Counter with Timer
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 import { useEffect, useState } from "react"
 
 function App() {
@@ -901,8 +901,8 @@ createRoot(renderer).render(<App />)
 ### System Monitor Animation
 
 ```tsx
-import { createCliRenderer, TextAttributes } from "@opentui/core"
-import { createRoot, useTimeline } from "@opentui/react"
+import { createCliRenderer, TextAttributes } from "@romatui/core"
+import { createRoot, useTimeline } from "@romatui/react"
 import { useEffect, useState } from "react"
 
 type Stats = {
@@ -985,8 +985,8 @@ createRoot(renderer).render(<App />)
 ### Styled Text Showcase
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 function App() {
   return (
@@ -1020,9 +1020,9 @@ createRoot(renderer).render(<App />)
 
 ## Component Extension
 
-To create a custom component, extend an OpenTUI Core renderable class and register it with `extend()`.
+To create a custom component, extend an RomaTui Core renderable class and register it with `extend()`.
 React calls the constructor with `{ id, ...props }`. After construction, React assigns the props to the instance again.
-This example overrides the `renderSelf()` [paint hook](https://opentui.com/docs/extend/custom-renderables#use-paint-hooks). The hook uses screen cell coordinates, so it places the label
+This example overrides the `renderSelf()` [paint hook](https://romatui.com/docs/extend/custom-renderables#use-paint-hooks). The hook uses screen cell coordinates, so it places the label
 relative to `this.x` and `this.y`:
 
 ```tsx
@@ -1033,8 +1033,8 @@ import {
   RGBA,
   type BoxOptions,
   type RenderContext,
-} from "@opentui/core"
-import { createRoot, extend } from "@opentui/react"
+} from "@romatui/core"
+import { createRoot, extend } from "@romatui/react"
 
 // Create custom component class
 class ButtonRenderable extends BoxRenderable {
@@ -1069,8 +1069,8 @@ class ButtonRenderable extends BoxRenderable {
 }
 
 // Add TypeScript support
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     consoleButton: typeof ButtonRenderable
   }
 }
@@ -1094,7 +1094,7 @@ createRoot(renderer).render(<App />)
 
 ## Using React DevTools
 
-OpenTUI React supports [React DevTools](https://github.com/facebook/react/tree/master/packages/react-devtools) for debugging your terminal applications. To enable DevTools integration:
+RomaTui React supports [React DevTools](https://github.com/facebook/react/tree/master/packages/react-devtools) for debugging your terminal applications. To enable DevTools integration:
 
 1. Install the optional peer dependency:
 

@@ -1,6 +1,6 @@
 {
   "format": [
-    "Code point runs [first, last, cells] with the cells a terminal draws each code point of the run in, alone, under every width method. first and last are hexadecimal. Read by packages/native/src/tests/utf8_test.zig, packages/core/src/tests/text-corpus.test.ts and packages/rust/crates/opentui/tests/text_corpus.rs."
+    "Code point runs [first, last, cells] with the cells a terminal draws each code point of the run in, alone, under every width method. first and last are hexadecimal. Read by packages/native/src/tests/utf8_test.zig, packages/core/src/tests/text-corpus.test.ts and packages/rust/crates/romatui/tests/text_corpus.rs."
   ],
   "runs": [
     ["0000", "0000", 0],

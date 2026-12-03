@@ -16,9 +16,9 @@ const treeSitterDefaultDataPath = resolve(tmpdir(), "tree-sitter-default-node-te
 const treeSitterMarkdownRenderableTestDataPath = resolve(tmpdir(), "tree-sitter-markdown-renderable-test-data")
 const treeSitterLineNumberTestDataPath = resolve(tmpdir(), "tree-sitter-line-number-test-data")
 const textBufferTestDataPath = resolve(tmpdir(), "text-buffer-node-test")
-const runtimeAssetTestDataPath = resolve(tmpdir(), "opentui-runtime-asset-node-test")
-const audioRecorderTestDataPath = resolve(tmpdir(), "opentui-audio-recorder-node-test")
-const imageTestDataPath = resolve(tmpdir(), "opentui-image-node-test")
+const runtimeAssetTestDataPath = resolve(tmpdir(), "romatui-runtime-asset-node-test")
+const audioRecorderTestDataPath = resolve(tmpdir(), "romatui-audio-recorder-node-test")
+const imageTestDataPath = resolve(tmpdir(), "romatui-image-node-test")
 const treeSitterClientTestDataPaths = [
   "tree-sitter-shared-test-data",
   "tree-sitter-injections-test-data",
@@ -72,7 +72,7 @@ try {
       JSON.stringify({
         type: "module",
         imports: {
-          "#opentui/runtime-assets": "./src/platform/runtime-assets.node.js",
+          "#romatui/runtime-assets": "./src/platform/runtime-assets.node.js",
         },
       }),
     )

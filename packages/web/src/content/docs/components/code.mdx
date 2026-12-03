@@ -11,7 +11,7 @@ description: Display syntax-highlighted code with Tree-sitter
 
 | Field           | Availability         |
 | --------------- | -------------------- |
-| Package         | `@opentui/core`      |
+| Package         | `@romatui/core`      |
 | Core renderable | `CodeRenderable`     |
 | React           | `<code>` (automatic) |
 | Solid           | `<code>` (automatic) |
@@ -22,7 +22,7 @@ description: Display syntax-highlighted code with Tree-sitter
 ### Renderable API
 
 ```typescript
-import { CodeRenderable, createCliRenderer, SyntaxStyle, RGBA } from "@opentui/core"
+import { CodeRenderable, createCliRenderer, SyntaxStyle, RGBA } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -72,7 +72,7 @@ Changes to an input object or a returned value do not change the registered styl
 To change a style, call `registerStyle()` again.
 
 ```typescript
-import { SyntaxStyle, RGBA, parseColor } from "@opentui/core"
+import { SyntaxStyle, RGBA, parseColor } from "@romatui/core"
 
 const syntaxStyle = SyntaxStyle.fromStyles(
   {
@@ -146,7 +146,7 @@ Each style definition can include:
 
 ## Supported languages
 
-OpenTUI bundles Tree-sitter parsers for these languages:
+RomaTui bundles Tree-sitter parsers for these languages:
 
 - JavaScript and JSX
 - TypeScript and TSX
@@ -217,7 +217,7 @@ const code = new CodeRenderable(renderer, {
 Use `LineNumberRenderable` to add line numbers:
 
 ```typescript
-import { CodeRenderable, LineNumberRenderable, RGBA, ScrollBoxRenderable, SyntaxStyle } from "@opentui/core"
+import { CodeRenderable, LineNumberRenderable, RGBA, ScrollBoxRenderable, SyntaxStyle } from "@romatui/core"
 
 const sourceCode = "const answer = 42\nconsole.log(answer)\n"
 const syntaxStyle = SyntaxStyle.fromStyles(

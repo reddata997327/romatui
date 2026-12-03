@@ -179,7 +179,7 @@ export function createHarness(): Harness {
   const mkServer: Harness["mkServer"] = (handler, extra) =>
     track(createServer({ auth: "open", startupBanner: false, hostKey: { pem: HOST_KEY }, ...extra }).serve(handler))
 
-  const tmpDir = (prefix = "opentui-ssh-"): string => {
+  const tmpDir = (prefix = "romatui-ssh-"): string => {
     const d = mkdtempSync(join(tmpdir(), prefix))
     dirs.push(d)
     return d

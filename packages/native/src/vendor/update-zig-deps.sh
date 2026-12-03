@@ -12,8 +12,8 @@ GHOSTTY_COMMIT=aeda37b305ee3d897ff1bfeddfe39d7fa9366a74
 GHOSTTY_SHA256=5ee98bf64d6cd93deded555b83d335ca20aca799536d1c7cae1a5d6b7799038e
 UUCODE_GHOSTTY_COMMIT=ea62149739404a73c202b48a33bf6dd2af4bd9b0
 UUCODE_GHOSTTY_SHA256=f37c4071a217853450d084cb9c12b6d4b68f887eb9cb42fe77a84f86056eacbf
-UUCODE_OPENTUI_COMMIT=d500967026220f5e283088dc69e95aa79cdaa5a0
-UUCODE_OPENTUI_SHA256=94e85a3754410df19d08344e3ed562a6a4cd7b6e0c5fbce7de55b54b6e9eca66
+UUCODE_ROMATUI_COMMIT=d500967026220f5e283088dc69e95aa79cdaa5a0
+UUCODE_ROMATUI_SHA256=94e85a3754410df19d08344e3ed562a6a4cd7b6e0c5fbce7de55b54b6e9eca66
 YOGA_COMMIT=41118bd3a86c637fdb43a90fd596e78375137d0f
 YOGA_SHA256=afddb3b7c273642223d4237f82a41a5bfe1ad865fff1317ef6c38eaf7c9026a4
 
@@ -27,7 +27,7 @@ else
 fi
 
 # The archive and every input that produced it: this script's pins and the
-# OpenTUI changes. A mismatch means one changed without the other.
+# RomaTui changes. A mismatch means one changed without the other.
 manifest() (
   cd "$VENDOR_DIR"
   for path in zig-deps.tar.gz update-zig-deps.sh zig-deps/*; do
@@ -74,7 +74,7 @@ extract() {
   tar -xzf "$archive" --strip-components=1 -C "$destination"
 }
 
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/opentui-zig-vendor.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/romatui-zig-vendor.XXXXXX")
 cleanup() {
   rm -rf "$TMP_DIR"
   rm -f "$OUTPUT_TMP"
@@ -86,7 +86,7 @@ DEPS_DIR="$TMP_DIR/zig-deps"
 
 download "https://github.com/ghostty-org/ghostty/archive/$GHOSTTY_COMMIT.tar.gz" "$TMP_DIR/ghostty.tar.gz" "$GHOSTTY_SHA256"
 download "https://github.com/jacobsandlund/uucode/archive/$UUCODE_GHOSTTY_COMMIT.tar.gz" "$TMP_DIR/uucode-ghostty.tar.gz" "$UUCODE_GHOSTTY_SHA256"
-download "https://github.com/jacobsandlund/uucode/archive/$UUCODE_OPENTUI_COMMIT.tar.gz" "$TMP_DIR/uucode-opentui.tar.gz" "$UUCODE_OPENTUI_SHA256"
+download "https://github.com/jacobsandlund/uucode/archive/$UUCODE_ROMATUI_COMMIT.tar.gz" "$TMP_DIR/uucode-romatui.tar.gz" "$UUCODE_ROMATUI_SHA256"
 download "https://github.com/facebook/yoga/archive/$YOGA_COMMIT.tar.gz" "$TMP_DIR/yoga.tar.gz" "$YOGA_SHA256"
 
 extract "$TMP_DIR/ghostty.tar.gz" "$SOURCE_DIR/ghostty"
@@ -100,17 +100,17 @@ cp "$VENDOR_DIR/zig-deps/ghostty-build.zig.zon" "$DEPS_DIR/ghostty/build.zig.zon
 git -C "$DEPS_DIR/ghostty" apply "$VENDOR_DIR/zig-deps/ghostty-shared-deps.patch"
 git -C "$DEPS_DIR/ghostty" apply "$VENDOR_DIR/zig-deps/ghostty-zig-0.17.patch"
 
-for name in uucode-ghostty uucode-opentui; do
+for name in uucode-ghostty uucode-romatui; do
   extract "$TMP_DIR/$name.tar.gz" "$SOURCE_DIR/$name"
   mkdir -p "$DEPS_DIR/$name"
   cp -R "$SOURCE_DIR/$name/LICENSE.md" "$SOURCE_DIR/$name/build.zig" "$SOURCE_DIR/$name/build.zig.zon" \
     "$SOURCE_DIR/$name/src" "$SOURCE_DIR/$name/ucd" "$DEPS_DIR/$name/"
 done
 # Ghostty needs the newer uucode code, but its Unicode 18 data would give the embedded terminal other
-# widths than OpenTUI text (Unicode 17) and most hosts. Keep OpenTUI's Unicode 17 data files in both
+# widths than RomaTui text (Unicode 17) and most hosts. Keep RomaTui's Unicode 17 data files in both
 # copies; revisit this on the next Ghostty update.
-(cd "$DEPS_DIR/uucode-opentui/ucd" && find . -name '*.txt') | while read -r path; do
-  cp "$DEPS_DIR/uucode-opentui/ucd/$path" "$DEPS_DIR/uucode-ghostty/ucd/$path"
+(cd "$DEPS_DIR/uucode-romatui/ucd" && find . -name '*.txt') | while read -r path; do
+  cp "$DEPS_DIR/uucode-romatui/ucd/$path" "$DEPS_DIR/uucode-ghostty/ucd/$path"
 done
 
 extract "$TMP_DIR/yoga.tar.gz" "$SOURCE_DIR/yoga"
@@ -134,7 +134,7 @@ find "$DEPS_DIR" -type d -exec chmod 0755 {} +
 find "$DEPS_DIR" -type f -exec chmod 0644 {} +
 ARCHIVE="$TMP_DIR/zig-deps.tar"
 tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner -C "$DEPS_DIR" \
-  -cf "$ARCHIVE" ghostty uucode-ghostty uucode-opentui yoga
+  -cf "$ARCHIVE" ghostty uucode-ghostty uucode-romatui yoga
 gzip -n -9 "$ARCHIVE"
 cp "$ARCHIVE.gz" "$OUTPUT_TMP"
 mv "$OUTPUT_TMP" "$OUTPUT"

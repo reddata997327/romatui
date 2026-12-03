@@ -31,10 +31,10 @@ runs:
           cp -L "$bun_path" "${dump_dir}/bun" || true
         fi
 
-        native_lib="$(find "${GITHUB_WORKSPACE}/packages/core/node_modules/@opentui" \
-          -name 'libopentui.so' -print -quit 2>/dev/null || true)"
+        native_lib="$(find "${GITHUB_WORKSPACE}/packages/core/node_modules/@romatui" \
+          -name 'libromatui.so' -print -quit 2>/dev/null || true)"
         if [ -n "$native_lib" ]; then
-          cp -L "$native_lib" "${dump_dir}/libopentui.so" || true
+          cp -L "$native_lib" "${dump_dir}/libromatui.so" || true
         fi
 
         copy_if_present() {

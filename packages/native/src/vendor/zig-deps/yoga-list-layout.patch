@@ -56,7 +56,7 @@ index 3656146..c774da0 100644
  namespace facebook::yoga {
  
  constinit std::atomic<uint32_t> gCurrentGenerationCount(0);
-+// OpenTUI: list row epochs, slot stamps, and list pass ids; never 0.
++// RomaTui: list row epochs, slot stamps, and list pass ids; never 0.
 +constinit std::atomic<uint64_t> gListStamp(0);
  
  static bool hasAutoHorizontalMargin(const Style& style) {
@@ -65,7 +65,7 @@ index 3656146..c774da0 100644
    }
  }
  
-+// OpenTUI: a list box replaces STEPs 3-7 with the steps that flex takes for a
++// RomaTui: a list box replaces STEPs 3-7 with the steps that flex takes for a
 +// child that does not flex in a single-line column: STEP 3's basis, STEP 5's
 +// call, justifyMainAxis at flex-start, and STEP 7's alignment. Rows never grow
 +// or shrink; the box's flexDirection, flexWrap, and justifyContent, a row's
@@ -745,7 +745,7 @@ index 3656146..c774da0 100644
    // At this point we know we're going to perform work. Ensure that each child
 -  // has a mutable copy.
 -  node->cloneChildrenIfNeeded();
-+  // has a mutable copy. OpenTUI: list mode exists only on the scene's config,
++  // has a mutable copy. RomaTui: list mode exists only on the scene's config,
 +  // which never shares a node, so a list skips the walk over its rows.
 +  if (!node->listLayout()) {
 +    node->cloneChildrenIfNeeded();
@@ -783,7 +783,7 @@ index 3656146..c774da0 100644
  
    // Max main dimension of all the lines.
    float maxLineMainDim = 0;
-+  // OpenTUI: a list without absolute or static rows has no STEP 11 work.
++  // RomaTui: a list without absolute or static rows has no STEP 11 work.
 +  bool hasOutOfFlowRows = true;
 +  if (node->listLayout()) {
 +    calculateListLayout(
@@ -822,7 +822,7 @@ index 3656146..c774da0 100644
      const bool needsCrossTrailingPos = needsTrailingPosition(crossAxis);
  
      if (needsMainTrailingPos || needsCrossTrailingPos) {
-+      // OpenTUI: a list's clean rows keep their trailing positions: they
++      // RomaTui: a list's clean rows keep their trailing positions: they
 +      // change only with the list's width, and then the list visits them.
 +      const ListState* list = node->listState();
 +      const uint64_t pass = list != nullptr ? list->pass : 0;
@@ -855,9 +855,9 @@ index 0cc7c67..77e6261 100644
  namespace facebook::yoga {
  
 +#ifdef OT_YOGA_TEST_ALLOCATOR
-+// OpenTUI: rows that list walks visited (calculateListLayout).
++// RomaTui: rows that list walks visited (calculateListLayout).
 +inline thread_local uint32_t testListVisitCount = 0;
-+// OpenTUI: the list row memo: 0 off, 1 on, 2 on and checking each reuse.
++// RomaTui: the list row memo: 0 off, 1 on, 2 on and checking each reuse.
 +inline thread_local uint32_t testListMemo = 1;
 +#endif
 +
@@ -872,7 +872,7 @@ index 9dab727..07a74d5 100644
    // to this node's children; NaN before the first pass and after a reset.
    std::array<double, 2> roundedOrigin = {{YGUndefined, YGUndefined}};
  
-+  // OpenTUI: the epoch of a list row's stored results; 0 after any reset.
++  // RomaTui: the epoch of a list row's stored results; 0 after any reset.
 +  uint64_t listEpoch = 0;
 +
    Direction direction() const {
@@ -904,7 +904,7 @@ index e971de2..3ef1f8d 100644
  
  namespace facebook::yoga {
  
-+// OpenTUI: a list box's stored row results (calculateListLayout). A slot is one
++// RomaTui: a list box's stored row results (calculateListLayout). A slot is one
 +// pass key: slot 0 is the layout pass, slots 1-3 measure passes.
 +struct ListSlot {
 +  float innerWidth = 0;
@@ -971,7 +971,7 @@ index e971de2..3ef1f8d 100644
      heightCapOnlyClamps_ = heightCapOnlyClamps;
    }
  
-+  // OpenTUI: lays out the in-flow children as a list (calculateListLayout).
++  // RomaTui: lays out the in-flow children as a list (calculateListLayout).
 +  bool listLayout() const {
 +    return listLayout_;
 +  }

@@ -149,7 +149,7 @@ Native code reads each resource that a command names when it plays the command, 
 A command whose buffer, view, image, node, or Unicode handle was destroyed before playback draws nothing.
 Native code checks the stream's framing and slot order before painting. It checks each command's contents when it plays the command.
 Any other invalid stream or command fails the step and cancels the attempt without presenting cells.
-The [checked header](https://github.com/anomalyco/opentui/blob/main/packages/native/include/opentui.h) defines every record layout.
+The [checked header](https://github.com/anomalyco/romatui/blob/main/packages/native/include/romatui.h) defines every record layout.
 
 ## Commit the draft, then complete output
 
@@ -265,7 +265,7 @@ The stream limits are `OT_SCENE_MUTATIONS_MAX` (4,096) records and `OT_SCENE_PRO
 At the record limit, the flush stops before record 4,097 and keeps the accepted records.
 Style records use 40 bytes. Visual records use 32 to 88 bytes.
 
-Use the [checked header](https://github.com/anomalyco/opentui/blob/main/packages/native/include/opentui.h) for masks, exact sizes, padding, and field encodings.
+Use the [checked header](https://github.com/anomalyco/romatui/blob/main/packages/native/include/romatui.h) for masks, exact sizes, padding, and field encodings.
 The [Core driver](/docs/native/core#send-changes-before-native-work-continues) stages and coalesces property writes before this call.
 
 ## Change the scene during a frame

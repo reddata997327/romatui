@@ -32,7 +32,7 @@ perform a physical read outside that table range, but forming the pre-array
 pointer is outside C's array-pointer model. Zig/Clang bounds instrumentation
 therefore aborts before the effective lookup can complete.
 
-OpenTUI isolates the implementation in `image-resize-shim.c` and passes
+RomaTui isolates the implementation in `image-resize-shim.c` and passes
 `-fno-sanitize=bounds` only for that translation unit. Pointer-overflow,
 alignment, and every other sanitizer category remain enabled when the build
 enables them. In particular, do not add `pointer-overflow` to this suppression:
@@ -71,7 +71,7 @@ only its JPEG decoder enabled. SHA-256:
 
 Patched SHA-256: `1657895e86c730668cc5af6d3c8ae8f80b67c64f2ade81c44c40cee70fba555e`.
 
-`STBI_STRICT_JPEG` is an OpenTUI-local extension that rejects streams when
+`STBI_STRICT_JPEG` is an RomaTui-local extension that rejects streams when
 decoding needs synthetic zero bits after reaching a marker or end of input.
 
 The exact local changes are in `patches/`. Update with `bun run vendor:update:images` from `packages/core`; see `../README.md`.

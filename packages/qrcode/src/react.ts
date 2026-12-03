@@ -1,8 +1,8 @@
-import { extend } from "@opentui/react"
+import { extend } from "@romatui/react"
 import { QRCodeRenderable } from "./renderables/QRCode.js"
 
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     "qr-code": typeof QRCodeRenderable
   }
 }

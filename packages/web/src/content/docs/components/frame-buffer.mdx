@@ -11,7 +11,7 @@ description: Draw cells, text, images, and effects into a custom rendering surfa
 
 | Field           | Availability            |
 | --------------- | ----------------------- |
-| Package         | `@opentui/core`         |
+| Package         | `@romatui/core`         |
 | Core renderable | `FrameBufferRenderable` |
 | React           | Unavailable             |
 | Solid           | Unavailable             |
@@ -22,7 +22,7 @@ description: Draw cells, text, images, and effects into a custom rendering surfa
 ### Renderable API
 
 ```typescript
-import { FrameBufferRenderable, RGBA, createCliRenderer } from "@opentui/core"
+import { FrameBufferRenderable, RGBA, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -171,7 +171,7 @@ Apply native 4x4 RGBA matrix transforms for post-processing effects. Use `colorM
 transforms, and `colorMatrix` when you want to target specific cells.
 
 ```typescript
-import { INVERT_MATRIX, TargetChannel } from "@opentui/core"
+import { INVERT_MATRIX, TargetChannel } from "@romatui/core"
 
 // Full-buffer transform
 canvas.frameBuffer.colorMatrixUniform(INVERT_MATRIX, 1.0, TargetChannel.Both)
@@ -196,7 +196,7 @@ See [Color matrix reference](/docs/reference/color-matrix) for matrix layout, ma
 ## Example: game canvas
 
 ```typescript
-import { FrameBufferRenderable, RGBA, createCliRenderer } from "@opentui/core"
+import { FrameBufferRenderable, RGBA, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 

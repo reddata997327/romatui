@@ -9,7 +9,7 @@ if (isWorkerRuntime) {
   // Every Worker loads its own library, but they share the process default config.
   const live: Node[] = []
   for (let index = 0; index < iterations; index++) {
-    live.push(Yoga.Node.createForOpenTUI())
+    live.push(Yoga.Node.createForRomaTui())
     if (live.length > 8) live.splice((index * 7) % live.length, 1)[0]!.free()
   }
   for (const node of live) node.free()
@@ -35,7 +35,7 @@ if (isWorkerRuntime) {
   }
 
   // Claiming the shared config's callbacks walks every node of that config.
-  const node = Yoga.Node.createForOpenTUI()
+  const node = Yoga.Node.createForRomaTui()
   node.setMeasureFunc(() => ({ width: 3, height: 1 }))
   node.calculateLayout()
   const width = node.getComputedWidth()

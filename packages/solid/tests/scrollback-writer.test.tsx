@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "bun:test"
-import { Renderable, TextAttributes, TextRenderable, getLinkId, parseColor, type OptimizedBuffer } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { Renderable, TextAttributes, TextRenderable, getLinkId, parseColor, type OptimizedBuffer } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 import { onCleanup } from "solid-js"
 import { createScrollbackWriter, useRenderer, useTerminalDimensions, writeSolidToScrollback } from "../index.js"
 

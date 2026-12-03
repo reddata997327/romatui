@@ -16,11 +16,11 @@ import {
   type KeyEvent,
   type SelectOption,
   type ThemeMode,
-} from "@opentui/core"
-import { measureText } from "@opentui/core"
+} from "@romatui/core"
+import { measureText } from "@romatui/core"
 import * as boxExample from "./fonts.js"
 import * as framebufferExample from "./framebuffer-demo.js"
-import * as opentuiDemo from "./opentui-demo.js"
+import * as romatuiDemo from "./romatui-demo.js"
 import * as nestedZIndexDemo from "./nested-zindex-demo.js"
 import * as relativePositioningDemo from "./relative-positioning-demo.js"
 import * as transparencyDemo from "./transparency-demo.js"
@@ -111,7 +111,7 @@ interface ExampleModule {
   destroy?: (renderer: CliRenderer) => void | Promise<void>
 }
 
-declare const OPENTUI_BUN_ONLY_EXAMPLES: boolean | undefined
+declare const ROMATUI_BUN_ONLY_EXAMPLES: boolean | undefined
 
 interface CategoryMenuValue {
   kind: "category"
@@ -155,8 +155,8 @@ interface ExampleTheme {
 
 const DEFAULT_THEME_MODE: ThemeMode = "dark"
 const isBunRuntime = typeof process !== "undefined" && typeof process.versions?.bun === "string"
-const includeThreeExamples = typeof OPENTUI_BUN_ONLY_EXAMPLES === "boolean" ? OPENTUI_BUN_ONLY_EXAMPLES : isBunRuntime
-const MENU_TERMINAL_TITLE = "OpenTUI Examples"
+const includeThreeExamples = typeof ROMATUI_BUN_ONLY_EXAMPLES === "boolean" ? ROMATUI_BUN_ONLY_EXAMPLES : isBunRuntime
+const MENU_TERMINAL_TITLE = "RomaTui Examples"
 const EXAMPLES_BOX_TITLE = "Examples"
 const EXAMPLE_NAME_INDENT = "  "
 const EXAMPLE_DESCRIPTION_INDENT = "    "
@@ -174,8 +174,8 @@ const CATEGORY_LABELS: Record<ExampleCategory, string> = {
 function unavailableThreeExample(name: string, description: string): ExampleDefinition {
   return {
     name,
-    description: `${description} (Requires @opentui/three in Node.js)`,
-    unavailableMessage: "This example requires @opentui/three and remains disabled in the Node.js examples bundle.",
+    description: `${description} (Requires @romatui/three in Node.js)`,
+    unavailableMessage: "This example requires @romatui/three and remains disabled in the Node.js examples bundle.",
   }
 }
 
@@ -316,10 +316,10 @@ const EXAMPLE_SECTIONS: ExampleSection[] = [
       destroy: nestedZIndexDemo.destroy,
     },
     {
-      name: "OpenTUI Demo",
+      name: "RomaTui Demo",
       description: "Multi-tab demo with various features",
-      run: opentuiDemo.run,
-      destroy: opentuiDemo.destroy,
+      run: romatuiDemo.run,
+      destroy: romatuiDemo.destroy,
     },
     {
       name: "Relative Positioning Demo",
@@ -881,7 +881,7 @@ export class ExampleSelector {
     this.renderer.root.add(this.menuContainer)
 
     // Title
-    const titleText = "OPENTUI EXAMPLES"
+    const titleText = "ROMATUI EXAMPLES"
     const titleFont = "tiny"
     const { width: titleWidth } = measureText({ text: titleText, font: titleFont })
     const centerX = Math.floor(width / 2) - Math.floor(titleWidth / 2)

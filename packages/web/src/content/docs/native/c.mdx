@@ -5,12 +5,12 @@ description: Build the native library and use the checked C interface to create 
 
 # C
 
-The C interface exposes native resources, scene nodes, and ordered output through `opentui.h`.
+The C interface exposes native resources, scene nodes, and ordered output through `romatui.h`.
 This guide builds a box with a text label, renders `Hello`, changes the label to `Ready`, and renders again.
 The program writes output to files, so you can run it without changing your terminal's state.
 
 It links the native library and needs no JavaScript runtime.
-The [C ABI reference](/docs/api/c) lists every declaration in `opentui.h` with the release that added it.
+The [C ABI reference](/docs/api/c) lists every declaration in `romatui.h` with the release that added it.
 
 ## Build the library
 
@@ -46,7 +46,7 @@ The `RECORD` macro fills in the size and ABI version that every versioned record
 `CHECK` reports a native error and jumps to cleanup. Both macros are helpers in this example, not library APIs.
 
 ```c example=setup
-#include "opentui.h"
+#include "romatui.h"
 #include <inttypes.h>
 #include <stdio.h>
 
@@ -218,7 +218,7 @@ From the native workspace directory on Linux x86_64 glibc:
 
 ```sh
 cc -std=c11 -Wall -Wextra -Werror -Ilib/x86_64-linux native-hello.c \
-  -Llib/x86_64-linux -Wl,-rpath,"$PWD/lib/x86_64-linux" -lopentui -o native-hello
+  -Llib/x86_64-linux -Wl,-rpath,"$PWD/lib/x86_64-linux" -lromatui -o native-hello
 ./native-hello
 ```
 
@@ -342,7 +342,7 @@ Rendering and pumping also return outcomes that tell the host what work remains.
 
 For each versioned record, set its exact `struct_size` and `abi_version`. Set unused fields and reserved storage to zero.
 Plain values such as `ot_handle` and `ot_output_ticket` do not have those fields.
-Use the declarations in `opentui.h`, not packed copies of them.
+Use the declarations in `romatui.h`, not packed copies of them.
 
 | Status                                                                     | What to do                                                            |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -353,7 +353,7 @@ Use the declarations in `opentui.h`, not packed copies of them.
 | `OT_OUTPUT_BACKPRESSURE`                                                   | Deliver pending output before retrying an admissible write            |
 | `OT_STALE_FRAME`, `OT_STALE_OUTPUT`, `OT_STALE_LEASE`                      | Stop using the old ticket or lease. A stale lease still needs release |
 
-This is not the full status list. Each operation's contract in `opentui.h` defines what a failure leaves behind.
+This is not the full status list. Each operation's contract in `romatui.h` defines what a failure leaves behind.
 For example, a failed `ot_session_write` accepts no bytes, but `ot_scene_flush` can keep a prefix of its changes without rollback.
 Do not assume that every failure leaves output fields or drawing cells unchanged.
 
@@ -372,17 +372,17 @@ Another target string builds into a `lib/` directory with that name.
 
 | Platform | Shared library                                | Static library       |
 | -------- | --------------------------------------------- | -------------------- |
-| Linux    | `libopentui.so`                               | `libopentui.a`       |
-| macOS    | `libopentui.dylib`                            | `libopentui.a`       |
-| Windows  | `opentui.dll`, with `opentui.lib` for imports | `opentui-static.lib` |
+| Linux    | `libromatui.so`                               | `libromatui.a`       |
+| macOS    | `libromatui.dylib`                            | `libromatui.a`       |
+| Windows  | `romatui.dll`, with `romatui.lib` for imports | `romatui-static.lib` |
 
 Static consumers also need the platform libraries, and on macOS and Windows the C++ runtime.
 The Linux archive carries its own, private libc++.
 
-The npm platform packages, such as `@opentui/core-linux-x64`, ship the shared library with the `opentui.h` it was built from, and `opentui.lib` on Windows.
+The npm platform packages, such as `@romatui/core-linux-x64`, ship the shared library with the `romatui.h` it was built from, and `romatui.lib` on Windows.
 They do not ship the static libraries, which are four to seven times the size of the shared ones; the native archives of each GitHub release include them.
-To link the shared library from npm, add the package directory, such as `node_modules/@opentui/core-linux-x64`, to the include and library search paths.
-The [Rust](/docs/bindings/rust/install) crates link it when `OPENTUI_LIB_DIR` names that directory and, on Linux and macOS, their default `static` feature is off.
+To link the shared library from npm, add the package directory, such as `node_modules/@romatui/core-linux-x64`, to the include and library search paths.
+The [Rust](/docs/bindings/rust/install) crates link it when `ROMATUI_LIB_DIR` names that directory and, on Linux and macOS, their default `static` feature is off.
 
 To run the C acceptance test against the host's shared and static libraries, run this from the native workspace:
 

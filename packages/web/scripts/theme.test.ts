@@ -12,7 +12,7 @@ function page({
   blocked = false,
   control = true,
   ready = true,
-  url = "https://opentui.test/docs",
+  url = "https://romatui.test/docs",
 } = {}) {
   const root = { dataset: {} as Record<string, string> }
   const metas = [{ content: "#ffffff" }, { content: "#000000" }]
@@ -132,23 +132,23 @@ test("pages without a theme control still restore the saved theme", () => {
 })
 
 test("a theme preview link selects and remembers cobalt before the body loads", () => {
-  const view = page({ saved: "dark", ready: false, url: "https://opentui.test/docs?path=core&theme=cobalt#code" })
+  const view = page({ saved: "dark", ready: false, url: "https://romatui.test/docs?path=core&theme=cobalt#code" })
   expect(view.root.dataset.theme).toBe("cobalt")
   expect(view.storage.get("theme")).toBe("cobalt")
   expect(view.metas.map((meta) => meta.content)).toEqual(["#fffdf8", "#fffdf8"])
-  expect(view.location.href).toBe("https://opentui.test/docs?path=core#code")
+  expect(view.location.href).toBe("https://romatui.test/docs?path=core#code")
 })
 
 test.each([false, true])("old Martens links select cobalt when storage is blocked: %s", (blocked) => {
-  const view = page({ saved: "light", blocked, url: "https://opentui.test/docs?theme=martens#code" })
+  const view = page({ saved: "light", blocked, url: "https://romatui.test/docs?theme=martens#code" })
   expect(view.root.dataset.theme).toBe("cobalt")
   expect(view.toggle.ariaLabel).toBe("Use dark mode")
-  expect(view.location.href).toBe("https://opentui.test/docs#code")
+  expect(view.location.href).toBe("https://romatui.test/docs#code")
   if (!blocked) expect(view.storage.get("theme")).toBe("cobalt")
 })
 
 test("consumed preview links do not override a later theme choice on reload", () => {
-  const view = page({ url: "https://opentui.test/?theme=cobalt" })
+  const view = page({ url: "https://romatui.test/?theme=cobalt" })
   view.click()
   expect(view.root.dataset.theme).toBe("dark")
   const reloaded = page({ saved: view.storage.get("theme"), url: view.location.href })
@@ -156,8 +156,8 @@ test("consumed preview links do not override a later theme choice on reload", ()
 })
 
 test("preview links work without storage, and unknown theme names are ignored", () => {
-  expect(page({ blocked: true, url: "https://opentui.test/?theme=cobalt" }).root.dataset.theme).toBe("cobalt")
-  const view = page({ saved: "dark", url: "https://opentui.test/?theme=__proto__" })
+  expect(page({ blocked: true, url: "https://romatui.test/?theme=cobalt" }).root.dataset.theme).toBe("cobalt")
+  const view = page({ saved: "dark", url: "https://romatui.test/?theme=__proto__" })
   expect(view.root.dataset.theme).toBe("dark")
   expect(view.storage.get("theme")).toBe("dark")
 })
@@ -180,7 +180,7 @@ function greet() { return "hello" }
 const renderer = createCliRenderer()
 const label = new TextRenderable(renderer, {})
 const view = <text>{count}</text>`,
-      { lang: "tsx", theme: "opentui-cobalt" },
+      { lang: "tsx", theme: "romatui-cobalt" },
     )
     const segments = tokens.flat() as Array<{ content: string; color: string; fontStyle: number }>
     const token = (text: string) => segments.find((segment) => segment.content.includes(text))
@@ -217,7 +217,7 @@ const view = <text>{count}</text>`,
 })
 
 test("wordmark ink plates preserve the letters and overlap only at the p and t joins", async () => {
-  const svg = await readFile(new URL("../src/components/OpenTUILogo.astro", import.meta.url), "utf8")
+  const svg = await readFile(new URL("../src/components/RomaTuiLogo.astro", import.meta.url), "utf8")
   const plates = [...svg.matchAll(/data-ink="(cyan|magenta|yellow)"\s+d="([^"]+)"/g)]
   expect(plates.map((plate) => plate[1])).toEqual(["cyan", "magenta", "yellow"])
 

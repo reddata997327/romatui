@@ -8,7 +8,7 @@ description: Parse everyday colors and understand palette-relative color intent
 Most color options accept `ColorInput`, which is `string | RGBA`. Use a string for ordinary component styling and `RGBA` for computed values.
 
 ```typescript
-import { BoxRenderable, TextRenderable, createCliRenderer, parseColor } from "@opentui/core"
+import { BoxRenderable, TextRenderable, createCliRenderer, parseColor } from "@romatui/core"
 
 const accent = parseColor("#22c55e")
 const renderer = await createCliRenderer()
@@ -43,7 +43,7 @@ An invalid string logs a warning and returns opaque magenta. `parseColor()` does
 `RGBA` stores four 8-bit channels. The class exposes normalized channel getters from `0` to `1`.
 
 ```typescript
-import { RGBA } from "@opentui/core"
+import { RGBA } from "@romatui/core"
 
 const fromBytes = RGBA.fromInts(34, 197, 94)
 const fromFloats = RGBA.fromValues(0.13, 0.77, 0.37, 0.5)
@@ -111,7 +111,7 @@ Every `RGBA` also carries one color intent:
 | `"default"` | `defaultForeground(snapshot?)` or `defaultBackground(snapshot?)` | Use the terminal's default foreground or background for the target channel. |
 
 ```typescript
-import { RGBA } from "@opentui/core"
+import { RGBA } from "@romatui/core"
 
 const warning = RGBA.fromIndex(3)
 const foreground = RGBA.defaultForeground()

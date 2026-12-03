@@ -4,11 +4,11 @@ import { join, relative, sep } from "node:path"
 import { gzipSync } from "node:zlib"
 
 // Publishes the skill through the skills CLI well-known discovery (schema 0.2.0): an index.json at
-// <path>/.well-known/agent-skills/ that points to one archive. `npx skills add https://opentui.com<path>`
+// <path>/.well-known/agent-skills/ that points to one archive. `npx skills add https://romatui.com<path>`
 // installs it. The archive holds SKILL.md and the docs it reads, as in packages/web/src/content.
 
 export const DISCOVERY_SCHEMA = "https://schemas.agentskills.io/discovery/0.2.0/schema.json"
-export const SKILL_ARCHIVE = "opentui.tar.gz"
+export const SKILL_ARCHIVE = "romatui.tar.gz"
 
 export interface SkillFile {
   path: string

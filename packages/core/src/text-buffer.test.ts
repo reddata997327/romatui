@@ -251,7 +251,7 @@ describe("TextBuffer", () => {
     )
 
     it("loadFile rejects malformed UTF-8 bytes without changing text", () => {
-      const dir = mkdtempSync(join(process.env.OTUI_TEXT_BUFFER_TEST_TMPDIR ?? tmpdir(), "opentui-text-buffer-"))
+      const dir = mkdtempSync(join(process.env.OTUI_TEXT_BUFFER_TEST_TMPDIR ?? tmpdir(), "romatui-text-buffer-"))
       const path = join(dir, "malformed.txt")
       const unicodeBuffer = TextBuffer.create("unicode", resourceContext)
 

@@ -836,7 +836,7 @@ test "Markdown ABI: tear's D2 rows close a setext leaf in host-written modes" {
     var arena_state = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer arena_state.deinit();
     const arena = arena_state.allocator();
-    // investigations/tear-for-opentui.md rows C (math, conceal and hyperlinks off), E (flags 0) and
+    // investigations/tear-for-romatui.md rows C (math, conceal and hyperlinks off), E (flags 0) and
     // F (hyperlinks off): the live finish restyled a setext leaf against read_leaf's source display.
     for ([_]struct { u32, []const []const u8 }{
         .{ c.OT_MD_MATH, &.{"&amp;\n===\n"} },

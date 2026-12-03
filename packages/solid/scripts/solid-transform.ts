@@ -91,7 +91,7 @@ export async function transformSolidSource(code: string, options: TransformSolid
     presets.push([
       solid,
       {
-        moduleName: options.moduleName ?? "@opentui/solid",
+        moduleName: options.moduleName ?? "@romatui/solid",
         generate: "universal",
       },
     ])

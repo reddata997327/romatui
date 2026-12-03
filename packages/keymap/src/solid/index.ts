@@ -1,4 +1,4 @@
-import type { KeyEvent, Renderable } from "@opentui/core"
+import type { KeyEvent, Renderable } from "@romatui/core"
 import { type Keymap, type Layer, type ReactiveMatcher, type TargetMode } from "../index.js"
 import { createLayerSlot } from "../services/extension-context.js"
 import {

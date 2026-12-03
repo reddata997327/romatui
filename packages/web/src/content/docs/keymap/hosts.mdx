@@ -1,6 +1,6 @@
 ---
 title: Keymap hosts
-description: Connect Keymap to OpenTUI, HTML, or a custom input host
+description: Connect Keymap to RomaTui, HTML, or a custom input host
 ---
 
 # Keymap hosts
@@ -8,8 +8,8 @@ description: Connect Keymap to OpenTUI, HTML, or a custom input host
 A host connects the shared Keymap engine to a runtime's targets, focus, keyboard events, metadata, and lifecycle.
 This page is the reference for `KeymapHost<TTarget, TEvent>` and the two built-in adapters.
 
-Use `@opentui/keymap/opentui` for terminal apps built on `CliRenderer` and `Renderable`.
-Use `@opentui/keymap/html` for browser UIs rooted in an `HTMLElement`.
+Use `@romatui/keymap/romatui` for terminal apps built on `CliRenderer` and `Renderable`.
+Use `@romatui/keymap/html` for browser UIs rooted in an `HTMLElement`.
 
 Start with [Keymap](/docs/keymap/overview) if you need the register, dispatch, and query model first.
 
@@ -91,7 +91,7 @@ Host events must implement `KeymapEvent`:
 If a host supplies `onRawInput()`, it must call raw listeners before key parsing. It must stop when a listener returns
 `true`.
 
-See [Keyboard input](/docs/core-concepts/keyboard) for OpenTUI `KeyEvent` fields and terminal protocol behavior.
+See [Keyboard input](/docs/core-concepts/keyboard) for RomaTui `KeyEvent` fields and terminal protocol behavior.
 
 ### Host cleanup
 
@@ -105,27 +105,27 @@ See [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for renderer ownershi
 
 | Package                   | Host factory                        | Bare keymap factory             | Default keymap factory                 |
 | ------------------------- | ----------------------------------- | ------------------------------- | -------------------------------------- |
-| `@opentui/keymap/opentui` | `createOpenTuiKeymapHost(renderer)` | `createOpenTuiKeymap(renderer)` | `createDefaultOpenTuiKeymap(renderer)` |
-| `@opentui/keymap/html`    | `createHtmlKeymapHost(root)`        | `createHtmlKeymap(root)`        | `createDefaultHtmlKeymap(root)`        |
+| `@romatui/keymap/romatui` | `createOpenTuiKeymapHost(renderer)` | `createOpenTuiKeymap(renderer)` | `createDefaultOpenTuiKeymap(renderer)` |
+| `@romatui/keymap/html`    | `createHtmlKeymapHost(root)`        | `createHtmlKeymap(root)`        | `createDefaultHtmlKeymap(root)`        |
 
 A host factory returns `KeymapHost`. A bare keymap factory adds only the host.
 A default keymap factory also installs the small default addon set for that host.
 
-## OpenTUI adapter
+## RomaTui adapter
 
-`@opentui/keymap/opentui` exports exactly these runtime helpers:
+`@romatui/keymap/romatui` exports exactly these runtime helpers:
 
 - `createOpenTuiKeymapHost(renderer)`
 - `createOpenTuiKeymap(renderer)`
 - `createDefaultOpenTuiKeymap(renderer)`
 
-The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@opentui/core`.
+The entry point uses `CliRenderer`, `Renderable`, and `KeyEvent` from `@romatui/core`.
 
-### Create an OpenTUI keymap
+### Create an RomaTui keymap
 
 ```ts
-import { createCliRenderer } from "@opentui/core"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createCliRenderer } from "@romatui/core"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 
 const renderer = await createCliRenderer()
 const keymap = createDefaultOpenTuiKeymap(renderer)
@@ -146,9 +146,9 @@ keymap.registerLayer({
 Use `createOpenTuiKeymap(renderer)` when you want to install every parser and addon yourself.
 Both keymap factories throw if the renderer is already destroyed.
 
-### OpenTUI behavior
+### RomaTui behavior
 
-| Host behavior           | OpenTUI adapter                                                          |
+| Host behavior           | RomaTui adapter                                                          |
 | ----------------------- | ------------------------------------------------------------------------ |
 | Root target             | `renderer.root`                                                          |
 | Focused target          | `renderer.currentFocusedRenderable` when it is focused and not destroyed |
@@ -164,10 +164,10 @@ Both keymap factories throw if the renderer is already destroyed.
 The adapter reports `ctrl`, `shift`, and `meta` as supported. It reports `super` and `hyper` as supported when the
 renderer detects Kitty keyboard support. Otherwise, it reports those capabilities as unknown.
 
-Press and release events keep all OpenTUI-specific `KeyEvent` fields. Addons can therefore read fields such as
+Press and release events keep all RomaTui-specific `KeyEvent` fields. Addons can therefore read fields such as
 `baseCode`.
 
-### OpenTUI default set
+### RomaTui default set
 
 `createDefaultOpenTuiKeymap(renderer)` installs these addons in order:
 
@@ -178,7 +178,7 @@ Press and release events keep all OpenTUI-specific `KeyEvent` fields. Addons can
 It does not install leader keys, ex commands, sequence disambiguation, warning analyzers, base-layout fallback, or
 textarea integration.
 
-`@opentui/keymap/addons/opentui` adds these OpenTUI integrations:
+`@romatui/keymap/addons/romatui` adds these RomaTui integrations:
 
 - `registerBaseLayoutFallback()`
 - `createTextareaBindings()`
@@ -186,11 +186,11 @@ textarea integration.
 - `registerTextareaMappingSuspension()`
 - `registerManagedTextareaLayer()`
 
-See the complete [OpenTUI keymap example](https://github.com/anomalyco/opentui/blob/main/packages/examples/src/keymap-demo.ts).
+See the complete [RomaTui keymap example](https://github.com/anomalyco/romatui/blob/main/packages/examples/src/keymap-demo.ts).
 
 ## HTML adapter
 
-`@opentui/keymap/html` exports these runtime values and the `HtmlKeymapEvent` type:
+`@romatui/keymap/html` exports these runtime values and the `HtmlKeymapEvent` type:
 
 - `normalizeHtmlKeyName(key)`
 - `createHtmlKeymapEvent(event?)`
@@ -207,7 +207,7 @@ Live demo: [HTML keymap demo](/demos/keymap-html/)
 ### Create an HTML keymap
 
 ```ts
-import { createDefaultHtmlKeymap } from "@opentui/keymap/html"
+import { createDefaultHtmlKeymap } from "@romatui/keymap/html"
 
 const root = document.getElementById("app")!
 const keymap = createDefaultHtmlKeymap(root)
@@ -277,7 +277,7 @@ The prepend call makes the HTML candidates run before the shared canonical event
 Implement `KeymapHost` when neither built-in adapter matches your runtime:
 
 ```ts
-import { Keymap, type KeymapHost } from "@opentui/keymap"
+import { Keymap, type KeymapHost } from "@romatui/keymap"
 
 function createCustomKeymap(host: KeymapHost<object>) {
   return new Keymap(host)
@@ -292,5 +292,5 @@ host cannot prove.
 - [Core keymap API](/docs/keymap/core) lists the host-independent engine methods.
 - [Built-in keymap addons](/docs/keymap/addons) lists the shipped parser and host integrations.
 - [Custom keymap addons](/docs/keymap/custom-addons) defines addon callbacks and cleanup rules.
-- [Keyboard input](/docs/core-concepts/keyboard) defines OpenTUI keyboard events.
+- [Keyboard input](/docs/core-concepts/keyboard) defines RomaTui keyboard events.
 - [Lifecycle and cleanup](/docs/core-concepts/lifecycle) defines renderer shutdown ownership.

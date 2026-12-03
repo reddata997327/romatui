@@ -5252,7 +5252,7 @@ const abi_modules = .{
     markdown_transport,
 };
 
-// The library opts into exports. Each export must match its opentui.h prototype.
+// The library opts into exports. Each export must match its romatui.h prototype.
 // The C header is the source of ABI record types.
 pub fn export_symbols() void {
     @setEvalBranchQuota(200_000);
@@ -5272,7 +5272,7 @@ pub fn export_symbols() void {
     for (abi_modules) |module| {
         for (@typeInfo(module).@"struct".decl_names) |name| {
             if (std.mem.startsWith(u8, name, "ot_") and !@hasDecl(c, name))
-                @compileError("ABI implementation is not declared in opentui.h: " ++ name);
+                @compileError("ABI implementation is not declared in romatui.h: " ++ name);
         }
     }
 }
@@ -5286,11 +5286,11 @@ fn checkPrototype(comptime name: []const u8, comptime Prototype: type, comptime 
         implementation.param_types.len != prototype.param_types.len or
         implementation.return_type.? != prototype.return_type.?)
     {
-        @compileError("ABI implementation differs from opentui.h: " ++ name);
+        @compileError("ABI implementation differs from romatui.h: " ++ name);
     }
     for (prototype.param_types, implementation.param_types, 0..) |expected, actual, index| {
         const expected_pointer = nullablePointer(expected.?) orelse {
-            if (actual.? != expected.?) prototypeError("scalar differs from opentui.h", name, index);
+            if (actual.? != expected.?) prototypeError("scalar differs from romatui.h", name, index);
             continue;
         };
         const actual_pointer = nullablePointer(actual.?) orelse
@@ -5298,9 +5298,9 @@ fn checkPrototype(comptime name: []const u8, comptime Prototype: type, comptime 
         if (expected_pointer.attrs.@"const" and !actual_pointer.attrs.@"const")
             prototypeError("pointer drops const", name, index);
         if (@typeInfo(expected_pointer.child) == .@"struct" and actual_pointer.child != expected_pointer.child)
-            prototypeError("record pointer differs from opentui.h", name, index);
+            prototypeError("record pointer differs from romatui.h", name, index);
         if (@typeInfo(expected_pointer.child) == .@"fn" and actual.? != expected.?)
-            prototypeError("callback differs from opentui.h", name, index);
+            prototypeError("callback differs from romatui.h", name, index);
     }
 }
 
@@ -5323,7 +5323,7 @@ fn nullablePointer(comptime T: type) ?std.lang.Type.Pointer {
 // export_symbols. These checks tie the header to Zig declarations that it does not define.
 comptime {
     @setEvalBranchQuota(10_000);
-    if (@sizeOf(usize) != 8) @compileError("The OpenTUI C ABI requires a 64-bit target");
+    if (@sizeOf(usize) != 8) @compileError("The RomaTui C ABI requires a 64-bit target");
     const MousePointerStyle = @import("terminal.zig").MousePointerStyle;
     for (std.meta.tags(MousePointerStyle)) |style| {
         var name: [@tagName(style).len]u8 = undefined;
@@ -5340,10 +5340,10 @@ comptime {
         if (@offsetOf(c.ot_scene_text_line, name) != @offsetOf(TextLine, name))
             @compileError("ot_scene_text_line differs from scene.TextLine: " ++ name);
     }
-    if (@import("link.zig").MAX_URL_LENGTH != 512) @compileError("opentui.h documents 512-byte URLs");
+    if (@import("link.zig").MAX_URL_LENGTH != 512) @compileError("romatui.h documents 512-byte URLs");
     const session = @import("session.zig");
     if (session.program_status_id_bytes_max != 128 or session.program_status_id_segment_bytes_max != 32 or
         session.program_status_id_segments_max != 8 or session.program_status_app_bytes_max != 32 or
         session.program_status_title_bytes_max != 192 or session.program_status_message_bytes_max != 2048)
-        @compileError("opentui.h and program-status.mdx document the program status limits");
+        @compileError("romatui.h and program-status.mdx document the program status limits");
 }

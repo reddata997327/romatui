@@ -10,13 +10,13 @@
     "types": ["bun", "node", "react"],
     "skipLibCheck": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@romatui/react",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
-      "@opentui/core": ["../core/dist"],
-      "@opentui/core/*": ["../core/dist/*"]
+      "@romatui/core": ["../core/dist"],
+      "@romatui/core/*": ["../core/dist/*"]
     }
   },
   "include": [

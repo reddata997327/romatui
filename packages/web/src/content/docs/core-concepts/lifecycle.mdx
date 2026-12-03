@@ -5,14 +5,14 @@ description: Release renderers, framework roots, services, plugins, and session 
 
 # Lifecycle and cleanup
 
-The code that creates a resource owns its release until it transfers that ownership. OpenTUI does not supply one universal asynchronous disposer.
+The code that creates a resource owns its release until it transfers that ownership. RomaTui does not supply one universal asynchronous disposer.
 
 ## Keep cleanup with creation
 
 Call `renderer.destroy()` on normal shutdown and on application failure:
 
 ```typescript
-import { TextRenderable, createCliRenderer } from "@opentui/core"
+import { TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -39,7 +39,7 @@ import {
   createRendererClipboardAdapter,
   type ClipboardService,
   type HostClipboardService,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const renderer = await createCliRenderer()
 let host: HostClipboardService | undefined
@@ -102,13 +102,13 @@ Renderer destruction performs these actions:
 - Starts ordered split-footer flushing and terminal restoration, and restores the configured `stdout.write` method.
 - Emits the renderer `destroy` event.
 - Releases the renderable tree, console overlay, native resources, and stream ownership as cleanup completes.
-- Calls `onDestroy` after host cleanup. Use `closed` to wait for output and native teardown. OpenTUI logs callback errors.
+- Calls `onDestroy` after host cleanup. Use `closed` to wait for output and native teardown. RomaTui logs callback errors.
 
-The native shutdown sequence resets text attributes and the mouse pointer. It disables mouse, focus, paste, keyboard, and color-scheme modes that OpenTUI enabled. It exits the alternate screen, resets the terminal title, cursor color, and cursor style, and shows the cursor. OpenTUI sets stdin raw mode to `false` only after the sequence ends, so the terminal does not echo late mouse reports.
+The native shutdown sequence resets text attributes and the mouse pointer. It disables mouse, focus, paste, keyboard, and color-scheme modes that RomaTui enabled. It exits the alternate screen, resets the terminal title, cursor color, and cursor style, and shows the cursor. RomaTui sets stdin raw mode to `false` only after the sequence ends, so the terminal does not echo late mouse reports.
 
 `clearOnShutdown: false` keeps the renderer-owned main-screen region visible. It does not skip terminal mode restoration.
 
-Cleanup is best effort. OpenTUI logs most renderer cleanup errors, so later cleanup can continue. `destroy()` does not dispose application services, close a caller-owned transport, or await asynchronous resource release.
+Cleanup is best effort. RomaTui logs most renderer cleanup errors, so later cleanup can continue. `destroy()` does not dispose application services, close a caller-owned transport, or await asynchronous resource release.
 
 During actual process exit, native rendering attempts synchronous restoration on real `process.stdout` before
 termination-capable cleanup callbacks. It cannot replay an uncompleted write or finish an arbitrary asynchronous
@@ -127,9 +127,9 @@ spawnSync(process.env.EDITOR ?? "vi", [file], { stdio: "inherit" })
 await renderer.resume()
 ```
 
-The restoration disables the mouse and the other input modes that OpenTUI enabled and exits the alternate screen.
+The restoration disables the mouse and the other input modes that RomaTui enabled and exits the alternate screen.
 Stdin stays in raw mode until the promise settles, so the terminal does not echo mouse reports that it sent before it
-handled the reset. When the promise settles, OpenTUI leaves raw mode and discards the input that the terminal queued on
+handled the reset. When the promise settles, RomaTui leaves raw mode and discards the input that the terminal queued on
 process stdin, so the next program does not read those reports as typed text. Keys typed during the transition, about
 20 ms on a fast terminal, are discarded too. Input that arrives after the promise settles is kept for the next program.
 
@@ -168,7 +168,7 @@ The built-in signal handlers call `renderer.destroy()`. With `OTUI_DUMP_CAPTURES
 
 Ctrl+C also has a separate parsed-key path. Set `exitOnCtrlC: false` and remove `SIGINT` from `exitSignals` when your application handles both paths itself.
 
-`SIGKILL` cannot be caught or handled. OpenTUI cannot restore terminal state or run service cleanup after it. A direct `process.exit()` can also bypass application cleanup.
+`SIGKILL` cannot be caught or handled. RomaTui cannot restore terminal state or run service cleanup after it. A direct `process.exit()` can also bypass application cleanup.
 
 The renderer's `uncaughtException` and `unhandledRejection` listeners report errors and can open the console overlay. They do not destroy the renderer. Keep failure handling in a `try` and `finally`, or install an application-level handler that starts the same shutdown path.
 
@@ -241,7 +241,7 @@ Await `client.destroy()` for every `new TreeSitterClient(...)` that your code cr
 
 Keymap layer, token, parser, resolver, intercept, listener, and addon registrations return disposer functions. Keep each disposer for a registration that can outlive its component or feature. Custom addons should return one disposer that releases their registrations in reverse dependency order.
 
-The OpenTUI Keymap host observes renderer destruction and cleans its layers, listeners, and shared addon resources. Other hosts must publish their own destroy lifecycle. See [Keymap](/docs/keymap/overview) and [Custom keymap addons](/docs/keymap/custom-addons).
+The RomaTui Keymap host observes renderer destruction and cleans its layers, listeners, and shared addon resources. Other hosts must publish their own destroy lifecycle. See [Keymap](/docs/keymap/overview) and [Custom keymap addons](/docs/keymap/custom-addons).
 
 `registry.register(plugin)` returns an unregister function. Unregistration removes the plugin and calls its optional `dispose()` hook. A renderer-scoped registry created while its renderer is live clears all plugins during renderer destruction. Do not create one after destruction. Dispose errors become plugin error events and do not keep the plugin registered. See [Plugin slots](/docs/plugins/slots#register-plugins).
 
@@ -259,7 +259,7 @@ If native close cannot finish, `feed.close()` leaves the feed alive and returns 
 
 ## SSH sessions
 
-`@opentui/ssh` owns each renderer that it creates. A disconnect or `session.end()` destroys the session renderer before `session.onClose` callbacks run. Use `onClose` for application timers, listeners, and other session resources. Do not add another renderer owner.
+`@romatui/ssh` owns each renderer that it creates. A disconnect or `session.end()` destroys the session renderer before `session.onClose` callbacks run. Use `onClose` for application timers, listeners, and other session resources. Do not add another renderer owner.
 
 Await `server.close()` during process shutdown. It stops acceptance, destroys live session renderers, performs bounded
 transport teardown, and closes the listener. It does not await application promises returned from `onClose` or

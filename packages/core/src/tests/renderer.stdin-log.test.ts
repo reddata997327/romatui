@@ -14,7 +14,7 @@ afterEach(() => {
 })
 
 test("writes the raw stdin byte stream to OTUI_STDIN_LOG", async () => {
-  const directory = mkdtempSync(join(tmpdir(), "opentui-stdin-log-"))
+  const directory = mkdtempSync(join(tmpdir(), "romatui-stdin-log-"))
   const path = join(directory, "stdin.bin")
   let renderer: TestRenderer | undefined
   const chunks = [

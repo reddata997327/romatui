@@ -5,8 +5,8 @@ import {
   ImageRenderable,
   NativeImage,
   RGBA,
-} from "@opentui/core"
-import { QRCodeRenderable } from "@opentui/qrcode"
+} from "@romatui/core"
+import { QRCodeRenderable } from "@romatui/qrcode"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()
@@ -16,7 +16,7 @@ const muted = RGBA.fromIndex(244)
 export const graphicsVisuals: DocVisualFixture[] = [
   {
     id: "ascii-font-tiny",
-    label: "OPEN drawn with OpenTUI's compact tiny ASCII font",
+    label: "OPEN drawn with RomaTui's compact tiny ASCII font",
     width: 16,
     height: 2,
     render({ renderer }) {
@@ -31,7 +31,7 @@ export const graphicsVisuals: DocVisualFixture[] = [
   },
   {
     id: "ascii-font-block",
-    label: "OPEN drawn with OpenTUI's six-row block ASCII font",
+    label: "OPEN drawn with RomaTui's six-row block ASCII font",
     width: 38,
     height: 6,
     render({ renderer }) {
@@ -169,12 +169,12 @@ export const graphicsVisuals: DocVisualFixture[] = [
   },
   {
     id: "qr-code-version-one",
-    label: "Scannable version-one QR code encoding OPENTUI with a four-module white quiet zone",
+    label: "Scannable version-one QR code encoding ROMATUI with a four-module white quiet zone",
     width: 29,
     height: 15,
     render({ renderer }) {
       const qr = new QRCodeRenderable(renderer, {
-        content: "OPENTUI",
+        content: "ROMATUI",
         quietZone: 4,
         scale: 1,
         foregroundColor: "#000000",

@@ -32,7 +32,7 @@ export type RemotePackageFact = z.infer<typeof remotePackageFactSchema>
 export type RemotePackageFacts = z.infer<typeof remotePackageFactsSchema>
 
 export async function loadRemotePackageFacts(directory?: string, required = false): Promise<RemotePackageFact[]> {
-  const indexDirectory = directory ?? process.env.OPENTUI_INDEX_DIR ?? import.meta.env.OPENTUI_INDEX_DIR
+  const indexDirectory = directory ?? process.env.ROMATUI_INDEX_DIR ?? import.meta.env.ROMATUI_INDEX_DIR
   if (!indexDirectory) return []
 
   const path = resolve(indexDirectory, "facts.json")

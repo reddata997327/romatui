@@ -1,6 +1,6 @@
-import { Keymap } from "@opentui/keymap"
-import { registerDefaultKeys } from "@opentui/keymap/addons"
-import type { ErrorEvent, HostMetadata, KeymapEvent, KeymapHost, WarningEvent } from "@opentui/keymap"
+import { Keymap } from "@romatui/keymap"
+import { registerDefaultKeys } from "@romatui/keymap/addons"
+import type { ErrorEvent, HostMetadata, KeymapEvent, KeymapHost, WarningEvent } from "@romatui/keymap"
 
 export type TestKeyModifierOptions = Partial<Pick<KeymapEvent, "ctrl" | "shift" | "meta" | "super" | "hyper">>
 

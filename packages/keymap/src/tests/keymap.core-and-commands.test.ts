@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer"
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable, KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, setRendererCapabilities, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, KeyEvent, type Renderable } from "@romatui/core"
+import { createTestRenderer, setRendererCapabilities, type MockInput, type TestRenderer } from "@romatui/core/testing"
 import * as addons from "../addons/index.js"
 import {
   stringifyKeySequence,
@@ -15,7 +15,7 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymap } from "../opentui.js"
+import { createDefaultOpenTuiKeymap, createOpenTuiKeymap } from "../romatui.js"
 import { createDiagnosticHarness } from "./diagnostic-harness.js"
 import { createKeymapTestHelpers, type OpenTuiKeymap } from "./keymap.test-support.js"
 
@@ -56,7 +56,7 @@ describe("keymap: core and commands", () => {
     expect(first).not.toBe(second)
   })
 
-  test("OpenTUI host exposes platform and modifier metadata", () => {
+  test("RomaTui host exposes platform and modifier metadata", () => {
     const keymap = createBareKeymap(renderer)
     const platform =
       process.platform === "darwin"
@@ -80,7 +80,7 @@ describe("keymap: core and commands", () => {
     })
   })
 
-  test("OpenTUI host marks super and hyper supported when terminal capabilities report Kitty keyboard", () => {
+  test("RomaTui host marks super and hyper supported when terminal capabilities report Kitty keyboard", () => {
     setRendererCapabilities(renderer, { kitty_keyboard: true })
     const keymap = createBareKeymap(renderer)
 

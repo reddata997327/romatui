@@ -28,7 +28,7 @@ describe("generic keymap host", () => {
     diagnostics.assertNoUnhandledDiagnostics()
   })
 
-  test("dispatches bindings through a host without OpenTUI types", () => {
+  test("dispatches bindings through a host without RomaTui types", () => {
     const calls: string[] = []
 
     keymap.registerLayer({

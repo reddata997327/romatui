@@ -7,14 +7,14 @@ import {
   TextAttributes,
   type Renderable,
   type TextareaRenderable,
-} from "@opentui/core"
-import { type ActiveKey, type Command } from "@opentui/keymap"
-import * as addons from "@opentui/keymap/addons/opentui"
-import type { ExCommandPayload } from "@opentui/keymap/addons/opentui"
-import { formatKeySequence } from "@opentui/keymap/extras"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, useBindings, useKeymap, useKeymapSelector } from "@opentui/keymap/solid"
-import { render, useRenderer } from "@opentui/solid"
+} from "@romatui/core"
+import { type ActiveKey, type Command } from "@romatui/keymap"
+import * as addons from "@romatui/keymap/addons/romatui"
+import type { ExCommandPayload } from "@romatui/keymap/addons/romatui"
+import { formatKeySequence } from "@romatui/keymap/extras"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
+import { KeymapProvider, useBindings, useKeymap, useKeymapSelector } from "@romatui/keymap/solid"
+import { render, useRenderer } from "@romatui/solid"
 import { createMemo, createSignal, For, onCleanup, onMount, Show, type Accessor, type JSX } from "solid-js"
 
 const palette = {

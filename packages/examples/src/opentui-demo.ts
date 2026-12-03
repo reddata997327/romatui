@@ -8,8 +8,8 @@ import {
   parseColor,
   getBorderFromSides,
   type KeyEvent,
-} from "@opentui/core"
-import type { BorderCharacters, BorderSidesConfig, CliRenderer } from "@opentui/core"
+} from "@romatui/core"
+import type { BorderCharacters, BorderSidesConfig, CliRenderer } from "@romatui/core"
 import { TabControllerRenderable } from "./lib/tab-controller.js"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
@@ -217,7 +217,7 @@ export function run(renderer: CliRenderer): void {
     title: "Basics",
     init: (tabGroup) => {
       const title = new TextRenderable(renderer, {
-        id: "opentui-title",
+        id: "romatui-title",
         content: "Basic CLI Renderer Demo",
         position: "absolute",
         left: 10,

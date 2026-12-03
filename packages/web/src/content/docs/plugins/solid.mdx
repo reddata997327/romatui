@@ -23,14 +23,14 @@ Start with [Plugin slots](/docs/plugins/slots) for the shared registry, mode, or
 plugins directly with `registry.register()`. Unlike Core, Solid does not need a registration wrapper or managed
 renderable ownership hooks.
 
-Solid hosts use `@opentui/solid/runtime-plugin-support` when contributions come from Bun runtime-loaded TSX modules.
+Solid hosts use `@romatui/solid/runtime-plugin-support` when contributions come from Bun runtime-loaded TSX modules.
 See [Load plugins and modules at runtime](/docs/extend/runtime-plugins) for setup and module maps.
 
 ## Basic usage
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createSolidSlotRegistry, Slot, render } from "@opentui/solid"
+import { createCliRenderer } from "@romatui/core"
+import { createSolidSlotRegistry, Slot, render } from "@romatui/solid"
 
 type Slots = {
   statusbar: { user: string }
@@ -135,4 +135,4 @@ and calls `dispose`. Unlike Core managed contributions, Solid contributions do n
 
 ## Example
 
-See the [Solid plugin slots example](https://github.com/anomalyco/opentui/blob/main/packages/solid/examples/components/plugin-slots-demo.tsx).
+See the [Solid plugin slots example](https://github.com/anomalyco/romatui/blob/main/packages/solid/examples/components/plugin-slots-demo.tsx).

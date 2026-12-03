@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
-import { CliRenderer, createCliRenderer, BoxRenderable, TextRenderable, RGBA } from "@opentui/core"
-import { ASCIIFontRenderable, type KeyEvent, type Selection } from "@opentui/core"
+import { CliRenderer, createCliRenderer, BoxRenderable, TextRenderable, RGBA } from "@romatui/core"
+import { ASCIIFontRenderable, type KeyEvent, type Selection } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let mainContainer: BoxRenderable | null = null
@@ -57,7 +57,7 @@ export function run(renderer: CliRenderer): void {
 
   const blockFont = new ASCIIFontRenderable(renderer, {
     id: "blockFont",
-    text: "opentui",
+    text: "romatui",
     font: "block",
     color: [RGBA.fromInts(255, 100, 100, 255), RGBA.fromInts(100, 255, 100, 255)],
     backgroundColor: RGBA.fromInts(0, 0, 40, 255),

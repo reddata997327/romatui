@@ -95,7 +95,7 @@ export const packageEntrySchema = z
       context.addIssue({
         code: "custom",
         path: ["source", "url"],
-        message: "official packages must use the anomalyco/opentui source repository",
+        message: "official packages must use the anomalyco/romatui source repository",
       })
     }
     if (!entry.official && !entry.maintainers) {
@@ -110,7 +110,7 @@ export type PackageEntry = z.infer<typeof packageEntrySchema>
 
 export function isOfficialPackageSource(source: string): boolean {
   const repository = githubRepository(source)
-  return repository?.toLowerCase() === "anomalyco/opentui"
+  return repository?.toLowerCase() === "anomalyco/romatui"
 }
 
 export function githubRepository(source: string): string | undefined {

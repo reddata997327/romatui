@@ -822,9 +822,9 @@ test "Yoga checked host callback fallback remains recoverable and rejects layout
     try std.testing.expectEqual(@as(f32, 7), result.width);
 }
 
-test "OpenTUI default Yoga nodes are independent of Context and heap-owned configs" {
+test "RomaTui default Yoga nodes are independent of Context and heap-owned configs" {
     const context = @import("../context.zig");
-    const first = yoga.yogaNodeCreateForOpenTUI();
+    const first = yoga.yogaNodeCreateForRomaTui();
     defer yoga.yogaNodeFree(first);
     const owner = try context.Context.init(std.testing.allocator, std.testing.io, .{
         .object_capacity = 1,
@@ -837,7 +837,7 @@ test "OpenTUI default Yoga nodes are independent of Context and heap-owned confi
     try std.testing.expect(!yoga.yogaConfigFree(owned));
     yoga.yogaNodeFree(node);
     try std.testing.expect(yoga.yogaConfigFree(owned));
-    const second = yoga.yogaNodeCreateForOpenTUI();
+    const second = yoga.yogaNodeCreateForRomaTui();
     defer yoga.yogaNodeFree(second);
     const shared = yoga.yogaNodeGetConfig(first);
     try std.testing.expect(shared == yoga.yogaNodeGetConfig(second));
@@ -845,7 +845,7 @@ test "OpenTUI default Yoga nodes are independent of Context and heap-owned confi
     try std.testing.expectEqual(@as(f32, 1), yoga.yogaConfigGetPointScaleFactor(shared));
 }
 
-test "OpenTUI default Yoga config links nodes from concurrent threads" {
+test "RomaTui default Yoga config links nodes from concurrent threads" {
     const Worker = struct {
         gate: *std.Io.Event,
         running: *std.atomic.Value(u32),
@@ -860,12 +860,12 @@ test "OpenTUI default Yoga config links nodes from concurrent threads" {
                 const slot = &live[(index * 7) % live.len];
                 if (slot.* != null) self.status = yoga.yogaNodeFreeChecked(slot.*);
                 slot.* = null;
-                if (self.status == .ok) self.status = yoga.yogaNodeCreateForOpenTUIChecked(slot);
+                if (self.status == .ok) self.status = yoga.yogaNodeCreateForRomaTuiChecked(slot);
                 if (self.status != .ok) return;
             }
         }
     };
-    const node = yoga.yogaNodeCreateForOpenTUI();
+    const node = yoga.yogaNodeCreateForRomaTui();
     const ref: yoga.YGConfigRef = @constCast(yoga.yogaNodeGetConfig(node));
     var gate: std.Io.Event = .unset;
     var workers: [4]Worker = undefined;

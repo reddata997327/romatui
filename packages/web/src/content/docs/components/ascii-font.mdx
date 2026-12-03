@@ -11,7 +11,7 @@ description: Display text with a bundled ASCII art font
 
 | Field           | Availability               |
 | --------------- | -------------------------- |
-| Package         | `@opentui/core`            |
+| Package         | `@romatui/core`            |
 | Core renderable | `ASCIIFontRenderable`      |
 | React           | `<ascii-font>` (automatic) |
 | Solid           | `<ascii_font>` (automatic) |
@@ -22,13 +22,13 @@ description: Display text with a bundled ASCII art font
 ### Renderable API
 
 ```typescript
-import { ASCIIFontRenderable, RGBA, createCliRenderer } from "@opentui/core"
+import { ASCIIFontRenderable, RGBA, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
 const title = new ASCIIFontRenderable(renderer, {
   id: "title",
-  text: "OPENTUI",
+  text: "ROMATUI",
   font: "tiny",
   color: RGBA.fromInts(255, 255, 255, 255),
 })
@@ -38,7 +38,7 @@ renderer.root.add(title)
 
 ## Available fonts
 
-OpenTUI includes several ASCII art font styles:
+RomaTui includes several ASCII art font styles:
 
 ```typescript
 // Small, compact font
@@ -131,7 +131,7 @@ const title = new ASCIIFontRenderable(renderer, {
 ## Example: welcome screen
 
 ```typescript
-import { ASCIIFontRenderable, BoxRenderable, TextRenderable, createCliRenderer } from "@opentui/core"
+import { ASCIIFontRenderable, BoxRenderable, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -144,7 +144,7 @@ const welcomeScreen = new BoxRenderable(renderer, {
 })
 welcomeScreen.add(
   new ASCIIFontRenderable(renderer, {
-    text: "OPENTUI",
+    text: "ROMATUI",
     font: "huge",
     color: "#00FFFF",
   }),
@@ -189,7 +189,7 @@ setInterval(() => {
 Create a shadow by overlaying two ASCII fonts:
 
 ```typescript
-import { ASCIIFontRenderable, BoxRenderable, createCliRenderer } from "@opentui/core"
+import { ASCIIFontRenderable, BoxRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const shadowTitle = new BoxRenderable(renderer, { position: "relative" })

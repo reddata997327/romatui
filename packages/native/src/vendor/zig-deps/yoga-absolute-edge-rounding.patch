@@ -6,7 +6,7 @@ index 8b0873a5..38d17ea6 100644
            child->resolveDirection(currentNodeDirection);
        // By now all descendants of the containing block that are not absolute
        // will have their positions set for left and top.
-+      // OpenTUI: a child that a cache hit skipped holds a rounded position;
++      // RomaTui: a child that a cache hit skipped holds a rounded position;
 +      // opted-in configs round from the unrounded one (see PixelGrid.cpp).
 +      const auto& childLayout = child->getLayout();
 +      const bool raw = child->getConfig()->roundsPositionsFromAbsoluteEdges();
@@ -32,7 +32,7 @@ index b3002012..999abde7 100644
  
    const float baseline = calculateBaseline(baselineChild);
 -  return baseline + baselineChild->getLayout().position(PhysicalEdge::Top);
-+  // OpenTUI: a cached child holds a rounded top; add the unrounded one.
++  // RomaTui: a cached child holds a rounded top; add the unrounded one.
 +  return baseline + baselineChild->getLayout().rawPosition(PhysicalEdge::Top);
  }
  
@@ -88,7 +88,7 @@ index 130fe0d3..c11750f0 100644
    const float pointScaleFactor = config->getPointScaleFactor();
  
 -  bool useRoundedComparison = config != nullptr && pointScaleFactor != 0;
-+  // OpenTUI: with absolute-edge rounding, a subtree laid out for one
++  // RomaTui: with absolute-edge rounding, a subtree laid out for one
 +  // fractional size can round differently at another that rounds the same.
 +  bool useRoundedComparison = config != nullptr && pointScaleFactor != 0 &&
 +      !config->roundsPositionsFromAbsoluteEdges();
@@ -169,7 +169,7 @@ index f8857eaf..f9f257ae 100644
  
  namespace facebook::yoga {
  
-+// OpenTUI: with absolute-edge rounding, sizes match only exactly: at a size
++// RomaTui: with absolute-edge rounding, sizes match only exactly: at a size
 +// within 1e-4 of another, a subtree can round differently and a measured text
 +// can wrap at another cell.
 +inline bool sizesMatch(float a, float b, const yoga::Config* config) {
@@ -242,7 +242,7 @@ index 997e96f6..2fc03bd1 100644
  }
  
 +#ifdef OT_YOGA_TEST_ALLOCATOR
-+// OpenTUI: makes the next pass round every node, for the check below.
++// RomaTui: makes the next pass round every node, for the check below.
 +thread_local bool testRoundAll = false;
 +
 +void saveSubtree(
@@ -260,7 +260,7 @@ index 997e96f6..2fc03bd1 100644
 +  return a == b || (std::isnan(a) && std::isnan(b));
 +}
 +
-+// OpenTUI: aborts unless a full pass over a skipped subtree writes back the
++// RomaTui: aborts unless a full pass over a skipped subtree writes back the
 +// values it holds, then restores the subtree as the full pass found it. A
 +// display: contents node's own box is not checked: a measure-only pass zeroes
 +// it without a flag, and only a non-finite origin rounds zeros to other values.
@@ -311,7 +311,7 @@ index 997e96f6..2fc03bd1 100644
  
 -  const double nodeLeft = node->getLayout().position(PhysicalEdge::Left);
 -  const double nodeTop = node->getLayout().position(PhysicalEdge::Top);
-+  // OpenTUI: opted-in configs round from the unrounded layout, which a subtree
++  // RomaTui: opted-in configs round from the unrounded layout, which a subtree
 +  // skipped by a cache hit still holds.
 +  const auto& layout = node->getLayout();
 +  const bool absoluteEdges =
@@ -339,7 +339,7 @@ index 997e96f6..2fc03bd1 100644
 -    node->setLayoutPosition(
 -        roundValueToPixelGrid(nodeLeft, pointScaleFactor, false, textRounding),
 -        PhysicalEdge::Left);
-+    // OpenTUI: rounding the relative position on its own can put a child's
++    // RomaTui: rounding the relative position on its own can put a child's
 +    // rounded edge one point outside its parent's, because the width below is
 +    // rounded from absolute edges. Opted-in configs take both from those edges.
 +    node->getLayout().setPosition(
@@ -370,7 +370,7 @@ index 997e96f6..2fc03bd1 100644
                        absoluteNodeTop, pointScaleFactor, false, textRounding)));
    }
  
-+  // OpenTUI: opted-in configs clear the flag of each node they round, and round
++  // RomaTui: opted-in configs clear the flag of each node they round, and round
 +  // a child again only if the solve laid it out or this node's unrounded origin
 +  // moved. Rounding is a function of the two, so a skipped subtree already
 +  // holds what this pass would write; test builds check that. Clearing flags
@@ -409,7 +409,7 @@ index 1baa1b3a..9fee0ab1 100644
  
  #ifdef OT_YOGA_TEST_ALLOCATOR
  inline thread_local uint32_t testPixelGridRoundCount = 0;
-+// OpenTUI: nodes that absolute-edge rounding visited.
++// RomaTui: nodes that absolute-edge rounding visited.
 +inline thread_local uint32_t testPixelGridNodeCount = 0;
  #endif
  
@@ -422,7 +422,7 @@ index 95f63e87..ed0a5715 100644
    void setPointScaleFactor(float pointScaleFactor);
    float getPointScaleFactor() const;
  
-+  // OpenTUI: round each position from the absolute edges that size the node,
++  // RomaTui: round each position from the absolute edges that size the node,
 +  // so a child's rounded edges stay inside its parent's.
 +  void setRoundsPositionsFromAbsoluteEdges(bool enabled) {
 +    roundsPositionsFromAbsoluteEdges_ = enabled;
@@ -450,7 +450,7 @@ index 5a0111eb..9dab7278 100644
  
    CachedMeasurement cachedLayout{};
  
-+  // OpenTUI: the unrounded absolute origin that pixel-grid rounding last passed
++  // RomaTui: the unrounded absolute origin that pixel-grid rounding last passed
 +  // to this node's children; NaN before the first pass and after a reset.
 +  std::array<double, 2> roundedOrigin = {{YGUndefined, YGUndefined}};
 +
@@ -461,7 +461,7 @@ index 5a0111eb..9dab7278 100644
      position_[yoga::to_underlying(physicalEdge)] = dimension;
    }
  
-+  // OpenTUI: the left or top position before pixel-grid rounding, which
++  // RomaTui: the left or top position before pixel-grid rounding, which
 +  // writes only position_. A subtree that a cache hit skips rounds again from
 +  // it, as a fresh layout does.
 +  float rawPosition(PhysicalEdge physicalEdge) const {

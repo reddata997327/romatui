@@ -5,8 +5,8 @@ import {
   RenderableEvents,
   RGBA,
   SyntaxStyle,
-} from "@opentui/core"
-import { createRoot, useKeyboard, useRenderer } from "@opentui/react"
+} from "@romatui/core"
+import { createRoot, useKeyboard, useRenderer } from "@romatui/react"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 export default function App() {

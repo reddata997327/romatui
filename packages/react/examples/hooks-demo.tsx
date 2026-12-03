@@ -1,4 +1,4 @@
-import { createCliRenderer, decodePasteBytes } from "@opentui/core"
+import { createCliRenderer, decodePasteBytes } from "@romatui/core"
 import {
   createRoot,
   useBlur,
@@ -9,7 +9,7 @@ import {
   useRenderer,
   useSelectionHandler,
   useTerminalDimensions,
-} from "@opentui/react"
+} from "@romatui/react"
 import { useState } from "react"
 
 function App() {

@@ -5,7 +5,7 @@ description: >-
   settings: no incremental builds and no debug info.
 outputs:
   linkage:
-    description: all when the job built the native library, which gives libopentui.a; shared on a bottle hit
+    description: all when the job built the native library, which gives libromatui.a; shared on a bottle hit
     value: ${{ steps.bottle.outputs.cache-hit == 'true' && 'shared' || 'all' }}
 runs:
   using: composite
@@ -17,7 +17,7 @@ runs:
       with:
         bun-version-file: package.json
 
-    # The bottle holds the files of the npm package, without libopentui.a. A miss restores the FFmpeg cache that
+    # The bottle holds the files of the npm package, without libromatui.a. A miss restores the FFmpeg cache that
     # Core's jobs save, so the library built below has video for tests/video.rs.
     - id: bottle
       uses: ./.github/actions/restore-native-host-bottle

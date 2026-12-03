@@ -46,7 +46,7 @@ async function loadDocsSearchIndex(): Promise<SearchEntry[]> {
     title: "Releases",
     navTitle: "Releases",
     url: "/docs/releases",
-    text: "Release notes and API changes of each OpenTUI release.",
+    text: "Release notes and API changes of each RomaTui release.",
     symbols: ["changelog"],
   })
 

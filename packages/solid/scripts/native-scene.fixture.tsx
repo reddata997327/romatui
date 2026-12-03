@@ -1,9 +1,9 @@
 import assert from "node:assert/strict"
-import { RGBA, TextAttributes, type BoxRenderable, type TextRenderable } from "@opentui/core"
-import { createTestRenderer, ManualClock } from "@opentui/core/testing"
+import { RGBA, TextAttributes, type BoxRenderable, type TextRenderable } from "@romatui/core"
+import { createTestRenderer, ManualClock } from "@romatui/core/testing"
 import { batch, createSignal, For, Show } from "solid-js"
-import { Dynamic, insert, render, type JSX } from "@opentui/solid"
-import { jsx } from "@opentui/solid/jsx-runtime"
+import { Dynamic, insert, render, type JSX } from "@romatui/solid"
+import { jsx } from "@romatui/solid/jsx-runtime"
 
 async function withScene(
   node: () => JSX.Element,

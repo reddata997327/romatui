@@ -21,7 +21,7 @@ import {
   type WorkerMessageEvent,
   Worker as PlatformWorker,
 } from "../../platform/worker.js"
-import { resolveDefaultTreeSitterWorkerPath, resolveTreeSitterWasm } from "#opentui/runtime-assets"
+import { resolveDefaultTreeSitterWorkerPath, resolveTreeSitterWasm } from "#romatui/runtime-assets"
 
 registerEnvVar({
   name: "OTUI_TREE_SITTER_WORKER_PATH",

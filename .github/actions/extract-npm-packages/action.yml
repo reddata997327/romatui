@@ -37,9 +37,9 @@ runs:
 
         # Replace Bun-managed symlinks with the packaged native directories.
         if [ -d "npm-packages/core-native-packages" ]; then
-          mkdir -p packages/core/node_modules/@opentui
-          rm -rf packages/core/node_modules/@opentui/core-*
-          cp -r npm-packages/core-native-packages/* packages/core/node_modules/@opentui/
+          mkdir -p packages/core/node_modules/@romatui
+          rm -rf packages/core/node_modules/@romatui/core-*
+          cp -r npm-packages/core-native-packages/* packages/core/node_modules/@romatui/
           echo "Copied native packages"
         fi
 

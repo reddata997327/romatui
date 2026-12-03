@@ -13,7 +13,7 @@ Focus the select to enable keyboard input.
 
 | Field           | Availability           |
 | --------------- | ---------------------- |
-| Package         | `@opentui/core`        |
+| Package         | `@romatui/core`        |
 | Core renderable | `SelectRenderable`     |
 | React           | `<select>` (automatic) |
 | Solid           | `<select>` (automatic) |
@@ -24,7 +24,7 @@ Focus the select to enable keyboard input.
 ### Renderable API
 
 ```typescript
-import { SelectRenderable, SelectRenderableEvents, createCliRenderer } from "@opentui/core"
+import { SelectRenderable, SelectRenderableEvents, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -76,7 +76,7 @@ When focused, the select responds to these keys:
 Fires when the user presses Enter on an option:
 
 ```typescript
-import { SelectRenderableEvents, type SelectOption } from "@opentui/core"
+import { SelectRenderableEvents, type SelectOption } from "@romatui/core"
 
 menu.on(SelectRenderableEvents.ITEM_SELECTED, (index: number, option: SelectOption) => {
   console.log(`Selected index ${index}: ${option.name}`)
@@ -150,7 +150,7 @@ const styledMenu = new SelectRenderable(renderer, {
 ## Example: file menu
 
 ```typescript
-import { BoxRenderable, SelectRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, SelectRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 

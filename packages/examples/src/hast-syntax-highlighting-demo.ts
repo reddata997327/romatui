@@ -1,8 +1,8 @@
-import { CliRenderer, createCliRenderer, TextRenderable, BoxRenderable, type KeyEvent } from "@opentui/core"
+import { CliRenderer, createCliRenderer, TextRenderable, BoxRenderable, type KeyEvent } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { parseColor } from "@opentui/core"
-import { hastToStyledText, type HASTElement } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
+import { parseColor } from "@romatui/core"
+import { hastToStyledText, type HASTElement } from "@romatui/core"
+import { SyntaxStyle } from "@romatui/core"
 import exampleHAST from "./assets/hast-example.json" with { type: "json" }
 
 const typedExampleHAST = exampleHAST as HASTElement

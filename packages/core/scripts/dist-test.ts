@@ -159,13 +159,13 @@ function ensureBuildArtifacts(): void {
   if (!existsSync(join(nativePackageDir, "LICENSE-GHOSTTY"))) {
     throw new Error("Native package is missing the Ghostty and Unicode license notices")
   }
-  // C and Rust hosts compile against the header and link the DLL through its import library, opentui.lib.
-  const missingCFiles = (process.platform === "win32" ? ["opentui.h", "opentui.lib"] : ["opentui.h"]).filter(
+  // C and Rust hosts compile against the header and link the DLL through its import library, romatui.lib.
+  const missingCFiles = (process.platform === "win32" ? ["romatui.h", "romatui.lib"] : ["romatui.h"]).filter(
     (name) => !existsSync(join(nativePackageDir, name)),
   )
   if (missingCFiles.length > 0) throw new Error(`Native package is missing ${missingCFiles.join(", ")}`)
   const leakedGhosttyFiles = readdirSync(nativePackageDir).filter(
-    (name) => name.includes("ghostty-vt") || name.endsWith(".a") || (name.endsWith(".lib") && name !== "opentui.lib"),
+    (name) => name.includes("ghostty-vt") || name.endsWith(".a") || (name.endsWith(".lib") && name !== "romatui.lib"),
   )
   if (leakedGhosttyFiles.length > 0) {
     throw new Error(`Native package contains unbundled Ghostty artifacts: ${leakedGhosttyFiles.join(", ")}`)
@@ -175,7 +175,7 @@ function ensureBuildArtifacts(): void {
     throw new Error(`Native package contains separate debug symbols: ${leakedSymbols.join(", ")}`)
 
   if (process.platform === "linux") {
-    const nativeLibrary = join(nativePackageDir, "libopentui.so")
+    const nativeLibrary = join(nativePackageDir, "libromatui.so")
     const elf = runCommand(
       "readelf",
       ["--wide", "--section-headers", "--dyn-syms", nativeLibrary],
@@ -228,8 +228,8 @@ function assertRuntimeOutputs(): void {
       throw new Error(`${name} contains a Bun file import attribute`)
     }
   }
-  if (/import\(["']@opentui\/core-(?:darwin|linux|win32)-/.test(nodeSource)) {
-    throw new Error("Node root contains a statically resolved OpenTUI native package import")
+  if (/import\(["']@romatui\/core-(?:darwin|linux|win32)-/.test(nodeSource)) {
+    throw new Error("Node root contains a statically resolved RomaTui native package import")
   }
   if (!/with:\s*\{\s*type:\s*["']file["']/.test(bunSource)) {
     throw new Error("Bun root does not retain literal file imports")
@@ -250,7 +250,7 @@ function assertRuntimeOutputs(): void {
     throw new Error("Root package export does not select separate Bun and Node runtime outputs")
   }
   if (distPackage.exports["./node-assets"]?.import !== "./node-assets.js") {
-    throw new Error("Missing @opentui/core/node-assets package export")
+    throw new Error("Missing @romatui/core/node-assets package export")
   }
   const workerExport = distPackage.exports["./parser.worker"]
   if (
@@ -431,7 +431,7 @@ try {
   pool.dispose()
 }
 
-const dataPath = mkdtempSync(join(tmpdir(), "opentui-node-dist-tree-sitter-"))
+const dataPath = mkdtempSync(join(tmpdir(), "romatui-node-dist-tree-sitter-"))
 const client = new core.TreeSitterClient({ dataPath })
 try {
   const result = await client.highlightOnce(${JSON.stringify("# Title\n\n```js\nconst answer = 42\n```\n")}, "markdown")
@@ -642,7 +642,7 @@ try {
   assertPortableDeclarations()
   assertRuntimeOutputs()
 
-  tempRoot = mkdtempSync(join(tmpdir(), "opentui-core-dist-test-"))
+  tempRoot = mkdtempSync(join(tmpdir(), "romatui-core-dist-test-"))
   const packDir = join(tempRoot, "packs")
   const nodeDir = join(tempRoot, "node")
   const bunDir = join(tempRoot, "bun")
@@ -654,8 +654,8 @@ try {
   const coreTarball = packArtifact(distDir, packDir)
   const nativeTarball = packArtifact(nativePackageDir, packDir)
 
-  writeConsumerPackage(nodeDir, coreTarball, nativeTarball, "opentui-core-dist-test-node")
-  writeConsumerPackage(bunDir, coreTarball, nativeTarball, "opentui-core-dist-test-bun")
+  writeConsumerPackage(nodeDir, coreTarball, nativeTarball, "romatui-core-dist-test-node")
+  writeConsumerPackage(bunDir, coreTarball, nativeTarball, "romatui-core-dist-test-bun")
   writeNodeTest(nodeDir)
   writeBunTest(bunDir)
 

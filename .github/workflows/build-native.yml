@@ -92,21 +92,21 @@ jobs:
         run: |
           set -e
           echo "Checking for native binary packages..."
-          ls -lah packages/core/node_modules/@opentui/
+          ls -lah packages/core/node_modules/@romatui/
           echo "Checking for dist packages..."
           ls -lah packages/*/dist/
 
           # Verify critical files exist (all native targets)
           echo ""
           echo "Verifying native binaries exist..."
-          test -f packages/core/node_modules/@opentui/core-darwin-x64/libopentui.dylib || (echo "❌ darwin-x64 binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-darwin-arm64/libopentui.dylib || (echo "❌ darwin-arm64 binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-linux-x64/libopentui.so || (echo "❌ linux-x64 binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-linux-arm64/libopentui.so || (echo "❌ linux-arm64 binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-linux-x64-musl/libopentui.so || (echo "❌ linux-x64-musl binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-linux-arm64-musl/libopentui.so || (echo "❌ linux-arm64-musl binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-win32-x64/opentui.dll || (echo "❌ windows-x64 binary missing!" && exit 1)
-          test -f packages/core/node_modules/@opentui/core-win32-arm64/opentui.dll || (echo "❌ windows-arm64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-darwin-x64/libromatui.dylib || (echo "❌ darwin-x64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-darwin-arm64/libromatui.dylib || (echo "❌ darwin-arm64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-linux-x64/libromatui.so || (echo "❌ linux-x64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-linux-arm64/libromatui.so || (echo "❌ linux-arm64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-linux-x64-musl/libromatui.so || (echo "❌ linux-x64-musl binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-linux-arm64-musl/libromatui.so || (echo "❌ linux-arm64-musl binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-win32-x64/romatui.dll || (echo "❌ windows-x64 binary missing!" && exit 1)
+          test -f packages/core/node_modules/@romatui/core-win32-arm64/romatui.dll || (echo "❌ windows-arm64 binary missing!" && exit 1)
 
           echo "Verifying dist packages exist..."
           test -d packages/core/dist || (echo "❌ core dist missing!" && exit 1)
@@ -151,8 +151,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-darwin-x64
-          cp packages/core/node_modules/@opentui/core-darwin-x64/libopentui.dylib artifacts/native-darwin-x64/
-          cp packages/native/lib/x86_64-macos/{libopentui.a,opentui.h} artifacts/native-darwin-x64/
+          cp packages/core/node_modules/@romatui/core-darwin-x64/libromatui.dylib artifacts/native-darwin-x64/
+          cp packages/native/lib/x86_64-macos/{libromatui.a,romatui.h} artifacts/native-darwin-x64/
           cp artifacts/native-notices/* artifacts/native-darwin-x64/
           cd artifacts
           zip -r native-darwin-x64.zip native-darwin-x64/
@@ -164,8 +164,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-darwin-arm64
-          cp packages/core/node_modules/@opentui/core-darwin-arm64/libopentui.dylib artifacts/native-darwin-arm64/
-          cp packages/native/lib/aarch64-macos/{libopentui.a,opentui.h} artifacts/native-darwin-arm64/
+          cp packages/core/node_modules/@romatui/core-darwin-arm64/libromatui.dylib artifacts/native-darwin-arm64/
+          cp packages/native/lib/aarch64-macos/{libromatui.a,romatui.h} artifacts/native-darwin-arm64/
           cp artifacts/native-notices/* artifacts/native-darwin-arm64/
           cd artifacts
           zip -r native-darwin-arm64.zip native-darwin-arm64/
@@ -177,8 +177,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-linux-x64
-          cp packages/core/node_modules/@opentui/core-linux-x64/libopentui.so artifacts/native-linux-x64/
-          cp packages/native/lib/x86_64-linux/{libopentui.a,opentui.h} artifacts/native-linux-x64/
+          cp packages/core/node_modules/@romatui/core-linux-x64/libromatui.so artifacts/native-linux-x64/
+          cp packages/native/lib/x86_64-linux/{libromatui.a,romatui.h} artifacts/native-linux-x64/
           cp artifacts/native-notices/* artifacts/native-linux-x64/
           cd artifacts
           zip -r native-linux-x64.zip native-linux-x64/
@@ -190,8 +190,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-linux-x64-musl
-          cp packages/core/node_modules/@opentui/core-linux-x64-musl/libopentui.so artifacts/native-linux-x64-musl/
-          cp packages/native/lib/x86_64-linux-musl/{libopentui.a,opentui.h} artifacts/native-linux-x64-musl/
+          cp packages/core/node_modules/@romatui/core-linux-x64-musl/libromatui.so artifacts/native-linux-x64-musl/
+          cp packages/native/lib/x86_64-linux-musl/{libromatui.a,romatui.h} artifacts/native-linux-x64-musl/
           cp artifacts/native-notices/* artifacts/native-linux-x64-musl/
           cd artifacts
           zip -r native-linux-x64-musl.zip native-linux-x64-musl/
@@ -203,8 +203,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-windows-x64
-          cp packages/core/node_modules/@opentui/core-win32-x64/opentui.dll artifacts/native-windows-x64/
-          cp packages/native/lib/x86_64-windows/{opentui-static.lib,opentui.lib,opentui.h} artifacts/native-windows-x64/
+          cp packages/core/node_modules/@romatui/core-win32-x64/romatui.dll artifacts/native-windows-x64/
+          cp packages/native/lib/x86_64-windows/{romatui-static.lib,romatui.lib,romatui.h} artifacts/native-windows-x64/
           cp artifacts/native-notices/* artifacts/native-windows-x64/
           cd artifacts
           zip -r native-windows-x64.zip native-windows-x64/
@@ -216,8 +216,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-linux-arm64
-          cp packages/core/node_modules/@opentui/core-linux-arm64/libopentui.so artifacts/native-linux-arm64/
-          cp packages/native/lib/aarch64-linux/{libopentui.a,opentui.h} artifacts/native-linux-arm64/
+          cp packages/core/node_modules/@romatui/core-linux-arm64/libromatui.so artifacts/native-linux-arm64/
+          cp packages/native/lib/aarch64-linux/{libromatui.a,romatui.h} artifacts/native-linux-arm64/
           cp artifacts/native-notices/* artifacts/native-linux-arm64/
           cd artifacts
           zip -r native-linux-arm64.zip native-linux-arm64/
@@ -229,8 +229,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-linux-arm64-musl
-          cp packages/core/node_modules/@opentui/core-linux-arm64-musl/libopentui.so artifacts/native-linux-arm64-musl/
-          cp packages/native/lib/aarch64-linux-musl/{libopentui.a,opentui.h} artifacts/native-linux-arm64-musl/
+          cp packages/core/node_modules/@romatui/core-linux-arm64-musl/libromatui.so artifacts/native-linux-arm64-musl/
+          cp packages/native/lib/aarch64-linux-musl/{libromatui.a,romatui.h} artifacts/native-linux-arm64-musl/
           cp artifacts/native-notices/* artifacts/native-linux-arm64-musl/
           cd artifacts
           zip -r native-linux-arm64-musl.zip native-linux-arm64-musl/
@@ -242,8 +242,8 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/native-windows-arm64
-          cp packages/core/node_modules/@opentui/core-win32-arm64/opentui.dll artifacts/native-windows-arm64/
-          cp packages/native/lib/aarch64-windows/{opentui-static.lib,opentui.lib,opentui.h} artifacts/native-windows-arm64/
+          cp packages/core/node_modules/@romatui/core-win32-arm64/romatui.dll artifacts/native-windows-arm64/
+          cp packages/native/lib/aarch64-windows/{romatui-static.lib,romatui.lib,romatui.h} artifacts/native-windows-arm64/
           cp artifacts/native-notices/* artifacts/native-windows-arm64/
           cd artifacts
           zip -r native-windows-arm64.zip native-windows-arm64/
@@ -273,14 +273,14 @@ jobs:
           echo "Packaging core native packages..."
           mkdir -p artifacts/npm-packages/core-native-packages
           cp -r \
-            packages/core/node_modules/@opentui/core-darwin-x64 \
-            packages/core/node_modules/@opentui/core-darwin-arm64 \
-            packages/core/node_modules/@opentui/core-linux-x64 \
-            packages/core/node_modules/@opentui/core-linux-arm64 \
-            packages/core/node_modules/@opentui/core-linux-x64-musl \
-            packages/core/node_modules/@opentui/core-linux-arm64-musl \
-            packages/core/node_modules/@opentui/core-win32-x64 \
-            packages/core/node_modules/@opentui/core-win32-arm64 \
+            packages/core/node_modules/@romatui/core-darwin-x64 \
+            packages/core/node_modules/@romatui/core-darwin-arm64 \
+            packages/core/node_modules/@romatui/core-linux-x64 \
+            packages/core/node_modules/@romatui/core-linux-arm64 \
+            packages/core/node_modules/@romatui/core-linux-x64-musl \
+            packages/core/node_modules/@romatui/core-linux-arm64-musl \
+            packages/core/node_modules/@romatui/core-win32-x64 \
+            packages/core/node_modules/@romatui/core-win32-arm64 \
             artifacts/npm-packages/core-native-packages
           test -d artifacts/npm-packages/core-native-packages/core-linux-x64-musl || (echo "❌ core-linux-x64-musl package missing from npm artifact!" && exit 1)
           test -d artifacts/npm-packages/core-native-packages/core-linux-arm64-musl || (echo "❌ core-linux-arm64-musl package missing from npm artifact!" && exit 1)
@@ -335,7 +335,7 @@ jobs:
           test -f artifacts/native-windows-arm64.zip || (echo "❌ native-windows-arm64.zip missing!" && exit 1)
           test -f artifacts/npm-packages.zip || (echo "❌ npm-packages.zip missing!" && exit 1)
           for directory in artifacts/native-{darwin-x64,darwin-arm64,linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,windows-x64,windows-arm64}; do
-            test -f "$directory/LICENSE" || (echo "❌ OpenTUI license missing from $directory" && exit 1)
+            test -f "$directory/LICENSE" || (echo "❌ RomaTui license missing from $directory" && exit 1)
             test -f "$directory/LICENSE-GHOSTTY" || (echo "❌ Ghostty notices missing from $directory" && exit 1)
             test -f "$directory/LICENSE-LIBWEBP" || (echo "❌ libwebp notice missing from $directory" && exit 1)
             test -f "$directory/PATENTS-LIBWEBP" || (echo "❌ libwebp patents missing from $directory" && exit 1)

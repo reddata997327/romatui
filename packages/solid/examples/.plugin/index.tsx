@@ -1,6 +1,6 @@
-import { OptimizedBuffer, RGBA, type RenderContext } from "@opentui/core"
-import { ThreeRenderable, THREE } from "@opentui/three"
-import { extend, type SolidPlugin } from "@opentui/solid"
+import { OptimizedBuffer, RGBA, type RenderContext } from "@romatui/core"
+import { ThreeRenderable, THREE } from "@romatui/three"
+import { extend, type SolidPlugin } from "@romatui/solid"
 import { ExternalSidebarPanel, ExternalStatusCard } from "./slot-components.tsx"
 
 export type ExternalPluginSlots = {
@@ -69,8 +69,8 @@ class ExternalCubeRenderable extends ThreeRenderable {
   }
 }
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     external_cube: typeof ExternalCubeRenderable
   }
 }
@@ -90,7 +90,7 @@ export function loadExternalPlugin(): SolidPlugin<ExternalPluginSlots, ExternalP
           <box flexDirection="column">
             <ExternalSidebarPanel section={props.section} capabilities={CAPABILITIES} />
             <box marginTop={1} border borderStyle="single" borderColor="#334155" flexDirection="column">
-              <text fg="#93c5fd">3D cube from @opentui/three</text>
+              <text fg="#93c5fd">3D cube from @romatui/three</text>
               <external_cube width="100%" height={16} />
             </box>
           </box>

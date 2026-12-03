@@ -187,7 +187,7 @@ pub const Config = struct {
     }
 };
 
-/// Process-lifetime config for standalone OpenTUI nodes. Heap-owned configs from
+/// Process-lifetime config for standalone RomaTui nodes. Heap-owned configs from
 /// yogaConfigCreate remain independently created and destroyed.
 var default_config: Config = undefined;
 var default_config_ready = false;
@@ -510,16 +510,16 @@ pub export fn yogaConfigIsExperimentalFeatureEnabledChecked(config: YGConfigCons
 }
 
 pub export fn yogaNodeCreate() YGNodeRef {
-    return yogaNodeCreateForOpenTUI();
+    return yogaNodeCreateForRomaTui();
 }
 
-pub export fn yogaNodeCreateForOpenTUI() YGNodeRef {
+pub export fn yogaNodeCreateForRomaTui() YGNodeRef {
     var out: YGNodeRef = null;
-    _ = yogaNodeCreateForOpenTUIChecked(&out);
+    _ = yogaNodeCreateForRomaTuiChecked(&out);
     return out;
 }
 
-pub export fn yogaNodeCreateForOpenTUIChecked(out: ?*YGNodeRef) Status {
+pub export fn yogaNodeCreateForRomaTuiChecked(out: ?*YGNodeRef) Status {
     const result = out orelse return .invalid_argument;
     const config = defaultConfig() catch |err| return fromError(err);
     result.* = config.createNode() catch |err| return fromError(err);

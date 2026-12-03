@@ -15,7 +15,7 @@ It supports intrinsic or full-width columns, constrained wrapping, independent b
 
 | Field           | Availability             |
 | --------------- | ------------------------ |
-| Package         | `@opentui/core`          |
+| Package         | `@romatui/core`          |
 | Core renderable | `TextTableRenderable`    |
 | React           | Unavailable              |
 | Solid           | Unavailable              |
@@ -24,7 +24,7 @@ It supports intrinsic or full-width columns, constrained wrapping, independent b
 ## Basic usage
 
 ```typescript
-import { TextTableRenderable, bold, fg, type TextChunk, type TextTableContent } from "@opentui/core"
+import { TextTableRenderable, bold, fg, type TextChunk, type TextTableContent } from "@romatui/core"
 
 const cell = (text: string): TextChunk[] => [{ __isChunk: true, text }]
 
@@ -118,7 +118,7 @@ const table = new TextTableRenderable(renderer, {
 
 `showBorders: false` suppresses border glyph painting without removing the space reserved by enabled inner or outer borders. `columnGap` adds space between columns only when inner vertical borders are disabled.
 
-`cellPadding` sets both axes. `cellPaddingX` and `cellPaddingY` override that value per axis. OpenTUI floors padding and gap values and clamps them to zero. Non-finite values use the default `0`.
+`cellPadding` sets both axes. `cellPaddingX` and `cellPaddingY` override that value per axis. RomaTui floors padding and gap values and clamps them to zero. Non-finite values use the default `0`.
 
 ## Selection
 

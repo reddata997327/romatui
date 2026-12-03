@@ -1,5 +1,5 @@
-import { stringifyKeySequence, stringifyKeyStroke } from "@opentui/keymap"
-import type { Keymap, KeymapEvent, LayerBindingAnalysis, LayerAnalysisContext } from "@opentui/keymap"
+import { stringifyKeySequence, stringifyKeyStroke } from "@romatui/keymap"
+import type { Keymap, KeymapEvent, LayerBindingAnalysis, LayerAnalysisContext } from "@romatui/keymap"
 
 const DEAD_BINDING_WARNINGS_RESOURCE = Symbol("keymap:dead-binding-warnings")
 

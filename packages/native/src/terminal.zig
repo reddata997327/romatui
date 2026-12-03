@@ -89,7 +89,7 @@ pub const Osc52Support = enum(u8) {
     unsupported,
 };
 
-const NOTIFICATION_QUERY_ID = "opentui-notifications";
+const NOTIFICATION_QUERY_ID = "romatui-notifications";
 pub const SCREEN_PASSTHROUGH_CHUNK_SIZE = 252;
 pub const CLIPBOARD_PAYLOAD_SIZE_MAX = std.math.maxInt(u32);
 const OSC52_FRAMING_SIZE = "\x1b]52;c;".len + "\x1b\\".len;
@@ -103,7 +103,7 @@ pub const MouseLevel = enum {
     pixels, // pixel coordinates
 };
 
-/// Ordinals are opentui.h's OT_CURSOR_STYLE_* values.
+/// Ordinals are romatui.h's OT_CURSOR_STYLE_* values.
 pub const CursorStyle = enum {
     block,
     line,
@@ -112,7 +112,7 @@ pub const CursorStyle = enum {
 
     comptime {
         for (.{ .{ .block, api.OT_CURSOR_STYLE_BLOCK }, .{ .line, api.OT_CURSOR_STYLE_LINE }, .{ .underline, api.OT_CURSOR_STYLE_UNDERLINE }, .{ .default, api.OT_CURSOR_STYLE_DEFAULT } }) |pair|
-            if (@backingInt(@as(CursorStyle, pair[0])) != pair[1]) @compileError("CursorStyle differs from opentui.h");
+            if (@backingInt(@as(CursorStyle, pair[0])) != pair[1]) @compileError("CursorStyle differs from romatui.h");
     }
 };
 
@@ -199,7 +199,7 @@ pub const ClipboardTarget = enum(u8) {
 };
 
 pub const Options = struct {
-    // Kitty keyboard protocol flags (progressive enhancement), opentui.h's OT_KITTY_KEYBOARD_*:
+    // Kitty keyboard protocol flags (progressive enhancement), romatui.h's OT_KITTY_KEYBOARD_*:
     // See: https://sw.kovidgoyal.net/kitty/keyboard-protocol/#progressive-enhancement
     // Add EVENT_TYPES for key release detection.
     kitty_keyboard_flags: u8 = api.OT_KITTY_KEYBOARD_DISAMBIGUATE | api.OT_KITTY_KEYBOARD_ALTERNATE_KEYS,
@@ -759,7 +759,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         if (std.mem.eql(u8, colorterm, "truecolor") or std.mem.eql(u8, colorterm, "24bit")) self.caps.rgb = true;
     }
     // The explicit override, for screen with `truecolor on` or a terminal that answers no query.
-    const force_truecolor = env_map.get("OPENTUI_FORCE_TRUECOLOR") orelse "";
+    const force_truecolor = env_map.get("ROMATUI_FORCE_TRUECOLOR") orelse "";
     if (std.mem.eql(u8, force_truecolor, "1") or std.mem.eql(u8, force_truecolor, "true")) self.caps.rgb = true;
     // A remote client's environment names only GNU screen, which answers no query: TERM forwarded by ssh, or STY.
     const remote_env = self.identityEnv() == null;
@@ -803,7 +803,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         }
     }
 
-    if (env_map.get("OPENTUI_GRAPHICS")) |val| {
+    if (env_map.get("ROMATUI_GRAPHICS")) |val| {
         if (std.mem.eql(u8, val, "false") or std.mem.eql(u8, val, "0")) {
             self.skip_graphics_query = true;
             self.graphics_enabled = false;
@@ -816,7 +816,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         }
     }
 
-    if (env_map.get("OPENTUI_IMAGE_PROTOCOL")) |value| {
+    if (env_map.get("ROMATUI_IMAGE_PROTOCOL")) |value| {
         if (std.ascii.eqlIgnoreCase(value, "auto")) {
             self.image_protocol = .auto;
         } else if (std.ascii.eqlIgnoreCase(value, "kitty")) {
@@ -874,10 +874,10 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         self.setNotificationProtocol(.osc777, .heuristic);
     }
 
-    if (env_map.get("OPENTUI_NOTIFICATION_PROTOCOL")) |protocol| {
+    if (env_map.get("ROMATUI_NOTIFICATION_PROTOCOL")) |protocol| {
         self.applyNotificationProtocolOverride(protocol);
     }
-    if (env_map.get("OPENTUI_NOTIFICATIONS")) |value| {
+    if (env_map.get("ROMATUI_NOTIFICATIONS")) |value| {
         if (std.mem.eql(u8, value, "0") or std.ascii.eqlIgnoreCase(value, "false") or std.ascii.eqlIgnoreCase(value, "off")) {
             self.applyNotificationProtocolOverride("none");
         }
@@ -890,7 +890,7 @@ pub fn checkEnvironmentOverrides(self: *Terminal) void {
         self.caps.kitty_graphics = false;
     }
 
-    if (env_map.get("OPENTUI_FORCE_EXPLICIT_WIDTH")) |val| {
+    if (env_map.get("ROMATUI_FORCE_EXPLICIT_WIDTH")) |val| {
         if (std.mem.eql(u8, val, "true") or std.mem.eql(u8, val, "1")) {
             self.caps.explicit_width = true;
         } else if (std.mem.eql(u8, val, "false") or std.mem.eql(u8, val, "0")) {
@@ -1278,14 +1278,14 @@ fn applyKnownGraphicsIdentity(self: *Terminal) void {
 /// What a terminal's identity says about its widths, before or beside its DECRPM 2027 reply.
 const WidthIdentity = enum { unknown, wcwidth, graphemes, ghostty };
 
-/// Chooses the width method from the strongest evidence: an OPENTUI_FORCE_* variable (applied over
+/// Chooses the width method from the strongest evidence: an ROMATUI_FORCE_* variable (applied over
 /// SSH too: it configures the app, not the terminal), the multiplexer that draws the cells, the
 /// DECRPM 2027 reply, then the terminal's identity.
 fn selectWidthMethod(self: *Terminal) WidthMethod {
     if (self.opts.env_map) |env| {
-        if (env.get("OPENTUI_FORCE_NOZWJ") != null) return .no_zwj;
-        if (env.get("OPENTUI_FORCE_UNICODE") != null) return .unicode;
-        if (env.get("OPENTUI_FORCE_WCWIDTH") != null) return .wcwidth;
+        if (env.get("ROMATUI_FORCE_NOZWJ") != null) return .no_zwj;
+        if (env.get("ROMATUI_FORCE_UNICODE") != null) return .unicode;
+        if (env.get("ROMATUI_FORCE_WCWIDTH") != null) return .wcwidth;
     }
     const env_map = self.identityEnv();
     // TMUX and TERM_PROGRAM=tmux are inherited by terminals and multiplexers started inside tmux. tmux
@@ -1720,7 +1720,7 @@ pub fn writeNotification(self: *Terminal, allocator: std.mem.Allocator, tty: any
     switch (self.notification_protocol) {
         .none => return false,
         .osc99 => {
-            const id = try std.fmt.allocPrint(allocator, "opentui-{d}", .{self.notification_id_counter});
+            const id = try std.fmt.allocPrint(allocator, "romatui-{d}", .{self.notification_id_counter});
             defer allocator.free(id);
 
             if (notification_title.len > 0) try writeOsc99Payload(allocator, writer, id, "title", notification_title, false, end);

@@ -16,11 +16,11 @@ if (process.platform !== "linux" || process.arch !== "x64") {
 }
 
 const node = requireNode26()
-const work = await mkdtemp(join(tmpdir(), "opentui-native-docs-"))
+const work = await mkdtemp(join(tmpdir(), "romatui-native-docs-"))
 const env = {
   ...process.env,
   OTUI_ASSET_ROOT: join(core, "node_modules"),
-  OPENTUI_LIB_DIR: library,
+  ROMATUI_LIB_DIR: library,
   LD_LIBRARY_PATH: [library, process.env.LD_LIBRARY_PATH].filter(Boolean).join(":"),
 }
 
@@ -120,7 +120,7 @@ async function runC(name: string, source: string, page = "native/overview") {
     join(directory, "native-hello.c"),
     `-L${library}`,
     `-Wl,-rpath,${library}`,
-    "-lopentui",
+    "-lromatui",
     "-o",
     executable,
   ])
@@ -162,12 +162,12 @@ try {
   await writeFile(join(zigDir, "src/acceptance_test.zig"), await code("native/zig", "zig", "example=buffer"))
   run(["zig", "build", "run"], zigDir)
   await checkFrames(zigDir)
-  await checkWriteFailure(join(zigDir, "zig-out/bin/opentui-hello"), "zig")
+  await checkWriteFailure(join(zigDir, "zig-out/bin/romatui-hello"), "zig")
   run(["zig", "build", "test", "--summary", "all"], zigDir)
   console.log("PASS: Zig tutorial renders both screens, handles a failed write, and tests owned buffer access")
 
-  await mkdir(join(work, "node_modules/@opentui"), { recursive: true })
-  await symlink(core, join(work, "node_modules/@opentui/core"), "dir")
+  await mkdir(join(work, "node_modules/@romatui"), { recursive: true })
+  await symlink(core, join(work, "node_modules/@romatui/core"), "dir")
   await symlink(join(core, "node_modules/web-tree-sitter"), join(work, "node_modules/web-tree-sitter"), "dir")
   await writeFile(join(work, "package.json"), JSON.stringify({ type: "module" }))
 
@@ -189,7 +189,7 @@ try {
       entrypoints: [file],
       outdir: join(work, "node"),
       target: "node",
-      external: ["web-tree-sitter", "@opentui/core/parser.worker", "*.wasm", "*.scm"],
+      external: ["web-tree-sitter", "@romatui/core/parser.worker", "*.wasm", "*.scm"],
     })
     assert.ok(bundle.success, `${name}: ${bundle.logs.join("\n")}`)
     assert.equal(

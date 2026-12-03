@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach, afterEach } from "bun:test"
 import { testRender } from "../index.js"
-import type { TextRenderable } from "@opentui/core"
+import type { TextRenderable } from "@romatui/core"
 
 let testSetup: Awaited<ReturnType<typeof testRender>>
 
@@ -20,7 +20,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          Visit <a href="https://opentui.com">opentui.com</a> for more info
+          Visit <a href="https://romatui.com">romatui.com</a> for more info
         </text>
       ),
       {
@@ -32,7 +32,7 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("Visit opentui.com for more info")
+    expect(frame).toContain("Visit romatui.com for more info")
   })
 
   it("should render styled link with underline", async () => {
@@ -40,8 +40,8 @@ describe("Link Rendering Tests", () => {
       () => (
         <text>
           <u>
-            <a href="https://opentui.com" style={{ fg: "blue" }}>
-              opentui.com
+            <a href="https://romatui.com" style={{ fg: "blue" }}>
+              romatui.com
             </a>
           </u>
         </text>
@@ -55,15 +55,15 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("opentui.com")
+    expect(frame).toContain("romatui.com")
   })
 
   it("should render link inside text with other elements", async () => {
     testSetup = await testRender(
       () => (
         <text>
-          Check out <a href="https://github.com/anomalyco/opentui">GitHub</a> and{" "}
-          <a href="https://opentui.com">our website</a>
+          Check out <a href="https://github.com/anomalyco/romatui">GitHub</a> and{" "}
+          <a href="https://romatui.com">our website</a>
         </text>
       ),
       {
@@ -83,7 +83,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          <a href="https://opentui.com">
+          <a href="https://romatui.com">
             <span style={{ fg: "blue", bold: true }}>styled text</span> default style
           </a>
         </text>
@@ -106,7 +106,7 @@ describe("Link Rendering Tests", () => {
       () => (
         <text>
           Visit{" "}
-          <a href="https://opentui.com">
+          <a href="https://romatui.com">
             <b>our</b> <i>awesome</i> <u>website</u>
           </a>{" "}
           today
@@ -170,7 +170,7 @@ describe("Link Rendering Tests", () => {
     testSetup = await testRender(
       () => (
         <text>
-          <a href="https://opentui.com">
+          <a href="https://romatui.com">
             <b>Bold</b> <i>Italic</i> <u>Underline</u> Normal
           </a>
         </text>
@@ -232,7 +232,7 @@ describe("Link Rendering Tests", () => {
       testSetup = await testRender(
         () => (
           <text>
-            <a href="https://opentui.com">
+            <a href="https://romatui.com">
               <span style={{ fg: "blue" }}>styled</span> plain
             </a>
           </text>
@@ -252,7 +252,7 @@ describe("Link Rendering Tests", () => {
         if (chunk.text.trim()) {
           // Skip empty chunks
           expect(chunk.link).toBeDefined()
-          expect(chunk.link?.url).toBe("https://opentui.com")
+          expect(chunk.link?.url).toBe("https://romatui.com")
         }
       }
     })
@@ -323,7 +323,7 @@ describe("Link Rendering Tests", () => {
       testSetup = await testRender(
         () => (
           <text>
-            <a href="https://opentui.com">
+            <a href="https://romatui.com">
               <b>Bold</b> <i>Italic</i> Plain
             </a>
           </text>
@@ -343,7 +343,7 @@ describe("Link Rendering Tests", () => {
       expect(textChunks.length).toBeGreaterThan(0)
 
       for (const chunk of textChunks) {
-        expect(chunk.link?.url).toBe("https://opentui.com")
+        expect(chunk.link?.url).toBe("https://romatui.com")
       }
     })
 

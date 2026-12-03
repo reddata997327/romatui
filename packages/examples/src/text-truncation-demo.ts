@@ -13,7 +13,7 @@ import {
   yellow,
   magenta,
   type Selection,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let renderer: CliRenderer | null = null

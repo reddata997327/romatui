@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 const childTimeoutMs = 10_000
 
 test(
-  "Workers create and free OpenTUI Yoga nodes in the shared default config concurrently",
+  "Workers create and free RomaTui Yoga nodes in the shared default config concurrently",
   () => {
     const extension = import.meta.url.endsWith(".ts") ? "ts" : "js"
     const runtimeArgs = "bun" in process.versions ? [] : process.execArgv.filter((arg) => !arg.startsWith("--test"))

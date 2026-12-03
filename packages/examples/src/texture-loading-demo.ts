@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 
-import { CliRenderer, createCliRenderer, RGBA, BoxRenderable, TextRenderable, type KeyEvent } from "@opentui/core"
+import { CliRenderer, createCliRenderer, RGBA, BoxRenderable, TextRenderable, type KeyEvent } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { TextureUtils } from "@opentui/three"
+import { TextureUtils } from "@romatui/three"
 import {
   Scene as ThreeScene,
   Mesh as ThreeMesh,
@@ -15,7 +15,7 @@ import {
 } from "three"
 import { MeshPhongNodeMaterial } from "three/webgpu"
 import { lights } from "three/tsl"
-import { ThreeRenderable, SuperSampleAlgorithm } from "@opentui/three"
+import { ThreeRenderable, SuperSampleAlgorithm } from "@romatui/three"
 
 // @ts-ignore
 import cratePath from "./assets/crate.png" with { type: "image/png" }

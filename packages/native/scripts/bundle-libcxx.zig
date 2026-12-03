@@ -1,7 +1,7 @@
-//! Writes a copy of a Linux libopentui.a that carries Zig's libc++ and
+//! Writes a copy of a Linux libromatui.a that carries Zig's libc++ and
 //! libc++abi privately, so a C, Rust, or Zig program links it without a system
 //! libc++, and its own C++ runtime (libstdc++, or another libc++) never binds to
-//! OpenTUI's.
+//! RomaTui's.
 //!
 //! Usage: bundle-libcxx <zig> <target> <optimize> <probe.cpp> <in.a> <out.a>
 //!
@@ -74,7 +74,7 @@ pub fn main(init: std.process.Init) !void {
     if (cxx.items.len == 0) return fail("no member of {s} uses the C++ runtime", .{input});
 
     // --force-group-allocation merges COMDAT groups, so the object has no groups to keep in step with its symbols.
-    const object = try std.fmt.allocPrint(arena, "{s}/opentui-cxx.o", .{work});
+    const object = try std.fmt.allocPrint(arena, "{s}/romatui-cxx.o", .{work});
     var argv: std.ArrayList([]const u8) = .empty;
     try argv.appendSlice(arena, &.{ zig, "ld.lld", "-r", "--force-group-allocation", "-o", object });
     try argv.appendSlice(arena, cxx.items);
@@ -82,7 +82,7 @@ pub fn main(init: std.process.Init) !void {
     _ = try run(arena, io, argv.items);
     const data = try cwd.readFileAlloc(io, object, arena, .unlimited);
     try localize(arena, data, &needed);
-    try rest.append(arena, .{ .name = "opentui-cxx.o", .data = data });
+    try rest.append(arena, .{ .name = "romatui-cxx.o", .data = data });
 
     try cwd.writeFile(io, .{ .sub_path = output, .data = try writeArchive(arena, rest.items) });
     _ = try run(arena, io, &.{ zig, "ar", "s", output });

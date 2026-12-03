@@ -13,7 +13,7 @@ import {
   TextTableRenderable,
   type RenderContext,
   type TextNodeOptions,
-} from "@opentui/core"
+} from "@romatui/core"
 import { decodeHTMLStrict } from "entities"
 import { createContext, onCleanup, useContext } from "solid-js"
 import { createRenderer } from "./renderer/index.js"

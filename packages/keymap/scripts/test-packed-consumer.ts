@@ -1,5 +1,5 @@
 /**
- * Smoke-tests the packed npm consumer contract for `@opentui/keymap`.
+ * Smoke-tests the packed npm consumer contract for `@romatui/keymap`.
  *
  * This verifies the built tarballs install in a fresh Node project and that the
  * Node-safe keymap entrypoints import and run without Bun or FFI flags.
@@ -127,7 +127,7 @@ function writeConsumerPackage(
     join(consumerDir, "package.json"),
     JSON.stringify(
       {
-        name: "opentui-keymap-dist-test-node",
+        name: "romatui-keymap-dist-test-node",
         private: true,
         type: "module",
         // Install local Solid so npm checks the keymap's optional peers against matching workspace metadata.
@@ -154,11 +154,11 @@ const nativePackageName = ${JSON.stringify(nativePackageName)}
 
 const keymap = await import(${JSON.stringify(packageJson.name)})
 const addons = await import(${JSON.stringify(`${packageJson.name}/addons`)})
-const opentuiAddons = await import(${JSON.stringify(`${packageJson.name}/addons/opentui`)})
+const romatuiAddons = await import(${JSON.stringify(`${packageJson.name}/addons/romatui`)})
 const extras = await import(${JSON.stringify(`${packageJson.name}/extras`)})
 const graph = await import(${JSON.stringify(`${packageJson.name}/extras/graph`)})
 const html = await import(${JSON.stringify(`${packageJson.name}/html`)})
-const opentui = await import(${JSON.stringify(`${packageJson.name}/opentui`)})
+const romatui = await import(${JSON.stringify(`${packageJson.name}/romatui`)})
 const runtimeModules = await import(${JSON.stringify(`${packageJson.name}/runtime-modules`)})
 const testing = await import(${JSON.stringify(`${packageJson.name}/testing`)})
 const nativePackage = await import(nativePackageName)
@@ -166,12 +166,12 @@ const nativePackage = await import(nativePackageName)
 assert.equal(typeof keymap.Keymap, "function")
 assert.equal(typeof keymap.stringifyKeyStroke, "function")
 assert.equal(typeof addons.registerDefaultKeys, "function")
-assert.equal(typeof opentuiAddons.registerBaseLayoutFallback, "function")
-assert.equal(typeof opentuiAddons.createTextareaBindings, "function")
+assert.equal(typeof romatuiAddons.registerBaseLayoutFallback, "function")
+assert.equal(typeof romatuiAddons.createTextareaBindings, "function")
 assert.equal(typeof extras.formatKeySequence, "function")
 assert.equal(typeof graph.getGraphSnapshot, "function")
 assert.equal(typeof html.createHtmlKeymapEvent, "function")
-assert.equal(typeof opentui.createOpenTuiKeymap, "function")
+assert.equal(typeof romatui.createOpenTuiKeymap, "function")
 assert.equal(typeof runtimeModules.runtimeModules[${JSON.stringify(packageJson.name)}], "object")
 assert.equal(typeof runtimeModules.runtimeModules[${JSON.stringify(`${packageJson.name}/react`)}], "function")
 assert.equal(typeof runtimeModules.runtimeModules[${JSON.stringify(`${packageJson.name}/solid`)}], "function")
@@ -231,7 +231,7 @@ try {
     )
   }
 
-  tempRoot = mkdtempSync(join(tmpdir(), "opentui-keymap-dist-test-"))
+  tempRoot = mkdtempSync(join(tmpdir(), "romatui-keymap-dist-test-"))
   const packDir = join(tempRoot, "packs")
   const nodeDir = join(tempRoot, "node")
 

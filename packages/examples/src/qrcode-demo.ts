@@ -10,8 +10,8 @@ import {
   createCliRenderer,
   type KeyEvent,
   type SelectOption,
-} from "@opentui/core"
-import { ErrorCorrectionLevel, QRCode, QRCodeRenderable } from "@opentui/qrcode"
+} from "@romatui/core"
+import { ErrorCorrectionLevel, QRCode, QRCodeRenderable } from "@romatui/qrcode"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const ROOT_ID = "qrcode-demo-root"
@@ -40,10 +40,10 @@ interface PresetUrl {
 }
 
 const PRESET_URLS: PresetUrl[] = [
-  { label: "OpenTUI", url: "https://opentui.com" },
-  { label: "GitHub", url: "https://github.com/anomalyco/opentui" },
-  { label: "Docs", url: "https://opentui.com/docs" },
-  { label: "Examples", url: "https://opentui.com/examples" },
+  { label: "RomaTui", url: "https://romatui.com" },
+  { label: "GitHub", url: "https://github.com/anomalyco/romatui" },
+  { label: "Docs", url: "https://romatui.com/docs" },
+  { label: "Examples", url: "https://romatui.com/examples" },
   { label: "QR Spec", url: "https://www.iso.org/standard/83389.html" },
   { label: "Terminal Art", url: "https://en.wikipedia.org/wiki/ANSI_art" },
   { label: "Matrix", url: "https://matrix.org" },

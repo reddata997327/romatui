@@ -1,6 +1,6 @@
-// What OpenTUI's MinGW objects take from MinGW's runtime that an MSVC program cannot.
+// What RomaTui's MinGW objects take from MinGW's runtime that an MSVC program cannot.
 // scripts/bundle-windows-runtime.zig compiles this, with the CRT import pointers it generates,
-// into opentui-static.lib. MinGW's POSIX names
+// into romatui-static.lib. MinGW's POSIX names
 // are import library aliases of the UCRT's underscored functions, which Microsoft's import
 // libraries lack, and winpthreads sets up its clocks in a constructor that MSVC's start-up code
 // never runs. No headers: MinGW's declare some of these names as imports.

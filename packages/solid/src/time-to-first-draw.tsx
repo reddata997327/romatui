@@ -1,9 +1,9 @@
-import { TimeToFirstDrawRenderable } from "@opentui/core"
+import { TimeToFirstDrawRenderable } from "@romatui/core"
 import { extend } from "./elements/index.js"
 import type { ExtendedComponentProps } from "./types/elements.js"
 
-declare module "@opentui/solid" {
-  interface OpenTUIComponents {
+declare module "@romatui/solid" {
+  interface RomaTuiComponents {
     time_to_first_draw: typeof TimeToFirstDrawRenderable
   }
 }

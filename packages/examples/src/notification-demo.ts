@@ -13,7 +13,7 @@ import {
   type MouseEvent,
   type RenderContext,
   type TerminalCapabilities,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const P = {
@@ -48,14 +48,14 @@ const actions: NotificationAction[] = [
     title: "Quick ping",
     subtitle: "Body-only notification",
     accent: P.cyan,
-    message: "OpenTUI notification ping delivered.",
+    message: "RomaTui notification ping delivered.",
   },
   {
     key: "2",
     title: "Build complete",
     subtitle: "Title and body",
     accent: P.lime,
-    notificationTitle: "OpenTUI build",
+    notificationTitle: "RomaTui build",
     message: "The example build finished successfully.",
   },
   {

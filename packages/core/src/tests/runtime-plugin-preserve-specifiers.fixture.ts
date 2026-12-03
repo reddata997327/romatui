@@ -41,7 +41,7 @@ writeFileSync(
 writeFileSync(
   externalPluginEntryPath,
   [
-    'import { marker as coreMarker } from "@opentui/core"',
+    'import { marker as coreMarker } from "@romatui/core"',
     'import { hostRuntimeMarker } from "fixture-host-runtime"',
     'import { Effect } from "effect"',
     'import { some } from "effect/Option"',
@@ -68,7 +68,7 @@ registerPlugin(
     },
     // Runtime modules still take precedence when a predicate also matches them.
     preserve: (specifier) =>
-      specifier === "@opentui/core" ||
+      specifier === "@romatui/core" ||
       specifier === "fixture-host-runtime" ||
       specifier === "effect" ||
       specifier.startsWith("effect/"),

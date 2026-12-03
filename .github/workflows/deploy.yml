@@ -35,8 +35,8 @@ jobs:
       - name: Checkout package index
         uses: actions/checkout@v6
         with:
-          repository: anomalyco/opentui-index
-          path: opentui-index
+          repository: anomalyco/romatui-index
+          path: romatui-index
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -55,7 +55,7 @@ jobs:
       - name: Build site
         working-directory: packages/web
         env:
-          OPENTUI_INDEX_DIR: ${{ github.workspace }}/opentui-index/packages
+          ROMATUI_INDEX_DIR: ${{ github.workspace }}/romatui-index/packages
         run: bun run build:site --out "$GITHUB_WORKSPACE/site"
 
       # Keep dotfiles: the agent skill is published under .well-known.

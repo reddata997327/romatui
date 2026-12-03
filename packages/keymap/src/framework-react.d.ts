@@ -1,5 +1,5 @@
-// Declaration-build shim: tsconfig.build maps @opentui/react here so keymap
+// Declaration-build shim: tsconfig.build maps @romatui/react here so keymap
 // can emit d.ts for its React entrypoint without importing framework sources.
-import type { CliRenderer } from "@opentui/core"
+import type { CliRenderer } from "@romatui/core"
 
 export function useRenderer(): CliRenderer

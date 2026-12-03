@@ -1,6 +1,6 @@
 ---
 title: Post-processing effects
-description: Apply and own OpenTUI buffer filters while accounting for mutation, timing, and tagged-cell limits
+description: Apply and own RomaTui buffer filters while accounting for mutation, timing, and tagged-cell limits
 ---
 
 # Post-processing effects
@@ -17,7 +17,7 @@ milliseconds since the previous frame. Post-process functions run before Core dr
 frame.
 
 ```typescript
-import { CRTRollingBarEffect, createCliRenderer, type OptimizedBuffer } from "@opentui/core"
+import { CRTRollingBarEffect, createCliRenderer, type OptimizedBuffer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const effect = new CRTRollingBarEffect()

@@ -13,7 +13,7 @@ export type NodeAsset = {
   readonly source: string
 }
 
-const CORE_PREFIX = "@opentui/core/"
+const CORE_PREFIX = "@romatui/core/"
 const PARSER_WORKER_KEY = `${CORE_PREFIX}parser.worker.js`
 const TREE_SITTER_WASM_KEY = "web-tree-sitter/tree-sitter.wasm"
 
@@ -36,7 +36,7 @@ export function getNodeAssets(target: NodeAssetTarget): readonly NodeAsset[] {
   for (const asset of assets) {
     validateAssetKey(asset.key)
     if (keys.has(asset.key)) {
-      throw new Error(`Duplicate OpenTUI Node asset key: ${JSON.stringify(asset.key)}`)
+      throw new Error(`Duplicate RomaTui Node asset key: ${JSON.stringify(asset.key)}`)
     }
     keys.add(asset.key)
 
@@ -45,7 +45,7 @@ export function getNodeAssets(target: NodeAssetTarget): readonly NodeAsset[] {
       isFile = statSync(asset.source).isFile()
     } catch {}
     if (!isFile) {
-      throw new Error(`Missing OpenTUI Node asset ${JSON.stringify(asset.key)} at ${JSON.stringify(asset.source)}`)
+      throw new Error(`Missing RomaTui Node asset ${JSON.stringify(asset.key)} at ${JSON.stringify(asset.source)}`)
     }
   }
 

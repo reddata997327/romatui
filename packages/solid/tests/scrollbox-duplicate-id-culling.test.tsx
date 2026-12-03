@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "bun:test"
-import type { ScrollBoxRenderable } from "@opentui/core"
+import type { ScrollBoxRenderable } from "@romatui/core"
 import { createSignal, For } from "solid-js"
 import { testRender } from "../index.js"
 

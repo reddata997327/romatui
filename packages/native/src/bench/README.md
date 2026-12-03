@@ -1,6 +1,6 @@
-# OpenTUI Benchmarks
+# RomaTui Benchmarks
 
-This directory contains benchmarks for the OpenTUI core library.
+This directory contains benchmarks for the RomaTui core library.
 
 ## Running Benchmarks
 

@@ -10,7 +10,7 @@ describe("external plugin path", () => {
     const source = join(root, "components", "external-plugin-slots-demo.tsx")
     const candidates = resolveExternalPluginCandidates({
       cwd: dist,
-      execPath: join(dist, "opentui-solid-examples"),
+      execPath: join(dist, "romatui-solid-examples"),
       moduleUrl: pathToFileURL(source).href,
     })
 

@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 const LOREM = [
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",

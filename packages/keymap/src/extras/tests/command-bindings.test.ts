@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@romatui/core/testing"
 import { commandBindings } from "../index.js"
-import { createDefaultOpenTuiKeymap } from "../../opentui.js"
+import { createDefaultOpenTuiKeymap } from "../../romatui.js"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer

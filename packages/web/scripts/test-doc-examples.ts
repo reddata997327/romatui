@@ -5,7 +5,7 @@
  * Usage:
  *   bun scripts/test-doc-examples.ts [dir]
  *
- * This creates a directory with @opentui/core installed where you can
+ * This creates a directory with @romatui/core installed where you can
  * copy-paste code examples from the docs to verify they work.
  */
 
@@ -13,7 +13,7 @@ import { existsSync } from "node:fs"
 import { mkdir } from "node:fs/promises"
 import { join } from "node:path"
 
-const DEFAULT_DIR = "/tmp/opentui-test"
+const DEFAULT_DIR = "/tmp/romatui-test"
 
 async function main() {
   const targetDir = process.argv[2] || DEFAULT_DIR
@@ -37,9 +37,9 @@ async function main() {
     process.exit(1)
   }
 
-  // Install @opentui/core
-  console.log("Installing @opentui/core...")
-  const install = Bun.spawnSync(["bun", "add", "@opentui/core"], {
+  // Install @romatui/core
+  console.log("Installing @romatui/core...")
+  const install = Bun.spawnSync(["bun", "add", "@romatui/core"], {
     cwd: targetDir,
     stdout: "pipe",
     stderr: "pipe",
@@ -49,9 +49,9 @@ async function main() {
     process.exit(1)
   }
 
-  // install @opentui/solid
-  console.log("Installing @opentui/solid...")
-  const installSolid = Bun.spawnSync(["bun", "add", "@opentui/solid"], {
+  // install @romatui/solid
+  console.log("Installing @romatui/solid...")
+  const installSolid = Bun.spawnSync(["bun", "add", "@romatui/solid"], {
     cwd: targetDir,
     stdout: "pipe",
     stderr: "pipe",
@@ -62,7 +62,7 @@ async function main() {
   }
 
   // Create a template file
-  const template = `import { TextRenderable, createCliRenderer } from "@opentui/core"
+  const template = `import { TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer({
   exitOnCtrlC: true,
@@ -71,7 +71,7 @@ const renderer = await createCliRenderer({
 // Paste your example code here
 renderer.root.add(
   new TextRenderable(renderer, {
-    content: "Hello, OpenTUI!",
+    content: "Hello, RomaTui!",
     fg: "#00FF00",
   }),
 )

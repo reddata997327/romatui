@@ -1,6 +1,6 @@
 {
   "box-borders": {
-    "label": "Four OpenTUI box border styles: single, double, rounded, and heavy",
+    "label": "Four RomaTui box border styles: single, double, rounded, and heavy",
     "cols": 38,
     "rows": 7,
     "colors": [
@@ -630,7 +630,7 @@
     ]
   },
   "color-palette": {
-    "label": "OpenTUI's 256-color fallback palette: 16 terminal colors, six red-level slices of the RGB cube, and 24 grays. Blue increases rightward and green downward within each slice.",
+    "label": "RomaTui's 256-color fallback palette: 16 terminal colors, six red-level slices of the RGB cube, and 24 grays. Blue increases rightward and green downward within each slice.",
     "cols": 38,
     "rows": 22,
     "colors": [
@@ -9516,7 +9516,7 @@
     ]
   },
   "ascii-font-tiny": {
-    "label": "OPEN drawn with OpenTUI's compact tiny ASCII font",
+    "label": "OPEN drawn with RomaTui's compact tiny ASCII font",
     "cols": 16,
     "rows": 2,
     "colors": [
@@ -9650,7 +9650,7 @@
     ]
   },
   "ascii-font-block": {
-    "label": "OPEN drawn with OpenTUI's six-row block ASCII font",
+    "label": "OPEN drawn with RomaTui's six-row block ASCII font",
     "cols": 38,
     "rows": 6,
     "colors": [
@@ -10586,7 +10586,7 @@
     ]
   },
   "qr-code-version-one": {
-    "label": "Scannable version-one QR code encoding OPENTUI with a four-module white quiet zone",
+    "label": "Scannable version-one QR code encoding ROMATUI with a four-module white quiet zone",
     "cols": 29,
     "rows": 15,
     "colors": [

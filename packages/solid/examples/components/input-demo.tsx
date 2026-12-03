@@ -1,5 +1,5 @@
-import type { InputRenderable } from "@opentui/core"
-import { usePaste, useRenderer } from "@opentui/solid"
+import type { InputRenderable } from "@romatui/core"
+import { usePaste, useRenderer } from "@romatui/solid"
 import { createSignal, onMount } from "solid-js"
 
 const InputScene = () => {

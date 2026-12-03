@@ -6,12 +6,12 @@ import { gunzipSync } from "node:zlib"
 import { RELEASE_PACKAGES } from "../../../../scripts/npm-publish"
 import { compareVersions } from "../../src/lib/api-history"
 
-// Reads published @opentui packages from the npm registry. Each tarball is reduced to its package.json
+// Reads published @romatui packages from the npm registry. Each tarball is reduced to its package.json
 // and declaration files, which is all the extractor reads, and cached by name and version.
 
 export const PACKAGES = RELEASE_PACKAGES.map((releasePackage) => releasePackage.name)
 
-export const CACHE_DIR = resolve(import.meta.dirname, "../../node_modules/.cache/opentui-api")
+export const CACHE_DIR = resolve(import.meta.dirname, "../../node_modules/.cache/romatui-api")
 
 const registry = (process.env.npm_config_registry ?? "https://registry.npmjs.org").replace(/\/+$/, "")
 const STABLE = /^\d+\.\d+\.\d+$/

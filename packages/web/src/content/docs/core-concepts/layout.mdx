@@ -1,6 +1,6 @@
 ---
 title: Layout
-description: Size and position renderables in terminal cells with OpenTUI's Yoga options
+description: Size and position renderables in terminal cells with RomaTui's Yoga options
 skill:
   entry: true
   intents: [layout, flexbox, yoga, positioning]
@@ -8,14 +8,14 @@ skill:
 
 # Layout
 
-OpenTUI uses Yoga to compute a renderable tree on a grid of terminal cells. It supports a defined set of Flexbox-like properties, not all browser CSS.
+RomaTui uses Yoga to compute a renderable tree on a grid of terminal cells. It supports a defined set of Flexbox-like properties, not all browser CSS.
 
 A horizontal size is a count of terminal columns. A vertical size is a count of terminal rows. These values are never character counts.
 
 ## Spacing and growth
 
 ```typescript
-import { BoxRenderable, RGBA, TextRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, RGBA, TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const foreground = RGBA.defaultForeground()
@@ -223,7 +223,7 @@ A 32-column bordered row leaves 30 inner columns. Adding one column gives the mi
 └───────────────────────────────┘
 ```
 
-Renderable getters expose computed integer geometry after a layout pass. OpenTUI clamps exposed `width` and `height` to at least one cell.
+Renderable getters expose computed integer geometry after a layout pass. RomaTui clamps exposed `width` and `height` to at least one cell.
 
 Paint does not clamp. A node that Yoga sizes to zero width or height draws no cells and receives no mouse events, although its getters report one cell. Its children still paint unless the node clips them. For example, when a column is too short for its children, `flexShrink` can reduce a text to zero rows, and that text disappears. Give the text `flexShrink: 0` to keep it visible.
 
@@ -328,11 +328,11 @@ The same children before and after narrowing the terminal:
 └────────────────────┘
 ```
 
-Computed `x`, `y`, `width`, and `height` can all change. When a visible renderable's size changes, OpenTUI first resizes its frame buffer if it is buffered. Then it calls `onResize(width, height)`.
+Computed `x`, `y`, `width`, and `height` can all change. When a visible renderable's size changes, RomaTui first resizes its frame buffer if it is buffered. Then it calls `onResize(width, height)`.
 
 `FrameBufferRenderable` resizes its public `frameBuffer` in its `onResize()` override, then calls the base hook.
 
-The base `onResize()` calls `onSizeChange` and emits the renderable's `"resize"` event. After `onResize()` returns, OpenTUI requests another render.
+The base `onResize()` calls `onSizeChange` and emits the renderable's `"resize"` event. After `onResize()` returns, RomaTui requests another render.
 
 Renderer `resize` listeners receive the render-region width and height.
 

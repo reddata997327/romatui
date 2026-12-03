@@ -112,17 +112,17 @@ It runs the event loop on the test clock and returns how many frames it painted 
 ## Split footer
 
 Some command-line apps keep a small interactive area at the bottom of the terminal and print their output above it, into the normal scrollback.
-`opentui::split` runs an app that way: the app lives in a footer on the main screen, and you write rows into the scrollback above it.
+`romatui::split` runs an app that way: the app lives in a footer on the main screen, and you write rows into the scrollback above it.
 
 This app is a prompt in a three-row footer.
 Enter writes the typed line above the footer, and Escape quits:
 
 ```rust
-use opentui::native::MouseTracking;
-use opentui::prelude::*;
-use opentui::split::{Scrollback, SnapshotOptions, SplitFooter};
+use romatui::native::MouseTracking;
+use romatui::prelude::*;
+use romatui::split::{Scrollback, SnapshotOptions, SplitFooter};
 
-fn main() -> opentui::Result<()> {
+fn main() -> romatui::Result<()> {
     let mut options = AppOptions::default();
     options.host.split_footer = Some(3);
     options.host.terminal.mouse = MouseTracking::Off;

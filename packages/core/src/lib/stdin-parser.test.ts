@@ -2033,7 +2033,7 @@ describe("stdin parser", () => {
     })
 
     // Properties of the parser on generated input, through this binding and, for byte accounting, through the C ABI,
-    // so that they hold for any library behind opentui.h. testing/model.ts runs the seeds: MODEL_SEED=<n> replays one,
+    // so that they hold for any library behind romatui.h. testing/model.ts runs the seeds: MODEL_SEED=<n> replays one,
     // MODEL_SEEDS=<n> runs more, and MODEL_STATS=1 prints the inputs and events the seeds reached.
     describe("properties", () => {
       type Mods = { ctrl?: boolean; meta?: boolean; shift?: boolean; super?: boolean; hyper?: boolean }
@@ -2157,7 +2157,7 @@ describe("stdin parser", () => {
         if (bytes[0] !== 0x1b || rest.length === 0 || !rest.every((byte) => byte >= 0x20 && byte < 0x7f)) {
           return { ...unit, cut: undefined }
         }
-        // Kitty keys (always CSI u here) wait for their rest (opentui.h, OT_INPUT_EXPECT_KITTY_KEYBOARD).
+        // Kitty keys (always CSI u here) wait for their rest (romatui.h, OT_INPUT_EXPECT_KITTY_KEYBOARD).
         if (mode === "kitty" && unit.cut! > 1) return { ...unit, cutExpected: unit.expected }
         // Otherwise the cut sequence ends at the timeout: a lone ESC is Escape, ESC ESC Alt+Escape, a longer one a
         // reply (after ESC ESC, Escape and a reply), and the rest is typed.

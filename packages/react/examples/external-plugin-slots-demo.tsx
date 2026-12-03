@@ -2,7 +2,7 @@ import { existsSync } from "node:fs"
 import { dirname, isAbsolute, join, resolve } from "node:path"
 import process from "node:process"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import "@opentui/react/runtime-plugin-support"
+import "@romatui/react/runtime-plugin-support"
 import {
   Slot,
   createReactSlotRegistry,
@@ -10,13 +10,13 @@ import {
   type SlotMode,
   useKeyboard,
   useRenderer,
-} from "@opentui/react"
+} from "@romatui/react"
 import { useEffect, useMemo, useState } from "react"
 
 const STATUSBAR_LABEL = "host-status"
 const SIDEBAR_SECTION = "external-plugins"
 const DEFAULT_PLUGIN_ENTRY = ".plugin/index.tsx"
-const EXTERNAL_PLUGIN_PATH_ENV = "OPENTUI_REACT_EXTERNAL_PLUGIN_PATH"
+const EXTERNAL_PLUGIN_PATH_ENV = "ROMATUI_REACT_EXTERNAL_PLUGIN_PATH"
 
 const moduleDir = dirname(fileURLToPath(import.meta.url))
 

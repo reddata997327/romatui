@@ -8,7 +8,7 @@ type AssetFallback = string | URL | (() => string | URL)
 
 registerEnvVar({
   name: "OTUI_ASSET_ROOT",
-  description: "Absolute directory containing relocatable OpenTUI runtime assets",
+  description: "Absolute directory containing relocatable RomaTui runtime assets",
   type: "string",
   default: "",
 })
@@ -22,7 +22,7 @@ export function resolveAssetPath(key: string, fallback?: AssetFallback): string 
   }
 
   if (fallback === undefined) {
-    throw new Error(`OpenTUI asset ${JSON.stringify(key)} has no package-relative fallback`)
+    throw new Error(`RomaTui asset ${JSON.stringify(key)} has no package-relative fallback`)
   }
 
   const value = typeof fallback === "function" ? fallback() : fallback
@@ -47,13 +47,13 @@ export function resolveAssetRootPath(key: string): string | undefined {
     isFile = statSync(assetPath).isFile()
   } catch {}
   if (!isFile) {
-    throw new Error(`Missing OpenTUI asset ${JSON.stringify(key)} at ${JSON.stringify(assetPath)}`)
+    throw new Error(`Missing RomaTui asset ${JSON.stringify(key)} at ${JSON.stringify(assetPath)}`)
   }
   return assetPath
 }
 
 export function validateAssetKey(key: string): void {
   if (key.length === 0 || isAbsolute(key) || key.includes("\\") || key.split("/").includes("..")) {
-    throw new Error(`Invalid OpenTUI asset key: ${JSON.stringify(key)}`)
+    throw new Error(`Invalid RomaTui asset key: ${JSON.stringify(key)}`)
   }
 }

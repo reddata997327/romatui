@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import type { Renderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
-import * as addons from "@opentui/keymap/addons"
-import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import type { Renderable } from "@romatui/core"
+import { createTestRenderer, type TestRendererOptions } from "@romatui/core/testing"
+import * as addons from "@romatui/keymap/addons"
+import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@romatui/keymap"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import {
   KeymapProvider,
   reactiveMatcherFromSignal,
   useBindings,
   useKeymap,
   useKeymapSelector,
-} from "@opentui/keymap/solid"
-import { render, type JSX } from "@opentui/solid"
+} from "@romatui/keymap/solid"
+import { render, type JSX } from "@romatui/solid"
 import { Show, createSignal, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
-import { formatCommandBindings } from "@opentui/keymap/extras"
+import { formatCommandBindings } from "@romatui/keymap/extras"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 const diagnostics = createDiagnosticHarness()

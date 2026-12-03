@@ -88,19 +88,19 @@ export type NativeAudioStreamCloseReason = NativeAudioStreamCloseReasonType
 export const NativeAudioStreamFormat = NativeAudioStreamFormatValue
 export type NativeAudioStreamFormat = NativeAudioStreamFormatType
 import { isBunfsPath } from "./lib/bunfs.js"
-import { resolveNativeLibraryPath } from "#opentui/runtime-assets"
+import { resolveNativeLibraryPath } from "#romatui/runtime-assets"
 import { allocStruct } from "bun-ffi-structs"
 import { nativeSymbols, nativeCallbacks, nativeLayouts, nativeConstants } from "./native-abi.generated.js"
 
 registerEnvVar({
-  name: "OPENTUI_LIBC",
+  name: "ROMATUI_LIBC",
   description: "Select Linux native libc package. Supported values: glibc, musl.",
   type: "string",
   default: "",
 })
 
 registerEnvVar({
-  name: "OPENTUI_LIB_PATH",
+  name: "ROMATUI_LIB_PATH",
   description: "Load the native library from this file instead of the platform package.",
   type: "string",
   default: "",
@@ -1085,7 +1085,7 @@ export type EmbeddedTerminalMouse = {
 }
 let targetLibPath: string | undefined
 let targetLibError: Error | undefined
-const targetLibSource = process.env.OPENTUI_LIB_PATH ? " (set by OPENTUI_LIB_PATH)" : ""
+const targetLibSource = process.env.ROMATUI_LIB_PATH ? " (set by ROMATUI_LIB_PATH)" : ""
 
 try {
   targetLibPath = await resolveNativeLibraryPath()
@@ -1093,7 +1093,7 @@ try {
     targetLibPath = targetLibPath.replace("../", "")
   }
   if (!existsSync(targetLibPath)) {
-    throw new Error(`OpenTUI native library does not exist at ${JSON.stringify(targetLibPath)}`)
+    throw new Error(`RomaTui native library does not exist at ${JSON.stringify(targetLibPath)}`)
   }
 } catch (error) {
   targetLibPath = undefined
@@ -1116,38 +1116,38 @@ registerEnvVar({
 
 // Env vars used in terminal.zig
 registerEnvVar({
-  name: "OPENTUI_FORCE_WCWIDTH",
+  name: "ROMATUI_FORCE_WCWIDTH",
   description: "Use wcwidth for character width calculations when the variable is present",
   type: "string",
   required: false,
 })
 registerEnvVar({
-  name: "OPENTUI_FORCE_UNICODE",
+  name: "ROMATUI_FORCE_UNICODE",
   description: "Use the Unicode width method (mode 2027) when the variable is present",
   type: "string",
   required: false,
 })
 registerEnvVar({
-  name: "OPENTUI_GRAPHICS",
+  name: "ROMATUI_GRAPHICS",
   description: "Control Kitty and Sixel graphics detection with the exact value true, 1, false, or 0",
   type: "string",
   required: false,
 })
 registerEnvVar({
-  name: "OPENTUI_IMAGE_PROTOCOL",
+  name: "ROMATUI_IMAGE_PROTOCOL",
   description: "Override image rendering protocol: auto, kitty, sixel, or blocks",
   type: "string",
   default: "auto",
 })
 registerEnvVar({
-  name: "OPENTUI_FORCE_NOZWJ",
+  name: "ROMATUI_FORCE_NOZWJ",
   description: "Use no_zwj width mode when the variable is present",
   type: "string",
   required: false,
 })
 // Read by video-shim.c when a video opens
 registerEnvVar({
-  name: "OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL",
+  name: "ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL",
   description:
     "Experimental: decode video with VideoToolbox on macOS when set to exactly 1 or true; otherwise or on failure, decode in software",
   type: "string",
@@ -3048,7 +3048,7 @@ const yogaSymbols = {
   yogaConfigGetErrata: { args: ["ptr"], returns: "u32" },
   yogaConfigSetExperimentalFeatureEnabledChecked: { args: ["ptr", "u32", "u32"], returns: "u32" },
   yogaConfigIsExperimentalFeatureEnabledChecked: { args: ["ptr", "u32", "buffer"], returns: "u32" },
-  yogaNodeCreateForOpenTUIChecked: { args: ["buffer"], returns: "u32" },
+  yogaNodeCreateForRomaTuiChecked: { args: ["buffer"], returns: "u32" },
   yogaNodeCreateWithConfigChecked: { args: ["ptr", "buffer"], returns: "u32" },
   yogaNodeGetConfig: { args: ["ptr"], returns: "ptr" },
   yogaNodeFreeChecked: { args: ["ptr"], returns: "u32" },
@@ -3088,12 +3088,12 @@ const yogaSymbols = {
   yogaStoreMeasureResult: { args: ["ptr", "f32", "f32"], returns: "void" },
 } as const
 
-function getOpenTUILib(libPath?: string) {
+function getRomaTuiLib(libPath?: string) {
   const resolvedLibPath = libPath || targetLibPath
   if (!resolvedLibPath) {
     throw (
       targetLibError ??
-      new Error(`OpenTUI is not supported on the current platform: ${process.platform}-${process.arch}`)
+      new Error(`RomaTui is not supported on the current platform: ${process.platform}-${process.arch}`)
     )
   }
 
@@ -3348,7 +3348,7 @@ function getOpenTUILib(libPath?: string) {
   if (abiVersion !== nativeConstants.OT_CONTEXT_ABI_VERSION) {
     rawSymbols.close()
     throw new Error(
-      `OpenTUI native library at ${JSON.stringify(resolvedLibPath)} has context ABI version ${abiVersion}, expected ${nativeConstants.OT_CONTEXT_ABI_VERSION}`,
+      `RomaTui native library at ${JSON.stringify(resolvedLibPath)} has context ABI version ${abiVersion}, expected ${nativeConstants.OT_CONTEXT_ABI_VERSION}`,
     )
   }
 
@@ -3481,7 +3481,7 @@ function convertToDebugSymbols<T extends Record<string, any>>(symbols: T): T {
         allStats.sort((a, b) => b.total - a.total)
 
         const lines: string[] = []
-        lines.push("\n--- OpenTUI FFI Call Performance ---")
+        lines.push("\n--- RomaTui FFI Call Performance ---")
         lines.push("Sorted by total time spent (descending)")
         lines.push(
           "-------------------------------------------------------------------------------------------------------------------------",
@@ -3688,7 +3688,7 @@ export class FFIRenderLib {
   private readonly bufferStackOutput = new Float32Array(1)
   private readonly drawTextBytes = new Uint8Array(NATIVE_BUFFER_TEXT_BYTES_MAX)
   private readonly drawBottomBytes = new Uint8Array(NATIVE_BUFFER_TEXT_BYTES_MAX)
-  private opentui: ReturnType<typeof getOpenTUILib>
+  private romatui: ReturnType<typeof getRomaTuiLib>
   private iccCacheClient = false
   // Layout reads are synchronous and non-reentrant. Retain one backing buffer so
   // Node does not allocate and resolve a new output pointer for every node.
@@ -3765,8 +3765,8 @@ export class FFIRenderLib {
     )
     const output = new BigUint64Array(1)
     const context = Object.freeze({}) as NativeContextHandle
-    if (this.disposed) throw new Error("OpenTUI native library is disposed")
-    nativeResult("ot_context_create", this.opentui.symbols.ot_context_create(record, output))
+    if (this.disposed) throw new Error("RomaTui native library is disposed")
+    nativeResult("ot_context_create", this.romatui.symbols.ot_context_create(record, output))
     this.nativeContexts.set(context, toPointer(output[0]))
     return context
   }
@@ -3785,7 +3785,7 @@ export class FFIRenderLib {
 
   private releaseContext(context: NativeContextHandle): void {
     const pointer = this.nativeContextPointer(context, "ot_context_destroy")
-    nativeResult("ot_context_destroy", this.opentui.symbols.ot_context_destroy(pointer))
+    nativeResult("ot_context_destroy", this.romatui.symbols.ot_context_destroy(pointer))
     this.nativeContexts.delete(context)
     this.sceneMeasures.get(context)?.callback.close()
     this.sceneMeasures.delete(context)
@@ -3807,7 +3807,7 @@ export class FFIRenderLib {
     this.getYogaHost().assertMutable()
     const handle = encodeContextHandle(context, object)
     const pointer = this.nativeContextPointer(context, operation)
-    nativeResult(operation, this.opentui.symbols[operation](pointer, handle))
+    nativeResult(operation, this.romatui.symbols[operation](pointer, handle))
   }
 
   public contextGetLinkUrl(context: NativeContextHandle, linkId: number): string {
@@ -3817,7 +3817,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_context_get_link_url")
     nativeResult(
       "ot_context_get_link_url",
-      this.opentui.symbols.ot_context_get_link_url(pointer, id, bytes, bytes.length, count),
+      this.romatui.symbols.ot_context_get_link_url(pointer, id, bytes, bytes.length, count),
     )
     if (count[0] > bytes.length) throw new NativeError("ot_context_get_link_url", NativeStatus.InternalError)
     return count[0] === 0 ? "" : this.decoder.decode(bytes.subarray(0, count[0]))
@@ -3830,7 +3830,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_context_set_selection_colors")
       nativeResult(
         "ot_context_set_selection_colors",
-        this.opentui.symbols.ot_context_set_selection_colors(pointer, records[0], records[1]),
+        this.romatui.symbols.ot_context_set_selection_colors(pointer, records[0], records[1]),
       )
     })
   }
@@ -3843,11 +3843,11 @@ export class FFIRenderLib {
     const record = editBufferOptions(options, "text")
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_create")
-    nativeResult("ot_text_buffer_create", this.opentui.symbols.ot_text_buffer_create(pointer, record, output))
+    nativeResult("ot_text_buffer_create", this.romatui.symbols.ot_text_buffer_create(pointer, record, output))
     try {
       return decodeContextHandle(context, output) as ContextTextBufferHandle
     } catch (error) {
-      this.opentui.symbols.ot_text_buffer_destroy(pointer, output)
+      this.romatui.symbols.ot_text_buffer_destroy(pointer, output)
       throw error
     }
   }
@@ -3865,7 +3865,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_unicode_create")
     nativeResult(
       "ot_unicode_create",
-      this.opentui.symbols.ot_unicode_create(pointer, viewOrNull(bytes), count, method, output),
+      this.romatui.symbols.ot_unicode_create(pointer, viewOrNull(bytes), count, method, output),
     )
     return decodeContextHandle(context, output) as ContextUnicodeHandle
   }
@@ -3879,10 +3879,10 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_measure_layout")
     if (measures) {
       this.getYogaHost().runMutation(() => {
-        nativeResult("ot_scene_measure_layout", this.opentui.symbols.ot_scene_measure_layout(pointer, handle, node))
+        nativeResult("ot_scene_measure_layout", this.romatui.symbols.ot_scene_measure_layout(pointer, handle, node))
       })
     } else {
-      nativeResult("ot_scene_measure_layout", this.opentui.symbols.ot_scene_measure_layout(pointer, handle, node))
+      nativeResult("ot_scene_measure_layout", this.romatui.symbols.ot_scene_measure_layout(pointer, handle, node))
     }
   }
 
@@ -3899,7 +3899,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_frame_copy_buffer")
     nativeResult(
       "ot_scene_frame_copy_buffer",
-      this.opentui.symbols.ot_scene_frame_copy_buffer(pointer, handle, ticket, buffer),
+      this.romatui.symbols.ot_scene_frame_copy_buffer(pointer, handle, ticket, buffer),
     )
   }
 
@@ -3942,7 +3942,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_render_split")
     nativeResult(
       "ot_session_render_split",
-      this.opentui.symbols.ot_session_render_split(
+      this.romatui.symbols.ot_session_render_split(
         pointer,
         handle,
         ticket,
@@ -4027,7 +4027,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_split_control")
     nativeResult(
       "ot_session_split_control",
-      this.opentui.symbols.ot_session_split_control(pointer, handle, record, output),
+      this.romatui.symbols.ot_session_split_control(pointer, handle, record, output),
     )
     return output[0]
   }
@@ -4049,7 +4049,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_set_screen")
     nativeResult(
       "ot_session_set_screen",
-      this.opentui.symbols.ot_session_set_screen(pointer, handle, value, columns, rows, input, input.byteLength),
+      this.romatui.symbols.ot_session_set_screen(pointer, handle, value, columns, rows, input, input.byteLength),
     )
   }
 
@@ -4058,7 +4058,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const source = encodeContextHandle(context, parent)
     const pointer = this.nativeContextPointer(context, "ot_session_sync_detached")
-    nativeResult("ot_session_sync_detached", this.opentui.symbols.ot_session_sync_detached(pointer, handle, source))
+    nativeResult("ot_session_sync_detached", this.romatui.symbols.ot_session_sync_detached(pointer, handle, source))
   }
 
   public getContextUnicode(
@@ -4069,10 +4069,10 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, unicode)
     const count = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_unicode_get")
-    nativeResult("ot_unicode_get", this.opentui.symbols.ot_unicode_get(pointer, handle, null, 0, count))
+    nativeResult("ot_unicode_get", this.romatui.symbols.ot_unicode_get(pointer, handle, null, 0, count))
     const records = new Uint32Array(count[0] * (layout.size / 4))
     if (count[0])
-      nativeResult("ot_unicode_get", this.opentui.symbols.ot_unicode_get(pointer, handle, records, count[0], count))
+      nativeResult("ot_unicode_get", this.romatui.symbols.ot_unicode_get(pointer, handle, records, count[0], count))
     return Array.from({ length: count[0] }, (_, index) => ({
       width: records[(index * layout.size + layout.fields.width.offset) / 4],
       char: records[(index * layout.size + layout.fields.character.offset) / 4],
@@ -4106,7 +4106,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_unicode")
     nativeResult(
       "ot_buffer_draw_unicode",
-      this.opentui.symbols.ot_buffer_draw_unicode(pointer, handle, ticket, source, item, column, row, fg, bg, attrs),
+      this.romatui.symbols.ot_buffer_draw_unicode(pointer, handle, ticket, source, item, column, row, fg, bg, attrs),
     )
   }
 
@@ -4127,7 +4127,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_create")
     nativeResult(
       "ot_embedded_terminal_create",
-      this.opentui.symbols.ot_embedded_terminal_create(pointer, record, output),
+      this.romatui.symbols.ot_embedded_terminal_create(pointer, record, output),
     )
     return decodeContextHandle(context, output) as ContextEmbeddedTerminalHandle
   }
@@ -4153,7 +4153,7 @@ export class FFIRenderLib {
       const chunk = bytes.subarray(offset, offset + EMBEDDED_TERMINAL_IO_BYTES_MAX)
       nativeResult(
         "ot_embedded_terminal_write",
-        this.opentui.symbols.ot_embedded_terminal_write(pointer, handle, viewOrNull(chunk), chunk.byteLength),
+        this.romatui.symbols.ot_embedded_terminal_write(pointer, handle, viewOrNull(chunk), chunk.byteLength),
       )
     }
   }
@@ -4171,7 +4171,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_resize")
     nativeResult(
       "ot_embedded_terminal_resize",
-      this.opentui.symbols.ot_embedded_terminal_resize(pointer, handle, width, height),
+      this.romatui.symbols.ot_embedded_terminal_resize(pointer, handle, width, height),
     )
   }
 
@@ -4187,7 +4187,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_command")
     nativeResult(
       "ot_embedded_terminal_command",
-      this.opentui.symbols.ot_embedded_terminal_command(pointer, handle, command, value),
+      this.romatui.symbols.ot_embedded_terminal_command(pointer, handle, command, value),
     )
   }
 
@@ -4241,7 +4241,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_set_selection")
     nativeResult(
       "ot_embedded_terminal_set_selection",
-      this.opentui.symbols.ot_embedded_terminal_set_selection(pointer, handle, sx, sy, ex, ey),
+      this.romatui.symbols.ot_embedded_terminal_set_selection(pointer, handle, sx, sy, ex, ey),
     )
   }
 
@@ -4263,7 +4263,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, terminal)
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_get_selected_text")
     return this.contextTerminalBytes("ot_embedded_terminal_get_selected_text", (output, count) =>
-      this.opentui.symbols.ot_embedded_terminal_get_selected_text(pointer, handle, output, output?.length ?? 0, count),
+      this.romatui.symbols.ot_embedded_terminal_get_selected_text(pointer, handle, output, output?.length ?? 0, count),
     )
   }
 
@@ -4282,7 +4282,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_compose")
       nativeResult(
         "ot_embedded_terminal_compose",
-        this.opentui.symbols.ot_embedded_terminal_compose(pointer, handle, destination, ticket, column, row),
+        this.romatui.symbols.ot_embedded_terminal_compose(pointer, handle, destination, ticket, column, row),
       )
     })
   }
@@ -4297,7 +4297,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_cursor_get")
     nativeResult(
       "ot_embedded_terminal_cursor_get",
-      this.opentui.symbols.ot_embedded_terminal_cursor_get(pointer, handle, record),
+      this.romatui.symbols.ot_embedded_terminal_cursor_get(pointer, handle, record),
     )
     return {
       x: record[layout.fields.x.offset / 4],
@@ -4330,7 +4330,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_scrollbar_get")
     nativeResult(
       "ot_embedded_terminal_scrollbar_get",
-      this.opentui.symbols.ot_embedded_terminal_scrollbar_get(pointer, handle, record),
+      this.romatui.symbols.ot_embedded_terminal_scrollbar_get(pointer, handle, record),
     )
     return {
       offset: record[layout.fields.offset.offset / 4],
@@ -4364,7 +4364,7 @@ export class FFIRenderLib {
     const textLength = toSafeFFIU32Length(text.byteLength, "Key text bytes")
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_encode_key")
     return this.contextTerminalBytes("ot_embedded_terminal_encode_key", (output, count) =>
-      this.opentui.symbols.ot_embedded_terminal_encode_key(
+      this.romatui.symbols.ot_embedded_terminal_encode_key(
         pointer,
         handle,
         record,
@@ -4407,7 +4407,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_encode_mouse")
     nativeResult(
       "ot_embedded_terminal_encode_mouse",
-      this.opentui.symbols.ot_embedded_terminal_encode_mouse(pointer, handle, record, output, output.length, count),
+      this.romatui.symbols.ot_embedded_terminal_encode_mouse(pointer, handle, record, output, output.length, count),
     )
     return output.slice(0, count[0])
   }
@@ -4422,7 +4422,7 @@ export class FFIRenderLib {
     const bytes = sessionBytes(input, "Terminal paste bytes")
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_encode_paste")
     return this.contextTerminalBytes("ot_embedded_terminal_encode_paste", (output, count) =>
-      this.opentui.symbols.ot_embedded_terminal_encode_paste(
+      this.romatui.symbols.ot_embedded_terminal_encode_paste(
         pointer,
         handle,
         viewOrNull(bytes),
@@ -4444,7 +4444,7 @@ export class FFIRenderLib {
     const value = toFFIBool(focused, "Terminal focused")
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_encode_focus")
     return this.contextTerminalBytes("ot_embedded_terminal_encode_focus", (output, count) =>
-      this.opentui.symbols.ot_embedded_terminal_encode_focus(
+      this.romatui.symbols.ot_embedded_terminal_encode_focus(
         pointer,
         handle,
         value,
@@ -4469,7 +4469,7 @@ export class FFIRenderLib {
     ))
     const count = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_embedded_terminal_drain_responses")
-    let status = this.opentui.symbols.ot_embedded_terminal_drain_responses(
+    let status = this.romatui.symbols.ot_embedded_terminal_drain_responses(
       pointer,
       handle,
       output,
@@ -4477,7 +4477,7 @@ export class FFIRenderLib {
       count,
     )
     if (status === NativeStatus.OutputBackpressure) {
-      status = this.opentui.symbols.ot_embedded_terminal_drain_responses(pointer, handle, output, output.length, count)
+      status = this.romatui.symbols.ot_embedded_terminal_drain_responses(pointer, handle, output, output.length, count)
     }
     nativeResult("ot_embedded_terminal_drain_responses", status)
     return output.slice(0, count[0])
@@ -4495,11 +4495,11 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, text)
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_create")
-    nativeResult("ot_text_buffer_view_create", this.opentui.symbols.ot_text_buffer_view_create(pointer, handle, output))
+    nativeResult("ot_text_buffer_view_create", this.romatui.symbols.ot_text_buffer_view_create(pointer, handle, output))
     try {
       return decodeContextHandle(context, output) as ContextTextBufferViewHandle
     } catch (error) {
-      this.opentui.symbols.ot_text_buffer_view_destroy(pointer, output)
+      this.romatui.symbols.ot_text_buffer_view_destroy(pointer, output)
       throw error
     }
   }
@@ -4519,7 +4519,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_text")
       nativeResult(
         "ot_text_buffer_set_text",
-        this.opentui.symbols.ot_text_buffer_set_text(pointer, handle, viewOrNull(input), input.length),
+        this.romatui.symbols.ot_text_buffer_set_text(pointer, handle, viewOrNull(input), input.length),
       )
     })
   }
@@ -4531,7 +4531,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_append")
       nativeResult(
         "ot_text_buffer_append",
-        this.opentui.symbols.ot_text_buffer_append(pointer, handle, viewOrNull(input), input.length),
+        this.romatui.symbols.ot_text_buffer_append(pointer, handle, viewOrNull(input), input.length),
       )
     })
   }
@@ -4541,7 +4541,7 @@ export class FFIRenderLib {
     const value = toFFIBool(reset, "Text buffer reset")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_clear")
-      nativeResult("ot_text_buffer_clear", this.opentui.symbols.ot_text_buffer_clear(pointer, handle, value))
+      nativeResult("ot_text_buffer_clear", this.romatui.symbols.ot_text_buffer_clear(pointer, handle, value))
     })
   }
 
@@ -4568,7 +4568,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_styled_text")
       nativeResult(
         "ot_text_buffer_set_styled_text",
-        this.opentui.symbols.ot_text_buffer_set_styled_text(
+        this.romatui.symbols.ot_text_buffer_set_styled_text(
           pointer,
           handle,
           viewOrNull(bytes),
@@ -4648,7 +4648,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_replace_styled_batch")
       nativeResult(
         "ot_text_buffer_replace_styled_batch",
-        this.opentui.symbols.ot_text_buffer_replace_styled_batch(
+        this.romatui.symbols.ot_text_buffer_replace_styled_batch(
           pointer,
           records,
           count,
@@ -4676,7 +4676,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_syntax_style")
       nativeResult(
         "ot_text_buffer_set_syntax_style",
-        this.opentui.symbols.ot_text_buffer_set_syntax_style(pointer, handle, target),
+        this.romatui.symbols.ot_text_buffer_set_syntax_style(pointer, handle, target),
       )
     })
   }
@@ -4689,7 +4689,7 @@ export class FFIRenderLib {
     words[layout.fields.struct_size.offset / 4] = layout.size
     words[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_get_info")
-    nativeResult("ot_text_buffer_get_info", this.opentui.symbols.ot_text_buffer_get_info(pointer, handle, output))
+    nativeResult("ot_text_buffer_get_info", this.romatui.symbols.ot_text_buffer_get_info(pointer, handle, output))
     return {
       contentEpoch: output[layout.fields.content_epoch.offset / 8],
       byteLength: words[layout.fields.byte_count.offset / 4],
@@ -4719,7 +4719,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, text)
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_get_text")
     return this.readText("ot_text_buffer_get_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_text_buffer_get_text(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_text_buffer_get_text(pointer, handle, bytes, capacity, count),
     )
   }
 
@@ -4734,7 +4734,7 @@ export class FFIRenderLib {
     const endOffset = toSafeFFIU32Length(end, "Text range end")
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_get_range")
     return this.readText("ot_text_buffer_get_range", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_text_buffer_get_range(pointer, handle, startOffset, endOffset, bytes, capacity, count),
+      this.romatui.symbols.ot_text_buffer_get_range(pointer, handle, startOffset, endOffset, bytes, capacity, count),
     )
   }
 
@@ -4751,7 +4751,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_defaults")
       nativeResult(
         "ot_text_buffer_set_defaults",
-        this.opentui.symbols.ot_text_buffer_set_defaults(pointer, handle, fields, record),
+        this.romatui.symbols.ot_text_buffer_set_defaults(pointer, handle, fields, record),
       )
     })
   }
@@ -4767,7 +4767,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_tab_width")
       nativeResult(
         "ot_text_buffer_set_tab_width",
-        this.opentui.symbols.ot_text_buffer_set_tab_width(pointer, handle, value),
+        this.romatui.symbols.ot_text_buffer_set_tab_width(pointer, handle, value),
       )
     })
   }
@@ -4783,7 +4783,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_width_method")
       nativeResult(
         "ot_text_buffer_set_width_method",
-        this.opentui.symbols.ot_text_buffer_set_width_method(pointer, handle, method),
+        this.romatui.symbols.ot_text_buffer_set_width_method(pointer, handle, method),
       )
     })
   }
@@ -4803,7 +4803,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_highlight")
       nativeResult(
         "ot_text_buffer_highlight",
-        this.opentui.symbols.ot_text_buffer_highlight(pointer, handle, selector, value, record),
+        this.romatui.symbols.ot_text_buffer_highlight(pointer, handle, selector, value, record),
       )
     })
   }
@@ -4818,7 +4818,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_context_group_set")
     nativeResult(
       "ot_context_group_set",
-      this.opentui.symbols.ot_context_group_set(
+      this.romatui.symbols.ot_context_group_set(
         pointer,
         viewOrNull(bytes),
         bytes.length,
@@ -4844,7 +4844,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_set_layer")
       nativeResult(
         "ot_text_buffer_set_layer",
-        this.opentui.symbols.ot_text_buffer_set_layer(
+        this.romatui.symbols.ot_text_buffer_set_layer(
           pointer,
           handle,
           layerId,
@@ -4868,14 +4868,14 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_get_highlights")
     nativeResult(
       "ot_text_buffer_get_highlights",
-      this.opentui.symbols.ot_text_buffer_get_highlights(pointer, handle, row, null, 0, count),
+      this.romatui.symbols.ot_text_buffer_get_highlights(pointer, handle, row, null, 0, count),
     )
     if (count[0] === 0) return []
     const capacity = count[0]
     const records = new Uint32Array(capacity * (nativeLayouts.ot_edit_highlight.size / 4))
     nativeResult(
       "ot_text_buffer_get_highlights",
-      this.opentui.symbols.ot_text_buffer_get_highlights(pointer, handle, row, records, capacity, count),
+      this.romatui.symbols.ot_text_buffer_get_highlights(pointer, handle, row, records, capacity, count),
     )
     if (count[0] !== capacity) throw new NativeError("ot_text_buffer_get_highlights", NativeStatus.InternalError)
     return decodeContextHighlights(records)
@@ -4899,7 +4899,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_set_viewport")
       nativeResult(
         "ot_text_buffer_view_set_viewport",
-        this.opentui.symbols.ot_text_buffer_view_set_viewport(pointer, handle, record, resize),
+        this.romatui.symbols.ot_text_buffer_view_set_viewport(pointer, handle, record, resize),
       )
     })
   }
@@ -4917,7 +4917,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_command")
       nativeResult(
         "ot_text_buffer_view_command",
-        this.opentui.symbols.ot_text_buffer_view_command(pointer, handle, operation, value),
+        this.romatui.symbols.ot_text_buffer_view_command(pointer, handle, operation, value),
       )
     })
   }
@@ -4933,7 +4933,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_set_tab_color")
       nativeResult(
         "ot_text_buffer_view_set_tab_color",
-        this.opentui.symbols.ot_text_buffer_view_set_tab_color(pointer, handle, record),
+        this.romatui.symbols.ot_text_buffer_view_set_tab_color(pointer, handle, record),
       )
     })
   }
@@ -4954,7 +4954,7 @@ export class FFIRenderLib {
         const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_select")
         nativeResult(
           "ot_text_buffer_view_select",
-          this.opentui.symbols.ot_text_buffer_view_select(pointer, handle, record, changed),
+          this.romatui.symbols.ot_text_buffer_view_select(pointer, handle, record, changed),
         )
       })
       return changed[0] !== 0
@@ -4980,7 +4980,7 @@ export class FFIRenderLib {
     if (clear) return
     nativeResult(
       "ot_text_buffer_view_select",
-      this.opentui.symbols.ot_text_buffer_view_select(pointer, handle, record, this.selectionResetChanged),
+      this.romatui.symbols.ot_text_buffer_view_select(pointer, handle, record, this.selectionResetChanged),
     )
   }
 
@@ -4997,7 +4997,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_get_info")
     nativeResult(
       "ot_text_buffer_view_get_info",
-      this.opentui.symbols.ot_text_buffer_view_get_info(pointer, handle, output),
+      this.romatui.symbols.ot_text_buffer_view_get_info(pointer, handle, output),
     )
     return {
       virtualLineCount: output[layout.fields.virtual_line_count.offset / 4],
@@ -5017,7 +5017,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, view)
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_get_selected_text")
     return this.readText("ot_text_buffer_view_get_selected_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_text_buffer_view_get_selected_text(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_text_buffer_view_get_selected_text(pointer, handle, bytes, capacity, count),
     )
   }
 
@@ -5037,7 +5037,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_get_lines")
     nativeResult(
       "ot_text_buffer_view_get_lines",
-      this.opentui.symbols.ot_text_buffer_view_get_lines(pointer, handle, mode, 0, null, 0, output),
+      this.romatui.symbols.ot_text_buffer_view_get_lines(pointer, handle, mode, 0, null, 0, output),
     )
     const total = output[layout.fields.line_count.offset / 4]
     // Copy only the requested window, so a viewport read does not scale with the document (main #1462).
@@ -5046,7 +5046,7 @@ export class FFIRenderLib {
     if (count !== 0) {
       nativeResult(
         "ot_text_buffer_view_get_lines",
-        this.opentui.symbols.ot_text_buffer_view_get_lines(pointer, handle, mode, first, lines, count, output),
+        this.romatui.symbols.ot_text_buffer_view_get_lines(pointer, handle, mode, first, lines, count, output),
       )
       if (output[layout.fields.line_count.offset / 4] !== total)
         throw new NativeError("ot_text_buffer_view_get_lines", NativeStatus.InternalError)
@@ -5068,7 +5068,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_text_buffer_view_measure")
     nativeResult(
       "ot_text_buffer_view_measure",
-      this.opentui.symbols.ot_text_buffer_view_measure(pointer, handle, columns, rows, output),
+      this.romatui.symbols.ot_text_buffer_view_measure(pointer, handle, columns, rows, output),
     )
     return {
       lineCount: output[layout.fields.line_count.offset / 4],
@@ -5085,7 +5085,7 @@ export class FFIRenderLib {
     const source = view === null ? null : encodeContextHandle(context, view)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_text_view")
-      nativeResult("ot_scene_set_text_view", this.opentui.symbols.ot_scene_set_text_view(pointer, handle, source))
+      nativeResult("ot_scene_set_text_view", this.romatui.symbols.ot_scene_set_text_view(pointer, handle, source))
     })
   }
 
@@ -5096,7 +5096,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_text_view_paint")
       nativeResult(
         "ot_scene_set_text_view_paint",
-        this.opentui.symbols.ot_scene_set_text_view_paint(pointer, handle, value),
+        this.romatui.symbols.ot_scene_set_text_view_paint(pointer, handle, value),
       )
     })
   }
@@ -5116,7 +5116,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_text_view")
     nativeResult(
       "ot_buffer_draw_text_view",
-      this.opentui.symbols.ot_buffer_draw_text_view(pointer, destination, request, source, column, row),
+      this.romatui.symbols.ot_buffer_draw_text_view(pointer, destination, request, source, column, row),
     )
   }
 
@@ -5135,7 +5135,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_editor_view")
     nativeResult(
       "ot_buffer_draw_editor_view",
-      this.opentui.symbols.ot_buffer_draw_editor_view(pointer, destination, request, source, column, row),
+      this.romatui.symbols.ot_buffer_draw_editor_view(pointer, destination, request, source, column, row),
     )
   }
 
@@ -5154,7 +5154,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_scene_body")
     nativeResult(
       "ot_buffer_draw_scene_body",
-      this.opentui.symbols.ot_buffer_draw_scene_body(pointer, destination, request, source, column, row),
+      this.romatui.symbols.ot_buffer_draw_scene_body(pointer, destination, request, source, column, row),
     )
   }
 
@@ -5166,7 +5166,7 @@ export class FFIRenderLib {
     const record = editBufferOptions(options, "editor")
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_create")
-    nativeResult("ot_edit_buffer_create", this.opentui.symbols.ot_edit_buffer_create(pointer, record, output))
+    nativeResult("ot_edit_buffer_create", this.romatui.symbols.ot_edit_buffer_create(pointer, record, output))
     return decodeContextHandle(context, output) as ContextEditBufferHandle
   }
 
@@ -5191,7 +5191,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_create")
     nativeResult(
       "ot_editor_view_create",
-      this.opentui.symbols.ot_editor_view_create(pointer, handle, columns, rows, output),
+      this.romatui.symbols.ot_editor_view_create(pointer, handle, columns, rows, output),
     )
     return decodeContextHandle(context, output) as ContextEditorViewHandle
   }
@@ -5204,11 +5204,11 @@ export class FFIRenderLib {
     this.getYogaHost().assertMutable()
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_syntax_style_create")
-    nativeResult("ot_syntax_style_create", this.opentui.symbols.ot_syntax_style_create(pointer, output))
+    nativeResult("ot_syntax_style_create", this.romatui.symbols.ot_syntax_style_create(pointer, output))
     try {
       return decodeContextHandle(context, output) as ContextSyntaxStyleHandle
     } catch (error) {
-      this.opentui.symbols.ot_syntax_style_destroy(pointer, output)
+      this.romatui.symbols.ot_syntax_style_destroy(pointer, output)
       throw error
     }
   }
@@ -5228,7 +5228,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_set_syntax_style")
     nativeResult(
       "ot_edit_buffer_set_syntax_style",
-      this.opentui.symbols.ot_edit_buffer_set_syntax_style(pointer, handle, target),
+      this.romatui.symbols.ot_edit_buffer_set_syntax_style(pointer, handle, target),
     )
   }
 
@@ -5245,7 +5245,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_set_text")
       nativeResult(
         "ot_edit_buffer_set_text",
-        this.opentui.symbols.ot_edit_buffer_set_text(pointer, handle, viewOrNull(input), input.length, preserve),
+        this.romatui.symbols.ot_edit_buffer_set_text(pointer, handle, viewOrNull(input), input.length, preserve),
       )
     })
   }
@@ -5261,7 +5261,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_insert_text")
       nativeResult(
         "ot_edit_buffer_insert_text",
-        this.opentui.symbols.ot_edit_buffer_insert_text(pointer, handle, viewOrNull(input), input.length),
+        this.romatui.symbols.ot_edit_buffer_insert_text(pointer, handle, viewOrNull(input), input.length),
       )
     })
   }
@@ -5283,7 +5283,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_delete_range")
       nativeResult(
         "ot_edit_buffer_delete_range",
-        this.opentui.symbols.ot_edit_buffer_delete_range(pointer, handle, rowStart, colStart, rowEnd, colEnd),
+        this.romatui.symbols.ot_edit_buffer_delete_range(pointer, handle, rowStart, colStart, rowEnd, colEnd),
       )
     })
   }
@@ -5301,7 +5301,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_set_cursor")
       nativeResult(
         "ot_edit_buffer_set_cursor",
-        this.opentui.symbols.ot_edit_buffer_set_cursor(pointer, handle, cursorRow, cursorCol),
+        this.romatui.symbols.ot_edit_buffer_set_cursor(pointer, handle, cursorRow, cursorCol),
       )
     })
   }
@@ -5310,7 +5310,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, editBuffer)
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_text")
     return this.readText("ot_edit_buffer_get_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_edit_buffer_get_text(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_edit_buffer_get_text(pointer, handle, bytes, capacity, count),
     )
   }
 
@@ -5325,7 +5325,7 @@ export class FFIRenderLib {
     words[layout.fields.struct_size.offset / 4] = layout.size
     words[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_info")
-    nativeResult("ot_edit_buffer_get_info", this.opentui.symbols.ot_edit_buffer_get_info(pointer, handle, output))
+    nativeResult("ot_edit_buffer_get_info", this.romatui.symbols.ot_edit_buffer_get_info(pointer, handle, output))
     return {
       contentEpoch: output[layout.fields.content_epoch.offset / 8],
       byteLength: words[layout.fields.byte_count.offset / 4],
@@ -5352,7 +5352,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_set_tab_width")
       nativeResult(
         "ot_edit_buffer_set_tab_width",
-        this.opentui.symbols.ot_edit_buffer_set_tab_width(pointer, handle, value),
+        this.romatui.symbols.ot_edit_buffer_set_tab_width(pointer, handle, value),
       )
     })
   }
@@ -5370,7 +5370,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_command")
       nativeResult(
         "ot_edit_buffer_command",
-        this.opentui.symbols.ot_edit_buffer_command(pointer, handle, operation, value),
+        this.romatui.symbols.ot_edit_buffer_command(pointer, handle, operation, value),
       )
     })
   }
@@ -5389,7 +5389,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_history")
       nativeResult(
         "ot_edit_buffer_history",
-        this.opentui.symbols.ot_edit_buffer_history(pointer, handle, direction, bytes, bytes.length, count),
+        this.romatui.symbols.ot_edit_buffer_history(pointer, handle, direction, bytes, bytes.length, count),
       )
     })
     if (count[0] > bytes.length) throw new NativeError("ot_edit_buffer_history", NativeStatus.InternalError)
@@ -5412,7 +5412,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_position")
     nativeResult(
       "ot_edit_buffer_get_position",
-      this.opentui.symbols.ot_edit_buffer_get_position(pointer, handle, selector, first, second, output),
+      this.romatui.symbols.ot_edit_buffer_get_position(pointer, handle, selector, first, second, output),
     )
     return output[layout.fields.valid.offset / 4] === 0
       ? null
@@ -5440,7 +5440,7 @@ export class FFIRenderLib {
     const colEnd = toSafeFFIU32Length(endCol, "Edit buffer range end column")
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_range")
     return this.readText("ot_edit_buffer_get_range", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_edit_buffer_get_range(
+      this.romatui.symbols.ot_edit_buffer_get_range(
         pointer,
         handle,
         coords,
@@ -5469,7 +5469,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, operation)
     nativeResult(
       operation,
-      this.opentui.symbols.ot_edit_buffer_convert_offset(pointer, handle, conversion, input, output),
+      this.romatui.symbols.ot_edit_buffer_convert_offset(pointer, handle, conversion, input, output),
     )
     return output[0]
   }
@@ -5485,7 +5485,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_measure_text")
     nativeResult(
       "ot_edit_buffer_measure_text",
-      this.opentui.symbols.ot_edit_buffer_measure_text(pointer, handle, viewOrNull(input), input.length, output),
+      this.romatui.symbols.ot_edit_buffer_measure_text(pointer, handle, viewOrNull(input), input.length, output),
     )
     return output[0]
   }
@@ -5499,7 +5499,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(this.editMeasureContext, "ot_edit_measure_text")
     nativeResult(
       "ot_edit_measure_text",
-      this.opentui.symbols.ot_edit_measure_text(pointer, viewOrNull(input), input.length, method, width, output),
+      this.romatui.symbols.ot_edit_measure_text(pointer, viewOrNull(input), input.length, method, width, output),
     )
     return output[0]
   }
@@ -5517,7 +5517,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_set_defaults")
       nativeResult(
         "ot_edit_buffer_set_defaults",
-        this.opentui.symbols.ot_edit_buffer_set_defaults(pointer, handle, fields, record),
+        this.romatui.symbols.ot_edit_buffer_set_defaults(pointer, handle, fields, record),
       )
     })
   }
@@ -5538,7 +5538,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_syntax_style_register")
       nativeResult(
         "ot_syntax_style_register",
-        this.opentui.symbols.ot_syntax_style_register(pointer, handle, viewOrNull(bytes), length, record, output),
+        this.romatui.symbols.ot_syntax_style_register(pointer, handle, viewOrNull(bytes), length, record, output),
       )
     })
     return output[0]
@@ -5556,7 +5556,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_syntax_style_resolve")
     nativeResult(
       "ot_syntax_style_resolve",
-      this.opentui.symbols.ot_syntax_style_resolve(pointer, handle, viewOrNull(bytes), bytes.length, output),
+      this.romatui.symbols.ot_syntax_style_resolve(pointer, handle, viewOrNull(bytes), bytes.length, output),
     )
     return output[0] || null
   }
@@ -5565,7 +5565,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, style)
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_syntax_style_get_count")
-    nativeResult("ot_syntax_style_get_count", this.opentui.symbols.ot_syntax_style_get_count(pointer, handle, output))
+    nativeResult("ot_syntax_style_get_count", this.romatui.symbols.ot_syntax_style_get_count(pointer, handle, output))
     return output[0]
   }
 
@@ -5584,7 +5584,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_highlight")
       nativeResult(
         "ot_edit_buffer_highlight",
-        this.opentui.symbols.ot_edit_buffer_highlight(pointer, handle, selector, value, record),
+        this.romatui.symbols.ot_edit_buffer_highlight(pointer, handle, selector, value, record),
       )
     })
   }
@@ -5600,14 +5600,14 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_highlights")
     nativeResult(
       "ot_edit_buffer_get_highlights",
-      this.opentui.symbols.ot_edit_buffer_get_highlights(pointer, handle, row, null, 0, count),
+      this.romatui.symbols.ot_edit_buffer_get_highlights(pointer, handle, row, null, 0, count),
     )
     if (count[0] === 0) return []
     const capacity = count[0]
     const records = new Uint32Array(capacity * (nativeLayouts.ot_edit_highlight.size / 4))
     nativeResult(
       "ot_edit_buffer_get_highlights",
-      this.opentui.symbols.ot_edit_buffer_get_highlights(pointer, handle, row, records, capacity, count),
+      this.romatui.symbols.ot_edit_buffer_get_highlights(pointer, handle, row, records, capacity, count),
     )
     if (count[0] !== capacity) throw new NativeError("ot_edit_buffer_get_highlights", NativeStatus.InternalError)
     return decodeContextHighlights(records)
@@ -5639,7 +5639,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_edit_buffer_mark")
       nativeResult(
         "ot_edit_buffer_mark",
-        this.opentui.symbols.ot_edit_buffer_mark(pointer, handle, operation, record, output),
+        this.romatui.symbols.ot_edit_buffer_mark(pointer, handle, operation, record, output),
       )
     })
     return output?.[0] ?? 0
@@ -5660,7 +5660,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_edit_buffer_get_marks")
     const words = layout.size / 4
     const copy = () =>
-      this.opentui.symbols.ot_edit_buffer_get_marks(
+      this.romatui.symbols.ot_edit_buffer_get_marks(
         pointer,
         handle,
         markId,
@@ -5674,7 +5674,7 @@ export class FFIRenderLib {
     if (status !== NativeStatus.Ok) {
       nativeResult(
         "ot_edit_buffer_get_marks",
-        this.opentui.symbols.ot_edit_buffer_get_marks(pointer, handle, markId, markKind, null, 0, count),
+        this.romatui.symbols.ot_edit_buffer_get_marks(pointer, handle, markId, markKind, null, 0, count),
       )
       if (count[0] * words <= this.markRecords.length) nativeResult("ot_edit_buffer_get_marks", status)
       this.markRecords = new Uint32Array(count[0] * 2 * words)
@@ -5718,7 +5718,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_set_viewport")
       nativeResult(
         "ot_editor_view_set_viewport",
-        this.opentui.symbols.ot_editor_view_set_viewport(pointer, handle, record, resize, move),
+        this.romatui.symbols.ot_editor_view_set_viewport(pointer, handle, record, resize, move),
       )
     })
   }
@@ -5733,7 +5733,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_viewport")
     nativeResult(
       "ot_editor_view_get_viewport",
-      this.opentui.symbols.ot_editor_view_get_viewport(pointer, handle, output),
+      this.romatui.symbols.ot_editor_view_get_viewport(pointer, handle, output),
     )
     return {
       x: output[layout.fields.x.offset / 4],
@@ -5754,7 +5754,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_set_scroll_margin")
       nativeResult(
         "ot_editor_view_set_scroll_margin",
-        this.opentui.symbols.ot_editor_view_set_scroll_margin(pointer, handle, value),
+        this.romatui.symbols.ot_editor_view_set_scroll_margin(pointer, handle, value),
       )
     })
   }
@@ -5772,7 +5772,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_command")
       nativeResult(
         "ot_editor_view_command",
-        this.opentui.symbols.ot_editor_view_command(pointer, handle, operation, value),
+        this.romatui.symbols.ot_editor_view_command(pointer, handle, operation, value),
       )
     })
   }
@@ -5789,7 +5789,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_replace_selection")
       nativeResult(
         "ot_editor_view_replace_selection",
-        this.opentui.symbols.ot_editor_view_replace_selection(pointer, handle, viewOrNull(input), input.length, output),
+        this.romatui.symbols.ot_editor_view_replace_selection(pointer, handle, viewOrNull(input), input.length, output),
       )
       return { deleted: (output[0] & 1) !== 0, inserted: (output[0] & 2) !== 0 }
     })
@@ -5806,7 +5806,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_set_tab_color")
       nativeResult(
         "ot_editor_view_set_tab_color",
-        this.opentui.symbols.ot_editor_view_set_tab_color(pointer, handle, record),
+        this.romatui.symbols.ot_editor_view_set_tab_color(pointer, handle, record),
       )
     })
   }
@@ -5827,7 +5827,7 @@ export class FFIRenderLib {
         const pointer = this.nativeContextPointer(context, "ot_editor_view_select")
         nativeResult(
           "ot_editor_view_select",
-          this.opentui.symbols.ot_editor_view_select(pointer, handle, record, changed),
+          this.romatui.symbols.ot_editor_view_select(pointer, handle, record, changed),
         )
       })
       return changed[0] !== 0
@@ -5848,7 +5848,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_info")
     nativeResult(
       "ot_editor_view_get_info",
-      this.opentui.symbols.ot_editor_view_get_info(pointer, handle, follow, output),
+      this.romatui.symbols.ot_editor_view_get_info(pointer, handle, follow, output),
     )
     return {
       virtualLineCount: output[layout.fields.virtual_line_count.offset / 4],
@@ -5874,7 +5874,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_selection")
     nativeResult(
       "ot_editor_view_get_selection",
-      this.opentui.symbols.ot_editor_view_get_selection(pointer, handle, output),
+      this.romatui.symbols.ot_editor_view_get_selection(pointer, handle, output),
     )
     return {
       selection:
@@ -5892,7 +5892,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, view)
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_selected_text")
     return this.readText("ot_editor_view_get_selected_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_editor_view_get_selected_text(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_editor_view_get_selected_text(pointer, handle, bytes, capacity, count),
     )
   }
 
@@ -5908,7 +5908,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_position")
     nativeResult(
       "ot_editor_view_get_position",
-      this.opentui.symbols.ot_editor_view_get_position(pointer, handle, selector, output),
+      this.romatui.symbols.ot_editor_view_get_position(pointer, handle, selector, output),
     )
     return {
       visualRow: output[layout.fields.visual_row.offset / 4],
@@ -5931,14 +5931,14 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_get_lines")
     nativeResult(
       "ot_editor_view_get_lines",
-      this.opentui.symbols.ot_editor_view_get_lines(pointer, handle, mode, null, 0, output),
+      this.romatui.symbols.ot_editor_view_get_lines(pointer, handle, mode, null, 0, output),
     )
     const count = output[layout.fields.line_count.offset / 4]
     const lines = new Uint32Array(count * (nativeLayouts.ot_scene_text_line.size / 4))
     if (count !== 0) {
       nativeResult(
         "ot_editor_view_get_lines",
-        this.opentui.symbols.ot_editor_view_get_lines(pointer, handle, mode, lines, count, output),
+        this.romatui.symbols.ot_editor_view_get_lines(pointer, handle, mode, lines, count, output),
       )
       if (output[layout.fields.line_count.offset / 4] !== count)
         throw new NativeError("ot_editor_view_get_lines", NativeStatus.InternalError)
@@ -5960,7 +5960,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_editor_view_measure")
     nativeResult(
       "ot_editor_view_measure",
-      this.opentui.symbols.ot_editor_view_measure(pointer, handle, columns, rows, output),
+      this.romatui.symbols.ot_editor_view_measure(pointer, handle, columns, rows, output),
     )
     return {
       lineCount: output[layout.fields.line_count.offset / 4],
@@ -5979,7 +5979,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_editor_view_set_placeholder")
       nativeResult(
         "ot_editor_view_set_placeholder",
-        this.opentui.symbols.ot_editor_view_set_placeholder(
+        this.romatui.symbols.ot_editor_view_set_placeholder(
           pointer,
           handle,
           viewOrNull(bytes),
@@ -6011,7 +6011,7 @@ export class FFIRenderLib {
         [NativeEditEvent.ContentChanged]: "content-changed",
         [NativeEditEvent.HistoryCursorChanged]: "cursorChanged",
       }
-      const callback = this.opentui.createCallback(
+      const callback = this.romatui.createCallback(
         (contextId: bigint, slot: number, generation: number, event: number) => {
           this.getYogaHost().invokeCallback(() => {
             const entry = buffers.get(slot)
@@ -6037,7 +6037,7 @@ export class FFIRenderLib {
         const pointer = this.nativeContextPointer(context, "ot_context_set_edit_event_callback")
         nativeResult(
           "ot_context_set_edit_event_callback",
-          this.opentui.symbols.ot_context_set_edit_event_callback(pointer, callback.ptr),
+          this.romatui.symbols.ot_context_set_edit_event_callback(pointer, callback.ptr),
         )
       } catch (error) {
         this.contextEditEvents.delete(context)
@@ -6068,7 +6068,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const target = view === null ? null : encodeContextHandle(context, view)
     const pointer = this.nativeContextPointer(context, "ot_scene_set_editor_view")
-    nativeResult("ot_scene_set_editor_view", this.opentui.symbols.ot_scene_set_editor_view(pointer, handle, target))
+    nativeResult("ot_scene_set_editor_view", this.romatui.symbols.ot_scene_set_editor_view(pointer, handle, target))
   }
 
   public sceneSetEditorOptions(
@@ -6097,7 +6097,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_editor_options")
     nativeResult(
       "ot_scene_set_editor_options",
-      this.opentui.symbols.ot_scene_set_editor_options(pointer, handle, record),
+      this.romatui.symbols.ot_scene_set_editor_options(pointer, handle, record),
     )
   }
 
@@ -6123,7 +6123,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_image")
       nativeResult(
         "ot_scene_set_image",
-        this.opentui.symbols.ot_scene_set_image(pointer, handle, source, fitId, protocolId, storage),
+        this.romatui.symbols.ot_scene_set_image(pointer, handle, source, fitId, protocolId, storage),
       )
     })
   }
@@ -6140,7 +6140,7 @@ export class FFIRenderLib {
     if (fitId < 0) throw new TypeError("Unknown video fit")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_video")
-      nativeResult("ot_scene_set_video", this.opentui.symbols.ot_scene_set_video(pointer, handle, fitId, storage))
+      nativeResult("ot_scene_set_video", this.romatui.symbols.ot_scene_set_video(pointer, handle, fitId, storage))
     })
   }
 
@@ -6152,7 +6152,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_crop")
       nativeResult(
         "ot_scene_set_crop",
-        this.opentui.symbols.ot_scene_set_crop(pointer, handle, left, top, width, height),
+        this.romatui.symbols.ot_scene_set_crop(pointer, handle, left, top, width, height),
       )
     })
   }
@@ -6168,7 +6168,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_video_open")
       nativeResult(
         "ot_video_open",
-        this.opentui.symbols.ot_video_open(pointer, handle, bytes, bytes?.byteLength ?? 0, flags, output),
+        this.romatui.symbols.ot_video_open(pointer, handle, bytes, bytes?.byteLength ?? 0, flags, output),
       )
     })
     const view = new DataView(output.buffer)
@@ -6191,7 +6191,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, operation)
-      nativeResult(operation, this.opentui.symbols[operation](pointer, handle))
+      nativeResult(operation, this.romatui.symbols[operation](pointer, handle))
     })
   }
 
@@ -6199,7 +6199,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_seek")
-      nativeResult("ot_video_seek", this.opentui.symbols.ot_video_seek(pointer, handle, timeUs))
+      nativeResult("ot_video_seek", this.romatui.symbols.ot_video_seek(pointer, handle, timeUs))
     })
   }
 
@@ -6208,7 +6208,7 @@ export class FFIRenderLib {
     const value = toFFIBool(loop, "Video loop")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_set_loop")
-      nativeResult("ot_video_set_loop", this.opentui.symbols.ot_video_set_loop(pointer, handle, value))
+      nativeResult("ot_video_set_loop", this.romatui.symbols.ot_video_set_loop(pointer, handle, value))
     })
   }
 
@@ -6217,7 +6217,7 @@ export class FFIRenderLib {
     const value = toFFIBool(muted, "Video muted")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_set_muted")
-      nativeResult("ot_video_set_muted", this.opentui.symbols.ot_video_set_muted(pointer, handle, value))
+      nativeResult("ot_video_set_muted", this.romatui.symbols.ot_video_set_muted(pointer, handle, value))
     })
   }
 
@@ -6226,7 +6226,7 @@ export class FFIRenderLib {
     const value = toFFIF32(volume, "Video volume")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_set_volume")
-      nativeResult("ot_video_set_volume", this.opentui.symbols.ot_video_set_volume(pointer, handle, value))
+      nativeResult("ot_video_set_volume", this.romatui.symbols.ot_video_set_volume(pointer, handle, value))
     })
   }
 
@@ -6236,7 +6236,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_video_set_av_sync_offset")
       nativeResult(
         "ot_video_set_av_sync_offset",
-        this.opentui.symbols.ot_video_set_av_sync_offset(pointer, handle, offsetUs),
+        this.romatui.symbols.ot_video_set_av_sync_offset(pointer, handle, offsetUs),
       )
     })
   }
@@ -6246,7 +6246,7 @@ export class FFIRenderLib {
     if (!isFFIU32(fps)) throw new RangeError("Video maxFps must be a u32")
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_set_max_fps")
-      nativeResult("ot_video_set_max_fps", this.opentui.symbols.ot_video_set_max_fps(pointer, handle, fps))
+      nativeResult("ot_video_set_max_fps", this.romatui.symbols.ot_video_set_max_fps(pointer, handle, fps))
     })
   }
 
@@ -6256,7 +6256,7 @@ export class FFIRenderLib {
     const output = this.videoStateRecord
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_get_state")
-      nativeResult("ot_video_get_state", this.opentui.symbols.ot_video_get_state(pointer, handle, output))
+      nativeResult("ot_video_get_state", this.romatui.symbols.ot_video_get_state(pointer, handle, output))
     })
     const view = this.videoStateView
     const flags = view.getUint32(layout.fields.flags.offset, true)
@@ -6278,7 +6278,7 @@ export class FFIRenderLib {
     return this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_video_get_error")
       return this.readText("ot_video_get_error", (bytes, capacity, count) =>
-        this.opentui.symbols.ot_video_get_error(pointer, handle, bytes, capacity, count),
+        this.romatui.symbols.ot_video_get_error(pointer, handle, bytes, capacity, count),
       )
     })
   }
@@ -6299,7 +6299,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_buffer_draw_image")
       nativeResult(
         "ot_buffer_draw_image",
-        this.opentui.symbols.ot_buffer_draw_image(pointer, handle, ticket, source, record, output),
+        this.romatui.symbols.ot_buffer_draw_image(pointer, handle, ticket, source, record, output),
       )
     })
     return output[0] !== 0
@@ -6322,7 +6322,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_session_set_image_resolution")
       nativeResult(
         "ot_session_set_image_resolution",
-        this.opentui.symbols.ot_session_set_image_resolution(pointer, handle, columns, rows, width, height),
+        this.romatui.symbols.ot_session_set_image_resolution(pointer, handle, columns, rows, width, height),
       )
     })
   }
@@ -6333,7 +6333,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_set_kitty_image_transport")
     nativeResult(
       "ot_session_set_kitty_image_transport",
-      this.opentui.symbols.ot_session_set_kitty_image_transport(pointer, handle, value),
+      this.romatui.symbols.ot_session_set_kitty_image_transport(pointer, handle, value),
     )
   }
 
@@ -6347,7 +6347,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_get_kitty_image_transport")
     nativeResult(
       "ot_session_get_kitty_image_transport",
-      this.opentui.symbols.ot_session_get_kitty_image_transport(pointer, handle, output),
+      this.romatui.symbols.ot_session_get_kitty_image_transport(pointer, handle, output),
     )
     return {
       requested: output[layout.fields.requested.offset / 4],
@@ -6366,7 +6366,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_poll_kitty_image_transport")
     nativeResult(
       "ot_session_poll_kitty_image_transport",
-      this.opentui.symbols.ot_session_poll_kitty_image_transport(pointer, handle, now, output),
+      this.romatui.symbols.ot_session_poll_kitty_image_transport(pointer, handle, now, output),
     )
     return output[0] !== 0
   }
@@ -6377,7 +6377,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_cancel_kitty_image_transport")
     nativeResult(
       "ot_session_cancel_kitty_image_transport",
-      this.opentui.symbols.ot_session_cancel_kitty_image_transport(pointer, handle, value),
+      this.romatui.symbols.ot_session_cancel_kitty_image_transport(pointer, handle, value),
     )
   }
 
@@ -6392,7 +6392,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_process_kitty_image_reply")
     nativeResult(
       "ot_session_process_kitty_image_reply",
-      this.opentui.symbols.ot_session_process_kitty_image_reply(
+      this.romatui.symbols.ot_session_process_kitty_image_reply(
         pointer,
         handle,
         viewOrNull(input),
@@ -6408,7 +6408,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_start_kitty_file_probe")
     nativeResult(
       "ot_session_start_kitty_file_probe",
-      this.opentui.symbols.ot_session_start_kitty_file_probe(pointer, handle),
+      this.romatui.symbols.ot_session_start_kitty_file_probe(pointer, handle),
     )
   }
 
@@ -6422,14 +6422,14 @@ export class FFIRenderLib {
     record[layout.fields.flags.offset / 4] = toFFIBool(options.respectAlpha ?? false, "Context buffer respectAlpha")
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_buffer_create")
-    nativeResult("ot_buffer_create", this.opentui.symbols.ot_buffer_create(pointer, record, output))
+    nativeResult("ot_buffer_create", this.romatui.symbols.ot_buffer_create(pointer, record, output))
     return decodeContextHandle(context, output) as ContextBufferHandle
   }
 
   public destroyContextBuffer(context: NativeContextHandle, buffer: ContextBufferHandle): void {
     const handle = encodeContextHandle(context, buffer)
     const pointer = this.nativeContextPointer(context, "ot_buffer_destroy")
-    nativeResult("ot_buffer_destroy", this.opentui.symbols.ot_buffer_destroy(pointer, handle))
+    nativeResult("ot_buffer_destroy", this.romatui.symbols.ot_buffer_destroy(pointer, handle))
   }
 
   public contextResizeBuffer(
@@ -6442,7 +6442,7 @@ export class FFIRenderLib {
     const columns = toSafeFFIU32Length(width, "Context buffer width")
     const rows = toSafeFFIU32Length(height, "Context buffer height")
     const pointer = this.nativeContextPointer(context, "ot_buffer_resize")
-    nativeResult("ot_buffer_resize", this.opentui.symbols.ot_buffer_resize(pointer, handle, columns, rows))
+    nativeResult("ot_buffer_resize", this.romatui.symbols.ot_buffer_resize(pointer, handle, columns, rows))
   }
 
   public contextDrawBuffer(drawing: NativeDrawingTarget, options: NativeBufferDraw): void {
@@ -6468,7 +6468,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_buffer_draw")
       nativeResult(
         "ot_buffer_draw",
-        this.opentui.symbols.ot_buffer_draw(
+        this.romatui.symbols.ot_buffer_draw(
           pointer,
           handle,
           ticket,
@@ -6505,7 +6505,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_stack")
     nativeResult(
       "ot_buffer_stack",
-      this.opentui.symbols.ot_buffer_stack(pointer, handle, ticket, operation, x, y, width, height, input, output),
+      this.romatui.symbols.ot_buffer_stack(pointer, handle, ticket, operation, x, y, width, height, input, output),
     )
     return output[0]
   }
@@ -6537,7 +6537,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_grid")
     nativeResult(
       "ot_buffer_draw_grid",
-      this.opentui.symbols.ot_buffer_draw_grid(pointer, handle, ticket, record, columns, columnCount, rows, rowCount),
+      this.romatui.symbols.ot_buffer_draw_grid(pointer, handle, ticket, record, columns, columnCount, rows, rowCount),
     )
   }
 
@@ -6562,7 +6562,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_packed")
     nativeResult(
       "ot_buffer_draw_packed",
-      this.opentui.symbols.ot_buffer_draw_packed(
+      this.romatui.symbols.ot_buffer_draw_packed(
         pointer,
         handle,
         ticket,
@@ -6598,7 +6598,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_supersample")
     nativeResult(
       "ot_buffer_draw_supersample",
-      this.opentui.symbols.ot_buffer_draw_supersample(
+      this.romatui.symbols.ot_buffer_draw_supersample(
         pointer,
         handle,
         ticket,
@@ -6643,7 +6643,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_draw_grayscale")
     nativeResult(
       "ot_buffer_draw_grayscale",
-      this.opentui.symbols.ot_buffer_draw_grayscale(
+      this.romatui.symbols.ot_buffer_draw_grayscale(
         pointer,
         handle,
         ticket,
@@ -6686,7 +6686,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_color_matrix")
     nativeResult(
       "ot_buffer_color_matrix",
-      this.opentui.symbols.ot_buffer_color_matrix(
+      this.romatui.symbols.ot_buffer_color_matrix(
         pointer,
         handle,
         ticket,
@@ -6723,7 +6723,7 @@ export class FFIRenderLib {
     )
     const output = new Uint32Array(handleWords)
     const pointer = this.nativeContextPointer(context, "ot_session_create")
-    nativeResult("ot_session_create", this.opentui.symbols.ot_session_create(pointer, record, output))
+    nativeResult("ot_session_create", this.romatui.symbols.ot_session_create(pointer, record, output))
     return decodeContextHandle(context, output) as SessionHandle
   }
 
@@ -6731,7 +6731,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const output = new BigUint64Array(1)
     const pointer = this.nativeContextPointer(context, "ot_session_get_write_limit")
-    nativeResult("ot_session_get_write_limit", this.opentui.symbols.ot_session_get_write_limit(pointer, handle, output))
+    nativeResult("ot_session_get_write_limit", this.romatui.symbols.ot_session_get_write_limit(pointer, handle, output))
     return output[0]
   }
 
@@ -6740,7 +6740,7 @@ export class FFIRenderLib {
     const input = sessionBytes(bytes, "Session write length")
     const length = input.byteLength
     const pointer = this.nativeContextPointer(context, "ot_session_write")
-    const status = this.opentui.symbols.ot_session_write(pointer, handle, length === 0 ? null : input, length)
+    const status = this.romatui.symbols.ot_session_write(pointer, handle, length === 0 ? null : input, length)
     if (status === NativeStatus.OutputBackpressure && length > this.sessionGetWriteLimit(context, session)) {
       throw new RangeError("Session write exceeds the atomic output limit")
     }
@@ -6792,7 +6792,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_attach_renderer_with_env")
     nativeResult(
       "ot_session_attach_renderer_with_env",
-      this.opentui.symbols.ot_session_attach_renderer_with_env(pointer, handle, record, input),
+      this.romatui.symbols.ot_session_attach_renderer_with_env(pointer, handle, record, input),
     )
   }
 
@@ -6808,7 +6808,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_resize_renderer")
     nativeResult(
       "ot_session_resize_renderer",
-      this.opentui.symbols.ot_session_resize_renderer(pointer, handle, columns, rows),
+      this.romatui.symbols.ot_session_resize_renderer(pointer, handle, columns, rows),
     )
   }
 
@@ -6824,7 +6824,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_set_debug_overlay")
     nativeResult(
       "ot_session_set_debug_overlay",
-      this.opentui.symbols.ot_session_set_debug_overlay(pointer, handle, active, position),
+      this.romatui.symbols.ot_session_set_debug_overlay(pointer, handle, active, position),
     )
   }
 
@@ -6844,7 +6844,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_update_stats")
     nativeResult(
       "ot_session_update_stats",
-      this.opentui.symbols.ot_session_update_stats(pointer, handle, overallMs, framesPerSecond, callbackMs),
+      this.romatui.symbols.ot_session_update_stats(pointer, handle, overallMs, framesPerSecond, callbackMs),
     )
   }
 
@@ -6862,14 +6862,14 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_update_memory_stats")
     nativeResult(
       "ot_session_update_memory_stats",
-      this.opentui.symbols.ot_session_update_memory_stats(pointer, handle, used, total, buffers),
+      this.romatui.symbols.ot_session_update_memory_stats(pointer, handle, used, total, buffers),
     )
   }
 
   public sessionDumpHitGrid(context: NativeContextHandle, session: SessionHandle): void {
     const handle = encodeContextHandle(context, session)
     const pointer = this.nativeContextPointer(context, "ot_session_dump_hit_grid")
-    nativeResult("ot_session_dump_hit_grid", this.opentui.symbols.ot_session_dump_hit_grid(pointer, handle))
+    nativeResult("ot_session_dump_hit_grid", this.romatui.symbols.ot_session_dump_hit_grid(pointer, handle))
   }
 
   public sessionGetRendererState(context: NativeContextHandle, session: SessionHandle): NativeSessionRendererState {
@@ -6882,7 +6882,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_get_renderer_state")
     nativeResult(
       "ot_session_get_renderer_state",
-      this.opentui.symbols.ot_session_get_renderer_state(pointer, handle, output),
+      this.romatui.symbols.ot_session_get_renderer_state(pointer, handle, output),
     )
     return {
       width: words[layout.fields.width.offset / 4],
@@ -6910,7 +6910,7 @@ export class FFIRenderLib {
     toFFII32(y, "Link y")
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_session_get_link_id")
-    nativeResult("ot_session_get_link_id", this.opentui.symbols.ot_session_get_link_id(pointer, handle, x, y, output))
+    nativeResult("ot_session_get_link_id", this.romatui.symbols.ot_session_get_link_id(pointer, handle, x, y, output))
     return output[0] ?? 0
   }
 
@@ -6937,7 +6937,7 @@ export class FFIRenderLib {
     nativeResult(
       operation,
       ticket
-        ? this.opentui.symbols.ot_scene_frame_acquire_buffer_lease(
+        ? this.romatui.symbols.ot_scene_frame_acquire_buffer_lease(
             pointer,
             handle,
             ticket,
@@ -6945,8 +6945,8 @@ export class FFIRenderLib {
             output,
           )
         : which === undefined
-          ? this.opentui.symbols.ot_buffer_acquire_lease(pointer, handle, output)
-          : this.opentui.symbols.ot_session_acquire_buffer_lease(pointer, handle, which === "current" ? 0 : 1, output),
+          ? this.romatui.symbols.ot_buffer_acquire_lease(pointer, handle, output)
+          : this.romatui.symbols.ot_session_acquire_buffer_lease(pointer, handle, which === "current" ? 0 : 1, output),
     )
     try {
       return {
@@ -6960,7 +6960,7 @@ export class FFIRenderLib {
         attributes: toPointer(output[layout.fields.attributes_ptr.offset / 8]),
       }
     } catch (error) {
-      this.opentui.symbols.ot_buffer_lease_release(pointer, lease)
+      this.romatui.symbols.ot_buffer_lease_release(pointer, lease)
       throw error
     }
   }
@@ -6968,13 +6968,13 @@ export class FFIRenderLib {
   public contextValidateBufferLease(context: NativeContextHandle, lease: ContextObjectHandle): void {
     const handle = encodeContextHandle(context, lease)
     const pointer = this.nativeContextPointer(context, "ot_buffer_lease_validate")
-    nativeResult("ot_buffer_lease_validate", this.opentui.symbols.ot_buffer_lease_validate(pointer, handle))
+    nativeResult("ot_buffer_lease_validate", this.romatui.symbols.ot_buffer_lease_validate(pointer, handle))
   }
 
   public contextReleaseBufferLease(context: NativeContextHandle, lease: ContextObjectHandle): void {
     const handle = encodeContextHandle(context, lease)
     const pointer = this.nativeContextPointer(context, "ot_buffer_lease_release")
-    nativeResult("ot_buffer_lease_release", this.opentui.symbols.ot_buffer_lease_release(pointer, handle))
+    nativeResult("ot_buffer_lease_release", this.romatui.symbols.ot_buffer_lease_release(pointer, handle))
   }
 
   public contextBufferLeaseGetRealCharSize(
@@ -6988,7 +6988,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_lease_get_real_char_size")
     nativeResult(
       "ot_buffer_lease_get_real_char_size",
-      this.opentui.symbols.ot_buffer_lease_get_real_char_size(pointer, handle, lineBreaks, output),
+      this.romatui.symbols.ot_buffer_lease_get_real_char_size(pointer, handle, lineBreaks, output),
     )
     return output[0]
   }
@@ -7009,7 +7009,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_buffer_lease_write_resolved_chars")
     nativeResult(
       "ot_buffer_lease_write_resolved_chars",
-      this.opentui.symbols.ot_buffer_lease_write_resolved_chars(
+      this.romatui.symbols.ot_buffer_lease_write_resolved_chars(
         pointer,
         handle,
         capacity === 0 ? null : target,
@@ -7052,19 +7052,19 @@ export class FFIRenderLib {
       "Session kittyKeyboardFlags",
     )
     const pointer = this.nativeContextPointer(context, "ot_session_setup_terminal")
-    nativeResult("ot_session_setup_terminal", this.opentui.symbols.ot_session_setup_terminal(pointer, handle, record))
+    nativeResult("ot_session_setup_terminal", this.romatui.symbols.ot_session_setup_terminal(pointer, handle, record))
   }
 
   public sessionSuspend(context: NativeContextHandle, session: SessionHandle): void {
     const handle = encodeContextHandle(context, session)
     const pointer = this.nativeContextPointer(context, "ot_session_suspend")
-    nativeResult("ot_session_suspend", this.opentui.symbols.ot_session_suspend(pointer, handle))
+    nativeResult("ot_session_suspend", this.romatui.symbols.ot_session_suspend(pointer, handle))
   }
 
   public sessionResume(context: NativeContextHandle, session: SessionHandle): void {
     const handle = encodeContextHandle(context, session)
     const pointer = this.nativeContextPointer(context, "ot_session_resume")
-    nativeResult("ot_session_resume", this.opentui.symbols.ot_session_resume(pointer, handle))
+    nativeResult("ot_session_resume", this.romatui.symbols.ot_session_resume(pointer, handle))
   }
 
   public sessionGetTerminalState(context: NativeContextHandle, session: SessionHandle): NativeSessionTerminalPhase {
@@ -7073,7 +7073,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_get_terminal_state")
     nativeResult(
       "ot_session_get_terminal_state",
-      this.opentui.symbols.ot_session_get_terminal_state(pointer, handle, output),
+      this.romatui.symbols.ot_session_get_terminal_state(pointer, handle, output),
     )
     return output[0]
   }
@@ -7093,7 +7093,7 @@ export class FFIRenderLib {
     words[layout.fields.struct_size.offset / 4] = layout.size
     words[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
     const pointer = this.nativeContextPointer(context, "ot_session_pump")
-    nativeResult("ot_session_pump", this.opentui.symbols.ot_session_pump(pointer, handle, now, budget, output))
+    nativeResult("ot_session_pump", this.romatui.symbols.ot_session_pump(pointer, handle, now, budget, output))
     const status: NativeSessionPumpStatus = words[layout.fields.status.offset / 4]
     return {
       status,
@@ -7105,7 +7105,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_session_pump_exit")
-    nativeResult("ot_session_pump_exit", this.opentui.symbols.ot_session_pump_exit(pointer, handle, output))
+    nativeResult("ot_session_pump_exit", this.romatui.symbols.ot_session_pump_exit(pointer, handle, output))
     return output[0]
   }
 
@@ -7138,7 +7138,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_input_feed")
     nativeResult(
       "ot_session_input_feed",
-      this.opentui.symbols.ot_session_input_feed(
+      this.romatui.symbols.ot_session_input_feed(
         pointer,
         handle,
         input.byteLength === 0 ? null : input,
@@ -7164,18 +7164,18 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const value = toSafeFFIU32Length(flags, "Session input expectations")
     const pointer = this.nativeContextPointer(context, "ot_session_input_expect")
-    nativeResult("ot_session_input_expect", this.opentui.symbols.ot_session_input_expect(pointer, handle, value))
+    nativeResult("ot_session_input_expect", this.romatui.symbols.ot_session_input_expect(pointer, handle, value))
   }
 
   public sessionInputReset(context: NativeContextHandle, session: SessionHandle, flags: number): void {
     const handle = encodeContextHandle(context, session)
     const pointer = this.nativeContextPointer(context, "ot_session_input_reset")
-    nativeResult("ot_session_input_reset", this.opentui.symbols.ot_session_input_reset(pointer, handle, flags))
+    nativeResult("ot_session_input_reset", this.romatui.symbols.ot_session_input_reset(pointer, handle, flags))
   }
 
   /** Discards terminal input queued on process stdin. Best effort; see `ot_terminal_flush_input`. */
   public terminalFlushInput(): void {
-    nativeResult("ot_terminal_flush_input", this.opentui.symbols.ot_terminal_flush_input())
+    nativeResult("ot_terminal_flush_input", this.romatui.symbols.ot_terminal_flush_input())
   }
 
   public sessionControl(context: NativeContextHandle, session: SessionHandle, command: NativeSessionControl): void {
@@ -7246,7 +7246,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_control")
     nativeResult(
       "ot_session_control",
-      this.opentui.symbols.ot_session_control(pointer, handle, record, length === 0 ? null : bytes, length),
+      this.romatui.symbols.ot_session_control(pointer, handle, record, length === 0 ? null : bytes, length),
     )
   }
 
@@ -7263,7 +7263,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_clipboard")
     nativeResult(
       "ot_session_clipboard",
-      this.opentui.symbols.ot_session_clipboard(pointer, handle, selection, input, input.byteLength, out),
+      this.romatui.symbols.ot_session_clipboard(pointer, handle, selection, input, input.byteLength, out),
     )
     return out[0] !== 0
   }
@@ -7286,7 +7286,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_notification")
     nativeResult(
       "ot_session_notification",
-      this.opentui.symbols.ot_session_notification(
+      this.romatui.symbols.ot_session_notification(
         pointer,
         handle,
         body,
@@ -7319,7 +7319,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_set_palette_state")
     nativeResult(
       "ot_session_set_palette_state",
-      this.opentui.symbols.ot_session_set_palette_state(pointer, handle, input, count, fg, bg, revision),
+      this.romatui.symbols.ot_session_set_palette_state(pointer, handle, input, count, fg, bg, revision),
     )
   }
 
@@ -7376,7 +7376,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_control")
     nativeResult(
       "ot_session_control",
-      this.opentui.symbols.ot_session_control(pointer, handle, record, bytes, bytes.byteLength),
+      this.romatui.symbols.ot_session_control(pointer, handle, record, bytes, bytes.byteLength),
     )
   }
 
@@ -7387,7 +7387,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_get_capabilities")
     nativeResult(
       "ot_session_get_capabilities",
-      this.opentui.symbols.ot_session_get_capabilities(pointer, handle, output),
+      this.romatui.symbols.ot_session_get_capabilities(pointer, handle, output),
     )
     const flags = output[layout.fields.flags.offset / 4]
     const flag = (bit: number) => (flags & bit) !== 0
@@ -7449,7 +7449,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_read_output")
     nativeResult(
       "ot_session_read_output",
-      this.opentui.symbols.ot_session_read_output(pointer, handle, capacity === 0 ? null : target, capacity, output),
+      this.romatui.symbols.ot_session_read_output(pointer, handle, capacity === 0 ? null : target, capacity, output),
     )
     const byteCount = new Uint32Array(output.buffer)[layout.fields.byte_count.offset / 4]
     return byteCount === 0
@@ -7471,7 +7471,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_drain_stdout")
     nativeResult(
       "ot_session_drain_stdout",
-      this.opentui.symbols.ot_session_drain_stdout(pointer, handle, limit, output),
+      this.romatui.symbols.ot_session_drain_stdout(pointer, handle, limit, output),
     )
     return output[0]
   }
@@ -7491,7 +7491,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_post_stdout")
     nativeResult(
       "ot_session_post_stdout",
-      this.opentui.symbols.ot_session_post_stdout(pointer, handle, limit, wait ? 1 : 0, state, written),
+      this.romatui.symbols.ot_session_post_stdout(pointer, handle, limit, wait ? 1 : 0, state, written),
     )
     return { written: written[0]!, inFlight: state[0] === 1 }
   }
@@ -7519,7 +7519,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_session_complete_output")
     nativeResult(
       "ot_session_complete_output",
-      this.opentui.symbols.ot_session_complete_output(pointer, handle, record, written),
+      this.romatui.symbols.ot_session_complete_output(pointer, handle, record, written),
     )
   }
 
@@ -7527,7 +7527,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     nativeResult(
       "ot_session_close",
-      this.opentui.symbols.ot_session_close(this.nativeContextPointer(context, "ot_session_close"), handle),
+      this.romatui.symbols.ot_session_close(this.nativeContextPointer(context, "ot_session_close"), handle),
     )
   }
 
@@ -7535,7 +7535,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     nativeResult(
       "ot_session_drop_output",
-      this.opentui.symbols.ot_session_drop_output(this.nativeContextPointer(context, "ot_session_drop_output"), handle),
+      this.romatui.symbols.ot_session_drop_output(this.nativeContextPointer(context, "ot_session_drop_output"), handle),
     )
   }
 
@@ -7543,7 +7543,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     nativeResult(
       "ot_session_cancel",
-      this.opentui.symbols.ot_session_cancel(this.nativeContextPointer(context, "ot_session_cancel"), handle),
+      this.romatui.symbols.ot_session_cancel(this.nativeContextPointer(context, "ot_session_cancel"), handle),
     )
   }
 
@@ -7552,7 +7552,7 @@ export class FFIRenderLib {
     const output = new Uint32Array(1)
     nativeResult(
       "ot_session_get_state",
-      this.opentui.symbols.ot_session_get_state(
+      this.romatui.symbols.ot_session_get_state(
         this.nativeContextPointer(context, "ot_session_get_state"),
         handle,
         output,
@@ -7595,13 +7595,13 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_scene_create_node")
       nativeResult(
         "ot_scene_create_node",
-        this.opentui.symbols.ot_scene_create_node(pointer, handle, tag, number, output),
+        this.romatui.symbols.ot_scene_create_node(pointer, handle, tag, number, output),
       )
       try {
         return decodeContextHandle(context, output, scratch.target.words) as SceneNodeHandle
       } catch (error) {
         const live = this.nativeContexts.get(context)
-        if (live !== undefined) this.opentui.symbols.ot_scene_destroy_node(live, output)
+        if (live !== undefined) this.romatui.symbols.ot_scene_destroy_node(live, output)
         throw error
       }
     } finally {
@@ -7617,7 +7617,7 @@ export class FFIRenderLib {
       const handle = encodeContextHandle(context, node, scratch.record, scratch.words)
       const slot = scratch.words[nativeLayouts.ot_handle.fields.slot.offset / 4]
       const pointer = this.nativeContextPointer(context, "ot_scene_destroy_node")
-      nativeResult("ot_scene_destroy_node", this.opentui.symbols.ot_scene_destroy_node(pointer, handle))
+      nativeResult("ot_scene_destroy_node", this.romatui.symbols.ot_scene_destroy_node(pointer, handle))
       this.sceneMeasures.get(context)?.nodes.delete(slot)
     } finally {
       this.sceneDestroyHandle ??= scratch
@@ -7633,7 +7633,7 @@ export class FFIRenderLib {
     const existing = registration !== undefined
     if (measure && !registration) {
       const nodes = new Map<number, { handle: SceneNodeHandle; measure: MeasureFunction }>()
-      const callback = this.opentui.createCallback(
+      const callback = this.romatui.createCallback(
         (
           contextId: bigint,
           slot: number,
@@ -7667,7 +7667,7 @@ export class FFIRenderLib {
     try {
       nativeResult(
         "ot_scene_set_measure",
-        this.opentui.symbols.ot_scene_set_measure(pointer, handle, measure ? registration!.callback.ptr : null),
+        this.romatui.symbols.ot_scene_set_measure(pointer, handle, measure ? registration!.callback.ptr : null),
       )
     } catch (error) {
       if (!existing && registration) {
@@ -7685,7 +7685,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_scene_has_measure")
-    nativeResult("ot_scene_has_measure", this.opentui.symbols.ot_scene_has_measure(pointer, handle, output))
+    nativeResult("ot_scene_has_measure", this.romatui.symbols.ot_scene_has_measure(pointer, handle, output))
     return output[0] !== 0
   }
 
@@ -7693,7 +7693,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_scene_reaches_hooks")
-    nativeResult("ot_scene_reaches_hooks", this.opentui.symbols.ot_scene_reaches_hooks(pointer, handle, output))
+    nativeResult("ot_scene_reaches_hooks", this.romatui.symbols.ot_scene_reaches_hooks(pointer, handle, output))
     return output[0] !== 0
   }
 
@@ -7701,7 +7701,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const output = new Uint32Array(1)
     const pointer = this.nativeContextPointer(context, "ot_scene_painted")
-    nativeResult("ot_scene_painted", this.opentui.symbols.ot_scene_painted(pointer, handle, output))
+    nativeResult("ot_scene_painted", this.romatui.symbols.ot_scene_painted(pointer, handle, output))
     return output[0] !== 0
   }
 
@@ -7709,7 +7709,7 @@ export class FFIRenderLib {
     this.getYogaHost().assertMutable()
     const handle = encodeContextHandle(context, node)
     const pointer = this.nativeContextPointer(context, "ot_scene_mark_dirty")
-    nativeResult("ot_scene_mark_dirty", this.opentui.symbols.ot_scene_mark_dirty(pointer, handle))
+    nativeResult("ot_scene_mark_dirty", this.romatui.symbols.ot_scene_mark_dirty(pointer, handle))
   }
 
   public sceneMoveNode(
@@ -7727,7 +7727,7 @@ export class FFIRenderLib {
         parent === null ? null : encodeContextHandle(context, parent, scratch.target.record, scratch.target.words)
       const childIndex = toSafeFFIU32Length(index, "Scene child index")
       const pointer = this.nativeContextPointer(context, "ot_scene_move_node")
-      const status = this.opentui.symbols.ot_scene_move_node(pointer, handle, destination, childIndex)
+      const status = this.romatui.symbols.ot_scene_move_node(pointer, handle, destination, childIndex)
       // A move returns ObjectLimit for the Yoga depth limit; its other cause, 2^64 placements, cannot occur.
       if (status === NativeStatus.ObjectLimit)
         throw new NativeError("ot_scene_move_node", status, "Scene nesting depth exceeds the native limit")
@@ -7742,7 +7742,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const target = viewport === null ? null : encodeContextHandle(context, viewport)
     const pointer = this.nativeContextPointer(context, "ot_scene_set_viewport")
-    nativeResult("ot_scene_set_viewport", this.opentui.symbols.ot_scene_set_viewport(pointer, handle, target))
+    nativeResult("ot_scene_set_viewport", this.romatui.symbols.ot_scene_set_viewport(pointer, handle, target))
   }
 
   public sceneSetFocus(context: NativeContextHandle, node: SceneNodeHandle, focused: boolean): void {
@@ -7750,7 +7750,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const value = toFFIBool(focused, "Scene focused")
     const pointer = this.nativeContextPointer(context, "ot_scene_set_focus")
-    nativeResult("ot_scene_set_focus", this.opentui.symbols.ot_scene_set_focus(pointer, handle, value))
+    nativeResult("ot_scene_set_focus", this.romatui.symbols.ot_scene_set_focus(pointer, handle, value))
   }
 
   public sceneGetStyle(
@@ -7770,7 +7770,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_get_style")
     nativeResult(
       "ot_scene_get_style",
-      this.opentui.symbols.ot_scene_get_style(pointer, handle, styleGroup, styleKind, styleEdge, output),
+      this.romatui.symbols.ot_scene_get_style(pointer, handle, styleGroup, styleKind, styleEdge, output),
     )
     return { unit: output[layout.fields.unit.offset / 4], value: values[layout.fields.value.offset / 4] }
   }
@@ -7808,7 +7808,7 @@ export class FFIRenderLib {
       const pointer = this.nativeContextPointer(context, "ot_scene_set_box_details")
       nativeResult(
         "ot_scene_set_box_details",
-        this.opentui.symbols.ot_scene_set_box_details(
+        this.romatui.symbols.ot_scene_set_box_details(
           pointer,
           handle,
           record,
@@ -7830,7 +7830,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const source = buffer === null ? null : encodeContextHandle(context, buffer)
     const pointer = this.nativeContextPointer(context, "ot_scene_set_surface")
-    nativeResult("ot_scene_set_surface", this.opentui.symbols.ot_scene_set_surface(pointer, handle, source))
+    nativeResult("ot_scene_set_surface", this.romatui.symbols.ot_scene_set_surface(pointer, handle, source))
   }
 
   /** Consume only native's accepted prefix. Allocation or admission failures leave
@@ -7851,7 +7851,7 @@ export class FFIRenderLib {
       let rejected = 0
       try {
         const pointer = this.nativeContextPointer(context, operation)
-        status = this.opentui.symbols.ot_scene_flush(pointer, views, staging.byteLength, applied)
+        status = this.romatui.symbols.ot_scene_flush(pointer, views, staging.byteLength, applied)
         if (sceneRecordRejections.has(status) && applied[0] < count) rejected = 1
       } finally {
         this.sceneFlushApplied ??= applied
@@ -7873,7 +7873,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_text")
     nativeResult(
       "ot_scene_set_text",
-      this.opentui.symbols.ot_scene_set_text(pointer, handle, length === 0 ? null : input, length),
+      this.romatui.symbols.ot_scene_set_text(pointer, handle, length === 0 ? null : input, length),
     )
   }
 
@@ -7884,7 +7884,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_styled_text")
     nativeResult(
       "ot_scene_set_styled_text",
-      this.opentui.symbols.ot_scene_set_styled_text(
+      this.romatui.symbols.ot_scene_set_styled_text(
         pointer,
         handle,
         viewOrNull(bytes),
@@ -7908,7 +7908,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_get_text_byte_at")
     nativeResult(
       "ot_scene_get_text_byte_at",
-      this.opentui.symbols.ot_scene_get_text_byte_at(pointer, encodeContextHandle(context, node), x, y, output),
+      this.romatui.symbols.ot_scene_get_text_byte_at(pointer, encodeContextHandle(context, node), x, y, output),
     )
     return output[0] === 0xffff_ffff ? undefined : output[0]
   }
@@ -7945,7 +7945,7 @@ export class FFIRenderLib {
     const output = new Uint32Array(handleWords)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_markdown_create")
-      nativeResult("ot_markdown_create", this.opentui.symbols.ot_markdown_create(pointer, record, output))
+      nativeResult("ot_markdown_create", this.romatui.symbols.ot_markdown_create(pointer, record, output))
     })
     return decodeContextHandle(context, output) as ContextMarkdownHandle
   }
@@ -7962,7 +7962,7 @@ export class FFIRenderLib {
     const record = this.markdownOptions(context, options)
     const handle = encodeContextHandle(context, doc)
     return this.markdownCall(context, "ot_markdown_set_options", (pointer, output) =>
-      this.opentui.symbols.ot_markdown_set_options(pointer, handle, record, output),
+      this.romatui.symbols.ot_markdown_set_options(pointer, handle, record, output),
     )
   }
 
@@ -7977,14 +7977,14 @@ export class FFIRenderLib {
     const input = sessionBytes(bytes, "Markdown byte count")
     const operation = replace ? "ot_markdown_set" : "ot_markdown_append"
     return this.markdownCall(context, operation, (pointer, output) =>
-      this.opentui.symbols[operation](pointer, handle, viewOrNull(input), input.length, output),
+      this.romatui.symbols[operation](pointer, handle, viewOrNull(input), input.length, output),
     )
   }
 
   public markdownFinish(context: NativeContextHandle, doc: ContextMarkdownHandle): NativeMarkdownResult {
     const handle = encodeContextHandle(context, doc)
     return this.markdownCall(context, "ot_markdown_finish", (pointer, output) =>
-      this.opentui.symbols.ot_markdown_finish(pointer, handle, output),
+      this.romatui.symbols.ot_markdown_finish(pointer, handle, output),
     )
   }
 
@@ -7995,7 +7995,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_markdown_get_source")
     nativeResult(
       "ot_markdown_get_source",
-      this.opentui.symbols.ot_markdown_get_source(pointer, encodeContextHandle(context, doc), bytes, count),
+      this.romatui.symbols.ot_markdown_get_source(pointer, encodeContextHandle(context, doc), bytes, count),
     )
     const to = Math.min(end ?? count[0], count[0])
     if (to <= start) return ""
@@ -8016,7 +8016,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_markdown_read_changes")
     nativeResult(
       "ot_markdown_read_changes",
-      this.opentui.symbols.ot_markdown_read_changes(pointer, handle, viewOrNull(words), count, output),
+      this.romatui.symbols.ot_markdown_read_changes(pointer, handle, viewOrNull(words), count, output),
     )
     if (output[0] > count) throw new NativeError("ot_markdown_read_changes", NativeStatus.InvalidArgument)
     const { fields: f } = layout
@@ -8045,13 +8045,13 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_markdown_read_source")
     nativeResult(
       "ot_markdown_read_source",
-      this.opentui.symbols.ot_markdown_read_source(pointer, handle, block, null, 0, count),
+      this.romatui.symbols.ot_markdown_read_source(pointer, handle, block, null, 0, count),
     )
     if (count[0] === 0) return ""
     const bytes = new Uint8Array(count[0])
     nativeResult(
       "ot_markdown_read_source",
-      this.opentui.symbols.ot_markdown_read_source(pointer, handle, block, bytes, bytes.length, count),
+      this.romatui.symbols.ot_markdown_read_source(pointer, handle, block, bytes, bytes.length, count),
     )
     return markdownDecoder.decode(bytes)
   }
@@ -8070,7 +8070,7 @@ export class FFIRenderLib {
     ) =>
       nativeResult(
         "ot_markdown_read_leaf",
-        this.opentui.symbols.ot_markdown_read_leaf(
+        this.romatui.symbols.ot_markdown_read_leaf(
           pointer,
           handle,
           block,
@@ -8128,7 +8128,7 @@ export class FFIRenderLib {
     const target = encodeContextHandle(context, node)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_markdown_bind")
-      nativeResult("ot_markdown_bind", this.opentui.symbols.ot_markdown_bind(pointer, handle, block, target))
+      nativeResult("ot_markdown_bind", this.romatui.symbols.ot_markdown_bind(pointer, handle, block, target))
     })
   }
 
@@ -8225,7 +8225,7 @@ export class FFIRenderLib {
     contextBufferColor(options.foregroundColor, colors, layout.fields.foreground.offset / 2)
     contextBufferColor(options.backgroundColor, colors, layout.fields.background.offset / 2)
     const pointer = this.nativeContextPointer(context, "ot_scene_set_slider")
-    nativeResult("ot_scene_set_slider", this.opentui.symbols.ot_scene_set_slider(pointer, handle, record))
+    nativeResult("ot_scene_set_slider", this.romatui.symbols.ot_scene_set_slider(pointer, handle, record))
   }
 
   public sceneGetSliderThumb(context: NativeContextHandle, node: SceneNodeHandle): { size: number; start: number } {
@@ -8234,7 +8234,7 @@ export class FFIRenderLib {
     const output = createContextRecord(layout)
     const values = new Float64Array(output.buffer)
     const pointer = this.nativeContextPointer(context, "ot_scene_get_slider_thumb")
-    nativeResult("ot_scene_get_slider_thumb", this.opentui.symbols.ot_scene_get_slider_thumb(pointer, handle, output))
+    nativeResult("ot_scene_get_slider_thumb", this.romatui.symbols.ot_scene_get_slider_thumb(pointer, handle, output))
     return { size: values[layout.fields.size.offset / 8], start: values[layout.fields.start.offset / 8] }
   }
 
@@ -8257,7 +8257,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_arrow")
     nativeResult(
       "ot_scene_set_arrow",
-      this.opentui.symbols.ot_scene_set_arrow(
+      this.romatui.symbols.ot_scene_set_arrow(
         pointer,
         handle,
         record,
@@ -8311,7 +8311,7 @@ export class FFIRenderLib {
       contextBufferColor(value.backgroundColor, colors, (base + bar.fields.track_background.offset) / 2)
     }
     const pointer = this.nativeContextPointer(context, "ot_scene_set_scroll")
-    nativeResult("ot_scene_set_scroll", this.opentui.symbols.ot_scene_set_scroll(pointer, handle, record))
+    nativeResult("ot_scene_set_scroll", this.romatui.symbols.ot_scene_set_scroll(pointer, handle, record))
   }
 
   /** `axis` is 0 for the horizontal bar and 1 for the vertical bar; `end` is 0 for the start arrow. */
@@ -8336,7 +8336,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_scroll_arrow")
     nativeResult(
       "ot_scene_set_scroll_arrow",
-      this.opentui.symbols.ot_scene_set_scroll_arrow(
+      this.romatui.symbols.ot_scene_set_scroll_arrow(
         pointer,
         handle,
         toSafeFFIU32Length(axis, "Scene scroll axis"),
@@ -8367,7 +8367,7 @@ export class FFIRenderLib {
       (relativeY ? nativeConstants.OT_SCENE_SCROLL_RELATIVE_Y : 0) |
       (reapply ? nativeConstants.OT_SCENE_SCROLL_REAPPLY : 0)
     const pointer = this.nativeContextPointer(context, "ot_scene_scroll_to")
-    nativeResult("ot_scene_scroll_to", this.opentui.symbols.ot_scene_scroll_to(pointer, handle, x, y, flags, output))
+    nativeResult("ot_scene_scroll_to", this.romatui.symbols.ot_scene_scroll_to(pointer, handle, x, y, flags, output))
     return readSceneScrollState(output)
   }
 
@@ -8387,7 +8387,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_scroll_request")
     nativeResult(
       "ot_scene_scroll_request",
-      this.opentui.symbols.ot_scene_scroll_request(
+      this.romatui.symbols.ot_scene_scroll_request(
         pointer,
         handle,
         SCENE_SCROLL_REQUESTS.indexOf(kind),
@@ -8404,7 +8404,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const output = createContextRecord(nativeLayouts.ot_scene_scroll_state)
     const pointer = this.nativeContextPointer(context, "ot_scene_get_scroll")
-    nativeResult("ot_scene_get_scroll", this.opentui.symbols.ot_scene_get_scroll(pointer, handle, output))
+    nativeResult("ot_scene_get_scroll", this.romatui.symbols.ot_scene_get_scroll(pointer, handle, output))
     return readSceneScrollState(output)
   }
 
@@ -8454,7 +8454,7 @@ export class FFIRenderLib {
       contextBufferColor(options.tabIndicatorColor, colors, layout.fields.tab_color.offset / 2)
     }
     const pointer = this.nativeContextPointer(context, "ot_scene_set_text_options")
-    nativeResult("ot_scene_set_text_options", this.opentui.symbols.ot_scene_set_text_options(pointer, handle, record))
+    nativeResult("ot_scene_set_text_options", this.romatui.symbols.ot_scene_set_text_options(pointer, handle, record))
   }
 
   public sceneSetTextSelection(
@@ -8498,7 +8498,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_set_text_selection")
     nativeResult(
       "ot_scene_set_text_selection",
-      this.opentui.symbols.ot_scene_set_text_selection(pointer, handle, record, changed),
+      this.romatui.symbols.ot_scene_set_text_selection(pointer, handle, record, changed),
     )
     return changed[0] !== 0
   }
@@ -8512,7 +8512,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_get_text_selection")
     nativeResult(
       "ot_scene_get_text_selection",
-      this.opentui.symbols.ot_scene_get_text_selection(pointer, handle, output),
+      this.romatui.symbols.ot_scene_get_text_selection(pointer, handle, output),
     )
     const packed = output[0]
     return packed === 0xffff_ffff_ffff_ffffn
@@ -8524,7 +8524,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, node)
     const pointer = this.nativeContextPointer(context, "ot_scene_get_selected_text")
     return this.readText("ot_scene_get_selected_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_scene_get_selected_text(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_scene_get_selected_text(pointer, handle, bytes, capacity, count),
     )
   }
 
@@ -8536,7 +8536,7 @@ export class FFIRenderLib {
     const layout = nativeLayouts.ot_scene_text_info
     const output = createContextRecord(layout)
     const pointer = this.nativeContextPointer(context, "ot_scene_get_text_info")
-    nativeResult("ot_scene_get_text_info", this.opentui.symbols.ot_scene_get_text_info(pointer, handle, output))
+    nativeResult("ot_scene_get_text_info", this.romatui.symbols.ot_scene_get_text_info(pointer, handle, output))
     return {
       byteLength: output[layout.fields.byte_count.offset / 4],
       textLength: output[layout.fields.text_length.offset / 4],
@@ -8549,7 +8549,7 @@ export class FFIRenderLib {
   public sceneGetText(context: NativeContextHandle, node: SceneNodeHandle): string {
     const handle = encodeContextHandle(context, node)
     return this.readText("ot_scene_get_text", (bytes, capacity, count) =>
-      this.opentui.symbols.ot_scene_get_text(
+      this.romatui.symbols.ot_scene_get_text(
         this.nativeContextPointer(context, "ot_scene_get_text"),
         handle,
         bytes,
@@ -8577,7 +8577,7 @@ export class FFIRenderLib {
     const count = new Uint32Array(1)
     nativeResult(
       "ot_scene_get_text_lines",
-      this.opentui.symbols.ot_scene_get_text_lines(
+      this.romatui.symbols.ot_scene_get_text_lines(
         this.nativeContextPointer(context, "ot_scene_get_text_lines"),
         handle,
         first,
@@ -8613,7 +8613,7 @@ export class FFIRenderLib {
       output[layout.fields.struct_size.offset / 4] = layout.size
       output[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
       const pointer = this.nativeContextPointer(context, "ot_scene_get_layout")
-      nativeResult("ot_scene_get_layout", this.opentui.symbols.ot_scene_get_layout(pointer, handle, mode, output))
+      nativeResult("ot_scene_get_layout", this.romatui.symbols.ot_scene_get_layout(pointer, handle, mode, output))
       return decodeSceneLayout(values, coordinates)
     } finally {
       this.sceneLayoutRecord ??= scratch
@@ -8649,7 +8649,7 @@ export class FFIRenderLib {
         dimensions[layout.fields[field].offset / 8] = value
       }
       const pointer = this.nativeContextPointer(context, "ot_scene_set_hooks")
-      nativeResult("ot_scene_set_hooks", this.opentui.symbols.ot_scene_set_hooks(pointer, handle, record))
+      nativeResult("ot_scene_set_hooks", this.romatui.symbols.ot_scene_set_hooks(pointer, handle, record))
     } finally {
       this.sceneHooksRecord ??= scratch
     }
@@ -8712,7 +8712,7 @@ export class FFIRenderLib {
       } else {
         nativeResult(
           operation,
-          this.opentui.symbols.ot_scene_frame_step_with_geometry(
+          this.romatui.symbols.ot_scene_frame_step_with_geometry(
             pointer,
             handle,
             previous === null ? null : output,
@@ -8751,7 +8751,7 @@ export class FFIRenderLib {
       } catch (error) {
         const livePointer = this.nativeContexts.get(context)
         if (livePointer !== undefined)
-          this.opentui.symbols.ot_scene_frame_cancel(
+          this.romatui.symbols.ot_scene_frame_cancel(
             livePointer,
             handle,
             output[nativeLayouts.ot_scene_frame_request.fields.frame_id.offset / 8],
@@ -8780,7 +8780,7 @@ export class FFIRenderLib {
       this.getYogaHost().runMutation(() => {
         nativeResult(
           "ot_scene_frame_step_with_geometry",
-          this.opentui.symbols.ot_scene_frame_step_with_geometry(
+          this.romatui.symbols.ot_scene_frame_step_with_geometry(
             pointer,
             handle,
             previous,
@@ -8796,7 +8796,7 @@ export class FFIRenderLib {
     } catch (error) {
       const livePointer = this.nativeContexts.get(context)
       if (accepted && livePointer !== undefined)
-        this.opentui.symbols.ot_scene_frame_cancel(
+        this.romatui.symbols.ot_scene_frame_cancel(
           livePointer,
           handle,
           output[nativeLayouts.ot_scene_frame_request.fields.frame_id.offset / 8],
@@ -8832,7 +8832,7 @@ export class FFIRenderLib {
       const capacity = scratch.byteLength / layout.size
       nativeResult(
         "ot_scene_frame_get_paint_slots",
-        this.opentui.symbols.ot_scene_frame_get_paint_slots(pointer, handle, ticket, scratch, capacity, count),
+        this.romatui.symbols.ot_scene_frame_get_paint_slots(pointer, handle, ticket, scratch, capacity, count),
       )
       if (count[0] <= capacity) break
       scratch = this.scenePaintSlots = new BigUint64Array((count[0] * layout.size) / 8)
@@ -8891,7 +8891,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_frame_commit")
     nativeResult(
       "ot_scene_frame_commit",
-      this.opentui.symbols.ot_scene_frame_commit(pointer, handle, ticket, forceRender, output),
+      this.romatui.symbols.ot_scene_frame_commit(pointer, handle, ticket, forceRender, output),
     )
     return output[0]
   }
@@ -8901,7 +8901,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const id = toFFIU64(frameId, "Scene frame ID")
     const pointer = this.nativeContextPointer(context, "ot_scene_frame_cancel")
-    nativeResult("ot_scene_frame_cancel", this.opentui.symbols.ot_scene_frame_cancel(pointer, handle, id))
+    nativeResult("ot_scene_frame_cancel", this.romatui.symbols.ot_scene_frame_cancel(pointer, handle, id))
   }
 
   /** `excluded` is a node's public number whose own hits the test skips, or zero. */
@@ -8921,7 +8921,7 @@ export class FFIRenderLib {
     const pointer = this.nativeContextPointer(context, "ot_scene_hit_test_excluding")
     nativeResult(
       "ot_scene_hit_test_excluding",
-      this.opentui.symbols.ot_scene_hit_test_excluding(pointer, handle, x, y, excluded, output),
+      this.romatui.symbols.ot_scene_hit_test_excluding(pointer, handle, x, y, excluded, output),
     )
     return output[0]
   }
@@ -8931,7 +8931,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, session)
     const value = toSafeFFIU32Length(flags, "Scene debug flags")
     const pointer = this.nativeContextPointer(context, "ot_scene_set_debug_flags")
-    nativeResult("ot_scene_set_debug_flags", this.opentui.symbols.ot_scene_set_debug_flags(pointer, handle, value))
+    nativeResult("ot_scene_set_debug_flags", this.romatui.symbols.ot_scene_set_debug_flags(pointer, handle, value))
   }
 
   public sceneGetStats(context: NativeContextHandle, session: SessionHandle): NativeRenderStats {
@@ -8943,7 +8943,7 @@ export class FFIRenderLib {
     words[layout.fields.struct_size.offset / 4] = layout.size
     words[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
     const pointer = this.nativeContextPointer(context, "ot_scene_get_stats")
-    nativeResult("ot_scene_get_stats", this.opentui.symbols.ot_scene_get_stats(pointer, handle, output))
+    nativeResult("ot_scene_get_stats", this.romatui.symbols.ot_scene_get_stats(pointer, handle, output))
     return {
       nativeLastFrameTime: times[layout.fields.last_frame_time.offset / 8],
       nativeAverageFrameTime: times[layout.fields.average_frame_time.offset / 8],
@@ -8970,7 +8970,7 @@ export class FFIRenderLib {
     output[layout.fields.struct_size.offset / 4] = layout.size
     output[layout.fields.abi_version.offset / 4] = nativeConstants.OT_CONTEXT_ABI_VERSION
     const pointer = this.nativeContextPointer(context, "ot_scene_get_cursor_state")
-    nativeResult("ot_scene_get_cursor_state", this.opentui.symbols.ot_scene_get_cursor_state(pointer, handle, output))
+    nativeResult("ot_scene_get_cursor_state", this.romatui.symbols.ot_scene_get_cursor_state(pointer, handle, output))
     return {
       x: output[layout.fields.x.offset / 4],
       y: output[layout.fields.y.offset / 4],
@@ -8987,7 +8987,7 @@ export class FFIRenderLib {
   }
 
   constructor(libPath?: string) {
-    this.opentui = getOpenTUILib(libPath)
+    this.romatui = getRomaTuiLib(libPath)
     this.imageRetainIccCache()
     this.iccCacheClient = true
     try {
@@ -9008,7 +9008,7 @@ export class FFIRenderLib {
     for (let batch = 0; pointer !== undefined && batch < DIAGNOSTIC_QUEUE_MAX / DIAGNOSTIC_BATCH; batch++) {
       nativeResult(
         "ot_context_drain_diagnostics",
-        this.opentui.symbols.ot_context_drain_diagnostics(pointer, records, DIAGNOSTIC_BATCH, output),
+        this.romatui.symbols.ot_context_drain_diagnostics(pointer, records, DIAGNOSTIC_BATCH, output),
       )
       const count = words[fields.count.offset / 4]
       if (count > DIAGNOSTIC_BATCH) throw new RangeError("Invalid diagnostic count")
@@ -9037,7 +9037,7 @@ export class FFIRenderLib {
 
   private setupLogging() {
     if (isWorkerRuntime) return
-    const logCallback = this.opentui.createCallback(
+    const logCallback = this.romatui.createCallback(
       (level: number, msgPtr: Pointer, msgLen: number) => {
         try {
           if (msgLen === 0 || !msgPtr) {
@@ -9070,7 +9070,7 @@ export class FFIRenderLib {
   }
 
   private setLogCallback(callbackPtr: Pointer | null) {
-    this.opentui.symbols.setLogCallback(callbackPtr)
+    this.romatui.symbols.setLogCallback(callbackPtr)
   }
 
   /** Hands the process log callback to the newest remaining main-thread library, or clears it after the last one. */
@@ -9086,7 +9086,7 @@ export class FFIRenderLib {
     if (this.disposed) return
     // Refuse before any release so a refused dispose leaves the library unchanged.
     if (this.clipboardServices.size > 0) {
-      throw new Error("Cannot dispose OpenTUI native library while clipboard services are active")
+      throw new Error("Cannot dispose RomaTui native library while clipboard services are active")
     }
     if (this.nativeContexts.size !== this.audioEngines.size + Number(this.editMeasureContext !== undefined)) {
       throw new NativeError("dispose", NativeStatus.ContextBusy)
@@ -9109,7 +9109,7 @@ export class FFIRenderLib {
         }
       } finally {
         try {
-          this.opentui.close()
+          this.romatui.close()
         } finally {
           this.logCallbackWrapper = null
           this.nativeSpanFeedCallbackWrapper = null
@@ -9124,7 +9124,7 @@ export class FFIRenderLib {
       return this.nativeSpanFeedCallbackWrapper
     }
 
-    const callback = this.opentui.createCallback(
+    const callback = this.romatui.createCallback(
       (streamPtr: Pointer, eventId: number, arg0: Pointer, arg1: number | bigint) => {
         const handler = this.nativeSpanFeedHandlers.get(streamPtr)
         if (handler) {
@@ -9161,7 +9161,7 @@ export class FFIRenderLib {
     try {
       const pointer = this.nativeContextPointer(context, "ot_clipboard_service_create")
       if (
-        this.opentui.symbols.ot_clipboard_service_create(
+        this.romatui.symbols.ot_clipboard_service_create(
           pointer,
           operations,
           transfers,
@@ -9191,17 +9191,17 @@ export class FFIRenderLib {
   }
 
   public clipboardServiceBeginShutdown(service: ClipboardServiceHandle): NativeClipboardShutdownStatus {
-    return this.opentui.symbols.ot_clipboard_service_begin_shutdown(this.clipboardContext(service))
+    return this.romatui.symbols.ot_clipboard_service_begin_shutdown(this.clipboardContext(service))
   }
 
   public clipboardServicePollShutdown(service: ClipboardServiceHandle): NativeClipboardShutdownStatus {
-    return this.opentui.symbols.ot_clipboard_service_poll_shutdown(this.clipboardContext(service))
+    return this.romatui.symbols.ot_clipboard_service_poll_shutdown(this.clipboardContext(service))
   }
 
   public clipboardServiceDestroy(service: ClipboardServiceHandle): NativeClipboardDestroyStatus {
     const context = this.clipboardServices.get(service)
     if (!context) return NativeClipboardDestroyStatus.InvalidHandle
-    const status = this.opentui.symbols.ot_clipboard_service_destroy(this.clipboardContext(service))
+    const status = this.romatui.symbols.ot_clipboard_service_destroy(this.clipboardContext(service))
     if (status === NativeClipboardDestroyStatus.Destroyed) {
       this.releaseContext(context)
       this.clipboardServices.delete(service)
@@ -9213,7 +9213,7 @@ export class FFIRenderLib {
   }
 
   public clipboardServiceDrain(service: ClipboardServiceHandle): number {
-    return this.opentui.symbols.ot_clipboard_service_drain(this.clipboardContext(service))
+    return this.romatui.symbols.ot_clipboard_service_drain(this.clipboardContext(service))
   }
 
   private clipboardStart(
@@ -9245,7 +9245,7 @@ export class FFIRenderLib {
     maxConversionBytes: number,
     timeoutMs: number,
   ): { status: NativeClipboardStartStatus; operation: ClipboardOperationHandle | null } {
-    return this.clipboardStart(service, this.opentui.symbols.ot_clipboard_read_operation_start, [
+    return this.clipboardStart(service, this.romatui.symbols.ot_clipboard_read_operation_start, [
       request,
       toSafeFFIU32Length(request.byteLength, "clipboard read request"),
       selection,
@@ -9262,7 +9262,7 @@ export class FFIRenderLib {
     selection: number,
     timeoutMs: number,
   ): { status: NativeClipboardStartStatus; operation: ClipboardOperationHandle | null } {
-    return this.clipboardStart(service, this.opentui.symbols.ot_clipboard_write_operation_start, [
+    return this.clipboardStart(service, this.romatui.symbols.ot_clipboard_write_operation_start, [
       textUtf8,
       toSafeFFIU32Length(textUtf8.byteLength, "clipboard write text"),
       selection,
@@ -9275,18 +9275,18 @@ export class FFIRenderLib {
     selection: number,
     timeoutMs: number,
   ): { status: NativeClipboardStartStatus; operation: ClipboardOperationHandle | null } {
-    return this.clipboardStart(service, this.opentui.symbols.ot_clipboard_clear_operation_start, [
+    return this.clipboardStart(service, this.romatui.symbols.ot_clipboard_clear_operation_start, [
       selection,
       toSafeFFIU32Length(timeoutMs, "clipboard clear timeout"),
     ])
   }
 
   public clipboardOperationPoll(operation: ClipboardOperationHandle): NativeClipboardOperationStatus {
-    return this.opentui.symbols.ot_clipboard_operation_poll(...this.clipboardOperationArgs(operation))
+    return this.romatui.symbols.ot_clipboard_operation_poll(...this.clipboardOperationArgs(operation))
   }
 
   public clipboardOperationCancel(operation: ClipboardOperationHandle): NativeClipboardCancelStatus {
-    return this.opentui.symbols.ot_clipboard_operation_cancel(...this.clipboardOperationArgs(operation))
+    return this.romatui.symbols.ot_clipboard_operation_cancel(...this.clipboardOperationArgs(operation))
   }
 
   private clipboardResultLength(
@@ -9302,7 +9302,7 @@ export class FFIRenderLib {
     status: NativeClipboardCopyStatus
     length: number
   } {
-    return this.clipboardResultLength(this.opentui.symbols.ot_clipboard_operation_result_mime_length, operation)
+    return this.clipboardResultLength(this.romatui.symbols.ot_clipboard_operation_result_mime_length, operation)
   }
 
   public clipboardOperationResultMimeCopy(
@@ -9310,7 +9310,7 @@ export class FFIRenderLib {
     output: Uint8Array,
   ): NativeClipboardCopyStatus {
     const capacity = toSafeFFIU32Length(output.byteLength, "clipboard MIME output")
-    return this.opentui.symbols.ot_clipboard_operation_result_mime_copy(
+    return this.romatui.symbols.ot_clipboard_operation_result_mime_copy(
       ...this.clipboardOperationArgs(operation),
       output,
       capacity,
@@ -9321,7 +9321,7 @@ export class FFIRenderLib {
     status: NativeClipboardCopyStatus
     length: number
   } {
-    return this.clipboardResultLength(this.opentui.symbols.ot_clipboard_operation_result_data_length, operation)
+    return this.clipboardResultLength(this.romatui.symbols.ot_clipboard_operation_result_data_length, operation)
   }
 
   public clipboardOperationResultDataCopy(
@@ -9329,7 +9329,7 @@ export class FFIRenderLib {
     output: Uint8Array,
   ): NativeClipboardCopyStatus {
     const capacity = toSafeFFIU32Length(output.byteLength, "clipboard data output")
-    return this.opentui.symbols.ot_clipboard_operation_result_data_copy(
+    return this.romatui.symbols.ot_clipboard_operation_result_data_copy(
       ...this.clipboardOperationArgs(operation),
       output,
       capacity,
@@ -9341,7 +9341,7 @@ export class FFIRenderLib {
     errorCode: number
   } {
     const output = new Uint32Array(1)
-    const status = this.opentui.symbols.ot_clipboard_operation_result_error_code(
+    const status = this.romatui.symbols.ot_clipboard_operation_result_error_code(
       ...this.clipboardOperationArgs(operation),
       output,
     )
@@ -9352,7 +9352,7 @@ export class FFIRenderLib {
     status: NativeClipboardCopyStatus
     length: number
   } {
-    return this.clipboardResultLength(this.opentui.symbols.ot_clipboard_operation_result_diagnostic_length, operation)
+    return this.clipboardResultLength(this.romatui.symbols.ot_clipboard_operation_result_diagnostic_length, operation)
   }
 
   public clipboardOperationResultDiagnosticCopy(
@@ -9360,7 +9360,7 @@ export class FFIRenderLib {
     output: Uint8Array,
   ): NativeClipboardCopyStatus {
     const capacity = toSafeFFIU32Length(output.byteLength, "clipboard diagnostic output")
-    return this.opentui.symbols.ot_clipboard_operation_result_diagnostic_copy(
+    return this.romatui.symbols.ot_clipboard_operation_result_diagnostic_copy(
       ...this.clipboardOperationArgs(operation),
       output,
       capacity,
@@ -9368,13 +9368,13 @@ export class FFIRenderLib {
   }
 
   public clipboardOperationDestroy(operation: ClipboardOperationHandle): NativeClipboardDestroyStatus {
-    const status = this.opentui.symbols.ot_clipboard_operation_destroy(...this.clipboardOperationArgs(operation))
+    const status = this.romatui.symbols.ot_clipboard_operation_destroy(...this.clipboardOperationArgs(operation))
     if (status === NativeClipboardDestroyStatus.Destroyed) this.clipboardOperations.delete(operation)
     return status
   }
 
   public getYogaHost(): YogaHost {
-    if (this.disposed) throw new Error("OpenTUI native library is disposed")
+    if (this.disposed) throw new Error("RomaTui native library is disposed")
     return (this.yogaHost ??= new YogaHost(this))
   }
 
@@ -9396,7 +9396,7 @@ export class FFIRenderLib {
           throw new YogaError(operation, YogaStatus.InvalidArgument)
         }
       }
-      const status = this.opentui.symbols[operation](...args)
+      const status = this.romatui.symbols[operation](...args)
       if (status !== YogaStatus.Ok) throw new YogaError(operation, status)
     }
     if (mutation) this.getYogaHost().runMutation(call)
@@ -9413,11 +9413,11 @@ export class FFIRenderLib {
   }
 
   public yogaConfigSetCallbacks(config: Pointer, measure: Pointer, dirtied: Pointer): boolean {
-    return Boolean(this.yogaMutation(this.opentui.symbols.yogaConfigSetCallbacks, config, measure, dirtied))
+    return Boolean(this.yogaMutation(this.romatui.symbols.yogaConfigSetCallbacks, config, measure, dirtied))
   }
 
   public yogaConfigClearCallbacks(config: Pointer, measure: Pointer): boolean {
-    return Boolean(this.yogaMutation(this.opentui.symbols.yogaConfigClearCallbacks, config, measure))
+    return Boolean(this.yogaMutation(this.romatui.symbols.yogaConfigClearCallbacks, config, measure))
   }
 
   public yogaConfigSetUseWebDefaults(config: Pointer, enabled: boolean): void {
@@ -9425,7 +9425,7 @@ export class FFIRenderLib {
   }
 
   public yogaConfigGetUseWebDefaults(config: Pointer): boolean {
-    return Boolean(this.opentui.symbols.yogaConfigGetUseWebDefaults(config))
+    return Boolean(this.romatui.symbols.yogaConfigGetUseWebDefaults(config))
   }
 
   public yogaConfigSetPointScaleFactor(config: Pointer, pointScaleFactor: number): void {
@@ -9433,7 +9433,7 @@ export class FFIRenderLib {
   }
 
   public yogaConfigGetPointScaleFactor(config: Pointer): number {
-    return this.opentui.symbols.yogaConfigGetPointScaleFactor(config)
+    return this.romatui.symbols.yogaConfigGetPointScaleFactor(config)
   }
 
   public yogaConfigSetErrata(config: Pointer, errata: number): void {
@@ -9441,7 +9441,7 @@ export class FFIRenderLib {
   }
 
   public yogaConfigGetErrata(config: Pointer): number {
-    return this.opentui.symbols.yogaConfigGetErrata(config)
+    return this.romatui.symbols.yogaConfigGetErrata(config)
   }
 
   public yogaConfigSetExperimentalFeatureEnabled(config: Pointer, feature: number, enabled: boolean): void {
@@ -9453,8 +9453,8 @@ export class FFIRenderLib {
     return this.yogaU32[0] !== 0
   }
 
-  public yogaNodeCreateForOpenTUI(): Pointer {
-    this.yogaChecked("yogaNodeCreateForOpenTUIChecked", true, this.yogaU64)
+  public yogaNodeCreateForRomaTui(): Pointer {
+    this.yogaChecked("yogaNodeCreateForRomaTuiChecked", true, this.yogaU64)
     return toPointer(this.yogaU64[0]!)
   }
 
@@ -9464,7 +9464,7 @@ export class FFIRenderLib {
   }
 
   public yogaNodeGetConfig(node: Pointer): Pointer {
-    const config = this.opentui.symbols.yogaNodeGetConfig(node)
+    const config = this.romatui.symbols.yogaNodeGetConfig(node)
     if (!config) throw new Error("Failed to get Yoga node config")
     return config
   }
@@ -9503,11 +9503,11 @@ export class FFIRenderLib {
   }
 
   public yogaNodeGetChildCount(node: Pointer): number {
-    return this.opentui.symbols.yogaNodeGetChildCount(node)
+    return this.romatui.symbols.yogaNodeGetChildCount(node)
   }
 
   public yogaNodeGetParent(node: Pointer): Pointer | null {
-    return this.opentui.symbols.yogaNodeGetParent(node) || null
+    return this.romatui.symbols.yogaNodeGetParent(node) || null
   }
 
   public yogaNodeCalculateLayout(node: Pointer, width: number, height: number, direction: number): void {
@@ -9615,7 +9615,7 @@ export class FFIRenderLib {
 
   public yogaNodeHasMeasureFunc(node: Pointer): boolean {
     // Node's FFI returns bools as 0/1 numbers; normalize so the interface stays truthful.
-    return Boolean(this.opentui.symbols.yogaNodeHasMeasureFunc(node))
+    return Boolean(this.romatui.symbols.yogaNodeHasMeasureFunc(node))
   }
 
   public yogaNodeSetDirtiedFunc(node: Pointer, enabled: boolean): void {
@@ -9627,12 +9627,12 @@ export class FFIRenderLib {
   }
 
   public yogaStoreMeasureResult(config: Pointer, width: number, height: number): void {
-    this.opentui.symbols.yogaStoreMeasureResult(config, width, height)
+    this.romatui.symbols.yogaStoreMeasureResult(config, width, height)
   }
 
   public createYogaMeasureCallback(callback: NativeYogaMeasureCallback): FFICallbackInstance {
     const host = this.getYogaHost()
-    return this.opentui.createCallback(
+    return this.romatui.createCallback(
       (...args: Parameters<NativeYogaMeasureCallback>) => {
         host.invokeCallback(() => callback(...args))
       },
@@ -9645,7 +9645,7 @@ export class FFIRenderLib {
 
   public createYogaDirtiedCallback(callback: NativeYogaDirtiedCallback): FFICallbackInstance {
     const host = this.getYogaHost()
-    return this.opentui.createCallback(
+    return this.romatui.createCallback(
       (node: Pointer | null) => {
         host.invokeCallback(() => callback(node))
       },
@@ -9658,13 +9658,13 @@ export class FFIRenderLib {
 
   /** Always 0: native resources no longer allocate from a process arena. */
   public getArenaAllocatedBytes(): number {
-    const result = this.opentui.symbols.getArenaAllocatedBytes()
+    const result = this.romatui.symbols.getArenaAllocatedBytes()
     return toSafeByteCount(result, "Arena allocated bytes")
   }
 
   public getBuildOptions(): BuildOptions {
     const optionsBuffer = new ArrayBuffer(BuildOptionsStruct.size)
-    this.opentui.symbols.getBuildOptions(optionsBuffer)
+    this.romatui.symbols.getBuildOptions(optionsBuffer)
     const options = BuildOptionsStruct.unpack(optionsBuffer)
 
     return {
@@ -9677,7 +9677,7 @@ export class FFIRenderLib {
    * resources such as text, buffers, scenes, images, and audio engines are not counted. */
   public getAllocatorStats(): AllocatorStats {
     const statsBuffer = new ArrayBuffer(AllocatorStatsStruct.size)
-    this.opentui.symbols.getAllocatorStats(statsBuffer)
+    this.romatui.symbols.getAllocatorStats(statsBuffer)
     const stats = AllocatorStatsStruct.unpack(statsBuffer)
 
     return {
@@ -9705,7 +9705,7 @@ export class FFIRenderLib {
     if (!context) return null
     try {
       const pointer = this.nativeContextPointer(context, "createAudioEngine")
-      if (this.opentui.symbols.createAudioEngine(pointer, optionsBuffer) !== 0) {
+      if (this.romatui.symbols.createAudioEngine(pointer, optionsBuffer) !== 0) {
         this.releaseContext(context)
         return null
       }
@@ -9730,61 +9730,61 @@ export class FFIRenderLib {
   }
 
   public audioRefreshPlaybackDevices(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioRefreshPlaybackDevices(this.audioContext(engine))
+    return this.romatui.symbols.audioRefreshPlaybackDevices(this.audioContext(engine))
   }
 
   public audioGetPlaybackDeviceCount(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioGetPlaybackDeviceCount(this.audioContext(engine))
+    return this.romatui.symbols.audioGetPlaybackDeviceCount(this.audioContext(engine))
   }
 
   public audioGetPlaybackDeviceName(engine: AudioEngineHandle, index: number): string {
     const outBuffer = new Uint8Array(512)
     const bytesWritten = toNumber(
-      this.opentui.symbols.audioGetPlaybackDeviceName(this.audioContext(engine), index, outBuffer, outBuffer.length),
+      this.romatui.symbols.audioGetPlaybackDeviceName(this.audioContext(engine), index, outBuffer, outBuffer.length),
     )
     const safeBytesWritten = Math.max(0, Math.min(outBuffer.length, bytesWritten))
     return this.decoder.decode(outBuffer.subarray(0, safeBytesWritten))
   }
 
   public audioIsPlaybackDeviceDefault(engine: AudioEngineHandle, index: number): boolean {
-    return this.opentui.symbols.audioIsPlaybackDeviceDefault(this.audioContext(engine), index)
+    return this.romatui.symbols.audioIsPlaybackDeviceDefault(this.audioContext(engine), index)
   }
 
   public audioSelectPlaybackDevice(engine: AudioEngineHandle, index: number): number {
-    return this.opentui.symbols.audioSelectPlaybackDevice(this.audioContext(engine), index)
+    return this.romatui.symbols.audioSelectPlaybackDevice(this.audioContext(engine), index)
   }
 
   public audioClearPlaybackDeviceSelection(engine: AudioEngineHandle): void {
-    this.opentui.symbols.audioClearPlaybackDeviceSelection(this.audioContext(engine))
+    this.romatui.symbols.audioClearPlaybackDeviceSelection(this.audioContext(engine))
   }
 
   public audioRefreshCaptureDevices(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioRefreshCaptureDevices(this.audioContext(engine))
+    return this.romatui.symbols.audioRefreshCaptureDevices(this.audioContext(engine))
   }
 
   public audioGetCaptureDeviceCount(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioGetCaptureDeviceCount(this.audioContext(engine))
+    return this.romatui.symbols.audioGetCaptureDeviceCount(this.audioContext(engine))
   }
 
   public audioGetCaptureDeviceName(engine: AudioEngineHandle, index: number): string {
     const outBuffer = new Uint8Array(512)
     const bytesWritten = toNumber(
-      this.opentui.symbols.audioGetCaptureDeviceName(this.audioContext(engine), index, outBuffer, outBuffer.length),
+      this.romatui.symbols.audioGetCaptureDeviceName(this.audioContext(engine), index, outBuffer, outBuffer.length),
     )
     const safeBytesWritten = Math.max(0, Math.min(outBuffer.length, bytesWritten))
     return this.decoder.decode(outBuffer.subarray(0, safeBytesWritten))
   }
 
   public audioIsCaptureDeviceDefault(engine: AudioEngineHandle, index: number): boolean {
-    return Boolean(this.opentui.symbols.audioIsCaptureDeviceDefault(this.audioContext(engine), index))
+    return Boolean(this.romatui.symbols.audioIsCaptureDeviceDefault(this.audioContext(engine), index))
   }
 
   public audioSelectCaptureDevice(engine: AudioEngineHandle, index: number): number {
-    return this.opentui.symbols.audioSelectCaptureDevice(this.audioContext(engine), index)
+    return this.romatui.symbols.audioSelectCaptureDevice(this.audioContext(engine), index)
   }
 
   public audioClearCaptureDeviceSelection(engine: AudioEngineHandle): void {
-    this.opentui.symbols.audioClearCaptureDeviceSelection(this.audioContext(engine))
+    this.romatui.symbols.audioClearCaptureDeviceSelection(this.audioContext(engine))
   }
 
   public audioStartCapture(
@@ -9805,15 +9805,15 @@ export class FFIRenderLib {
     } catch {
       return -1
     }
-    return this.opentui.symbols.audioStartCapture(this.audioContext(engine), optionsBuffer, channels, capacityFrames)
+    return this.romatui.symbols.audioStartCapture(this.audioContext(engine), optionsBuffer, channels, capacityFrames)
   }
 
   public audioStopCapture(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioStopCapture(this.audioContext(engine))
+    return this.romatui.symbols.audioStopCapture(this.audioContext(engine))
   }
 
   public audioIsCaptureRunning(engine: AudioEngineHandle): boolean {
-    return Boolean(this.opentui.symbols.audioIsCaptureRunning(this.audioContext(engine)))
+    return Boolean(this.romatui.symbols.audioIsCaptureRunning(this.audioContext(engine)))
   }
 
   public audioReadCapture(
@@ -9823,7 +9823,7 @@ export class FFIRenderLib {
   ): { status: number; framesRead: number } {
     const outFramesReadBuffer = new ArrayBuffer(4)
     const sampleCapacity = toSafeFFIU32Length(outBuffer.length, "Audio capture output sample capacity")
-    const status = this.opentui.symbols.audioReadCapture(
+    const status = this.romatui.symbols.audioReadCapture(
       this.audioContext(engine),
       outBuffer,
       sampleCapacity,
@@ -9836,7 +9836,7 @@ export class FFIRenderLib {
 
   public audioGetCaptureStats(engine: AudioEngineHandle): { status: number; stats: NativeAudioCaptureStats | null } {
     const statsBuffer = new ArrayBuffer(AudioCaptureStatsStruct.size)
-    const status = this.opentui.symbols.audioGetCaptureStats(this.audioContext(engine), statsBuffer)
+    const status = this.romatui.symbols.audioGetCaptureStats(this.audioContext(engine), statsBuffer)
     if (status !== 0) return { status, stats: null }
     const stats = AudioCaptureStatsStruct.unpack(statsBuffer)
     return {
@@ -9860,15 +9860,15 @@ export class FFIRenderLib {
     } catch {
       return -1
     }
-    return this.opentui.symbols.audioStart(this.audioContext(engine), optionsBuffer)
+    return this.romatui.symbols.audioStart(this.audioContext(engine), optionsBuffer)
   }
 
   public audioStartMixer(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioStartMixer(this.audioContext(engine))
+    return this.romatui.symbols.audioStartMixer(this.audioContext(engine))
   }
 
   public audioStop(engine: AudioEngineHandle): number {
-    return this.opentui.symbols.audioStop(this.audioContext(engine))
+    return this.romatui.symbols.audioStop(this.audioContext(engine))
   }
 
   public audioCreateStream(
@@ -9885,40 +9885,40 @@ export class FFIRenderLib {
     }
     const optionsBuffer = new Uint8Array(AudioStreamCreateOptionsStruct.pack(options))
     const outBuffer = new Uint32Array(1)
-    const status = this.opentui.symbols.audioCreateStream(this.audioContext(engine), optionsBuffer, outBuffer)
+    const status = this.romatui.symbols.audioCreateStream(this.audioContext(engine), optionsBuffer, outBuffer)
     if (status !== 0) return { status, streamId: null }
     return { status, streamId: outBuffer[0] ?? null }
   }
 
   public audioWriteStream(engine: AudioEngineHandle, streamId: number, data: Uint8Array): number {
     const dataLength = toSafeFFIU32Length(data.byteLength, "Audio stream data length")
-    return this.opentui.symbols.audioWriteStream(this.audioContext(engine), streamId, data, dataLength)
+    return this.romatui.symbols.audioWriteStream(this.audioContext(engine), streamId, data, dataLength)
   }
 
   public audioEndStream(engine: AudioEngineHandle, streamId: number): number {
-    return this.opentui.symbols.audioEndStream(this.audioContext(engine), streamId)
+    return this.romatui.symbols.audioEndStream(this.audioContext(engine), streamId)
   }
 
   public audioRestartStream(engine: AudioEngineHandle, streamId: number): number {
-    return this.opentui.symbols.audioRestartStream(this.audioContext(engine), streamId)
+    return this.romatui.symbols.audioRestartStream(this.audioContext(engine), streamId)
   }
 
   public audioSetStreamVolume(engine: AudioEngineHandle, streamId: number, volume: number): number {
-    return this.opentui.symbols.audioSetStreamVolume(this.audioContext(engine), streamId, volume)
+    return this.romatui.symbols.audioSetStreamVolume(this.audioContext(engine), streamId, volume)
   }
 
   public audioSetStreamPan(engine: AudioEngineHandle, streamId: number, pan: number): number {
-    return this.opentui.symbols.audioSetStreamPan(this.audioContext(engine), streamId, pan)
+    return this.romatui.symbols.audioSetStreamPan(this.audioContext(engine), streamId, pan)
   }
 
   public audioSetStreamGroup(engine: AudioEngineHandle, streamId: number, groupId: number): number {
     if (!isFFIU32(groupId)) return -1
-    return this.opentui.symbols.audioSetStreamGroup(this.audioContext(engine), streamId, groupId)
+    return this.romatui.symbols.audioSetStreamGroup(this.audioContext(engine), streamId, groupId)
   }
 
   public audioGetStreamStats(engine: AudioEngineHandle, streamId: number): NativeAudioStreamStats | null {
     const storage = this.ffiStructStorage.audioStreamStats
-    const status = this.opentui.symbols.audioGetStreamStats(this.audioContext(engine), streamId, storage.ffiView)
+    const status = this.romatui.symbols.audioGetStreamStats(this.audioContext(engine), streamId, storage.ffiView)
     if (status !== 0) return null
     const stats = AudioStreamStatsStruct.unpackInto(storage.view, storage.result) as NativeAudioStreamStats
     return { ...stats }
@@ -9930,7 +9930,7 @@ export class FFIRenderLib {
     reason: NativeAudioStreamCloseReason,
   ): { status: number; stats: NativeAudioStreamStats | null } {
     const storage = this.ffiStructStorage.audioStreamStats
-    const status = this.opentui.symbols.audioCloseStream(this.audioContext(engine), streamId, reason, storage.ffiView)
+    const status = this.romatui.symbols.audioCloseStream(this.audioContext(engine), streamId, reason, storage.ffiView)
     if (status !== 0) return { status, stats: null }
     const stats = AudioStreamStatsStruct.unpackInto(storage.view, storage.result) as NativeAudioStreamStats
     return { status, stats: { ...stats } }
@@ -9939,7 +9939,7 @@ export class FFIRenderLib {
   public audioLoad(engine: AudioEngineHandle, data: Uint8Array): { status: number; soundId: number | null } {
     const outBuffer = new ArrayBuffer(4)
     const dataLength = toSafeFFIU32Length(data.byteLength, "Audio data length")
-    const status = this.opentui.symbols.audioLoad(this.audioContext(engine), data, dataLength, outBuffer)
+    const status = this.romatui.symbols.audioLoad(this.audioContext(engine), data, dataLength, outBuffer)
     if (status !== 0) {
       return { status, soundId: null }
     }
@@ -9948,7 +9948,7 @@ export class FFIRenderLib {
   }
 
   public audioUnload(engine: AudioEngineHandle, soundId: number): number {
-    return this.opentui.symbols.audioUnload(this.audioContext(engine), soundId)
+    return this.romatui.symbols.audioUnload(this.audioContext(engine), soundId)
   }
 
   public audioPlay(
@@ -9959,7 +9959,7 @@ export class FFIRenderLib {
     if (options?.groupId !== undefined && !isFFIU32(options.groupId)) return { status: -1, voiceId: null }
     const outBuffer = new ArrayBuffer(4)
     const optionsBuffer = options ? AudioVoiceOptionsStruct.pack(options) : null
-    const status = this.opentui.symbols.audioPlay(this.audioContext(engine), soundId, optionsBuffer, outBuffer)
+    const status = this.romatui.symbols.audioPlay(this.audioContext(engine), soundId, optionsBuffer, outBuffer)
     if (status !== 0) {
       return { status, voiceId: null }
     }
@@ -9968,19 +9968,19 @@ export class FFIRenderLib {
   }
 
   public audioStopVoice(engine: AudioEngineHandle, voiceId: number): number {
-    return this.opentui.symbols.audioStopVoice(this.audioContext(engine), voiceId)
+    return this.romatui.symbols.audioStopVoice(this.audioContext(engine), voiceId)
   }
 
   public audioSetVoiceGroup(engine: AudioEngineHandle, voiceId: number, groupId: number): number {
     if (!isFFIU32(groupId)) return -1
-    return this.opentui.symbols.audioSetVoiceGroup(this.audioContext(engine), voiceId, groupId)
+    return this.romatui.symbols.audioSetVoiceGroup(this.audioContext(engine), voiceId, groupId)
   }
 
   public audioCreateGroup(engine: AudioEngineHandle, name: string): { status: number; groupId: number | null } {
     const outBuffer = new ArrayBuffer(4)
     const nameBytes = this.encoder.encode(name)
     const nameLength = toSafeFFIU32Length(nameBytes.byteLength, "Audio group name length")
-    const status = this.opentui.symbols.audioCreateGroup(this.audioContext(engine), nameBytes, nameLength, outBuffer)
+    const status = this.romatui.symbols.audioCreateGroup(this.audioContext(engine), nameBytes, nameLength, outBuffer)
     if (status !== 0) {
       return { status, groupId: null }
     }
@@ -9989,11 +9989,11 @@ export class FFIRenderLib {
   }
 
   public audioSetGroupVolume(engine: AudioEngineHandle, groupId: number, volume: number): number {
-    return this.opentui.symbols.audioSetGroupVolume(this.audioContext(engine), groupId, volume)
+    return this.romatui.symbols.audioSetGroupVolume(this.audioContext(engine), groupId, volume)
   }
 
   public audioSetMasterVolume(engine: AudioEngineHandle, volume: number): number {
-    return this.opentui.symbols.audioSetMasterVolume(this.audioContext(engine), volume)
+    return this.romatui.symbols.audioSetMasterVolume(this.audioContext(engine), volume)
   }
 
   public audioMixToBuffer(
@@ -10002,11 +10002,11 @@ export class FFIRenderLib {
     frameCount: number,
     channels: number,
   ): number {
-    return this.opentui.symbols.audioMixToBuffer(this.audioContext(engine), outBuffer, frameCount, channels)
+    return this.romatui.symbols.audioMixToBuffer(this.audioContext(engine), outBuffer, frameCount, channels)
   }
 
   public audioEnableTap(engine: AudioEngineHandle, enabled: boolean, capacityFrames: number): number {
-    return this.opentui.symbols.audioEnableTap(this.audioContext(engine), ffiBool(enabled), capacityFrames)
+    return this.romatui.symbols.audioEnableTap(this.audioContext(engine), ffiBool(enabled), capacityFrames)
   }
 
   public audioReadTap(
@@ -10016,7 +10016,7 @@ export class FFIRenderLib {
     channels: number,
   ): { status: number; framesRead: number } {
     const outFramesReadBuffer = new ArrayBuffer(4)
-    const status = this.opentui.symbols.audioReadTap(
+    const status = this.romatui.symbols.audioReadTap(
       this.audioContext(engine),
       outBuffer,
       frameCount,
@@ -10032,7 +10032,7 @@ export class FFIRenderLib {
 
   public audioGetStats(engine: AudioEngineHandle): AudioStats | null {
     const statsBuffer = new ArrayBuffer(AudioStatsStruct.size)
-    const status = this.opentui.symbols.audioGetStats(this.audioContext(engine), statsBuffer)
+    const status = this.romatui.symbols.audioGetStats(this.audioContext(engine), statsBuffer)
     if (status !== 0) {
       return null
     }
@@ -10050,17 +10050,17 @@ export class FFIRenderLib {
   public registerNativeSpanFeedStream(stream: Pointer, handler: NativeSpanFeedEventHandler): void {
     const callback = this.ensureNativeSpanFeedCallback()
     this.nativeSpanFeedHandlers.set(stream, handler)
-    this.opentui.symbols.streamSetCallback(stream, callback.ptr)
+    this.romatui.symbols.streamSetCallback(stream, callback.ptr)
   }
 
   public unregisterNativeSpanFeedStream(stream: Pointer): void {
-    this.opentui.symbols.streamSetCallback(stream, null)
+    this.romatui.symbols.streamSetCallback(stream, null)
     this.nativeSpanFeedHandlers.delete(stream)
   }
 
   public createNativeSpanFeed(options?: NativeSpanFeedOptions | null): Pointer {
     const optionsBuffer = options == null ? null : NativeSpanFeedOptionsStruct.pack(options)
-    const streamPtr = this.opentui.symbols.createNativeSpanFeed(optionsBuffer)
+    const streamPtr = this.romatui.symbols.createNativeSpanFeed(optionsBuffer)
     if (!streamPtr) {
       throw new Error("Failed to create stream")
     }
@@ -10068,43 +10068,43 @@ export class FFIRenderLib {
   }
 
   public attachNativeSpanFeed(stream: Pointer): number {
-    return this.opentui.symbols.attachNativeSpanFeed(stream)
+    return this.romatui.symbols.attachNativeSpanFeed(stream)
   }
 
   public destroyNativeSpanFeed(stream: Pointer): number {
-    const status = this.opentui.symbols.destroyNativeSpanFeed(stream)
+    const status = this.romatui.symbols.destroyNativeSpanFeed(stream)
     if (status === 0) this.nativeSpanFeedHandlers.delete(stream)
     return status
   }
 
   public streamWrite(stream: Pointer, data: Uint8Array | string): number {
     const bytes = typeof data === "string" ? this.encoder.encode(data) : data
-    return this.opentui.symbols.streamWrite(stream, viewOrNull(bytes), bytes.byteLength)
+    return this.romatui.symbols.streamWrite(stream, viewOrNull(bytes), bytes.byteLength)
   }
 
   public streamCommit(stream: Pointer): number {
-    return this.opentui.symbols.streamCommit(stream)
+    return this.romatui.symbols.streamCommit(stream)
   }
 
   public streamDrainSpans(stream: Pointer, outBuffer: Uint8Array, maxSpans: number): number {
     if (!Number.isInteger(maxSpans) || maxSpans < 0 || maxSpans > outBuffer.byteLength / SpanInfoStruct.size) {
       throw new RangeError("Span drain buffer is too small")
     }
-    const count = this.opentui.symbols.streamDrainSpans(stream, outBuffer, maxSpans)
+    const count = this.romatui.symbols.streamDrainSpans(stream, outBuffer, maxSpans)
     return toNumber(count)
   }
 
   public streamReleaseSpan(stream: Pointer, slotIndex: number, releaseId: bigint): number {
-    return this.opentui.symbols.streamReleaseSpan(stream, slotIndex, releaseId)
+    return this.romatui.symbols.streamReleaseSpan(stream, slotIndex, releaseId)
   }
 
   public streamClose(stream: Pointer): number {
-    return this.opentui.symbols.streamClose(stream)
+    return this.romatui.symbols.streamClose(stream)
   }
 
   public streamGetStats(stream: Pointer): NativeSpanFeedStats | null {
     const statsBuffer = new ArrayBuffer(NativeSpanFeedStatsStruct.size)
-    const status = this.opentui.symbols.streamGetStats(stream, statsBuffer)
+    const status = this.romatui.symbols.streamGetStats(stream, statsBuffer)
     if (status !== 0) {
       return null
     }
@@ -10121,7 +10121,7 @@ export class FFIRenderLib {
 
   public streamReserve(stream: Pointer, minLen: number): { status: number; info: ReserveInfo | null } {
     const reserveBuffer = new ArrayBuffer(ReserveInfoStruct.size)
-    const status = this.opentui.symbols.streamReserve(stream, minLen, reserveBuffer)
+    const status = this.romatui.symbols.streamReserve(stream, minLen, reserveBuffer)
     if (status !== 0) {
       return { status, info: null }
     }
@@ -10129,7 +10129,7 @@ export class FFIRenderLib {
   }
 
   public streamCommitReserved(stream: Pointer, length: number): number {
-    return this.opentui.symbols.streamCommitReserved(stream, length)
+    return this.romatui.symbols.streamCommitReserved(stream, length)
   }
 
   private imageStatus(operation: string, status: number): number {
@@ -10184,7 +10184,7 @@ export class FFIRenderLib {
     const bytes = sessionBytes(data, "Image data byte length")
     const length = BigInt(bytes.byteLength)
     return this.imageInfoOutput(context, "ot_image_inspect", (pointer, output) =>
-      this.opentui.symbols.ot_image_inspect(pointer, bytes, length, output),
+      this.romatui.symbols.ot_image_inspect(pointer, bytes, length, output),
     )
   }
 
@@ -10192,7 +10192,7 @@ export class FFIRenderLib {
     const bytes = sessionBytes(data, "Image data byte length")
     const length = BigInt(bytes.byteLength)
     return this.imageOutput(context, "ot_image_decode", (pointer, output) =>
-      this.opentui.symbols.ot_image_decode(pointer, bytes, length, output),
+      this.romatui.symbols.ot_image_decode(pointer, bytes, length, output),
     )
   }
 
@@ -10223,7 +10223,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(format, "Image pixel format")
     toSafeFFIU32Length(alpha, "Image alpha")
     return this.imageOutput(context, "ot_image_create_pixels", (pointer, output) =>
-      this.opentui.symbols.ot_image_create_pixels(pointer, bytes, length, width, height, stride, format, alpha, output),
+      this.romatui.symbols.ot_image_create_pixels(pointer, bytes, length, width, height, stride, format, alpha, output),
     )
   }
 
@@ -10242,7 +10242,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(format, "Image pixel format")
     toSafeFFIU32Length(alpha, "Image alpha")
     return this.imageCall(context, "ot_image_update_pixels", (pointer) =>
-      this.opentui.symbols.ot_image_update_pixels(pointer, handle, bytes, length, stride, format, alpha),
+      this.romatui.symbols.ot_image_update_pixels(pointer, handle, bytes, length, stride, format, alpha),
     )
   }
 
@@ -10254,23 +10254,23 @@ export class FFIRenderLib {
     const context = image.context
     const handle = encodeContextHandle(context, image)
     return this.imageOutput(context, "ot_image_retain", (pointer, output) =>
-      this.opentui.symbols.ot_image_retain(pointer, handle, output),
+      this.romatui.symbols.ot_image_retain(pointer, handle, output),
     )
   }
 
   public imageRetainIccCache(): void {
-    this.opentui.symbols.imageRetainIccCache()
+    this.romatui.symbols.imageRetainIccCache()
   }
 
   public imageReleaseIccCache(): void {
-    this.opentui.symbols.imageReleaseIccCache()
+    this.romatui.symbols.imageReleaseIccCache()
   }
 
   public imageGetInfo(image: ImageHandle): { status: number; info: NativeImageInfo } {
     const context = image.context
     const handle = encodeContextHandle(context, image)
     return this.imageInfoOutput(context, "ot_image_get_info", (pointer, output) =>
-      this.opentui.symbols.ot_image_get_info(pointer, handle, output),
+      this.romatui.symbols.ot_image_get_info(pointer, handle, output),
     )
   }
 
@@ -10285,7 +10285,7 @@ export class FFIRenderLib {
     const capacity = BigInt(bytes.byteLength)
     const count = new BigUint64Array(1)
     const status = this.imageCall(context, "ot_image_copy_png", (pointer) =>
-      this.opentui.symbols.ot_image_copy_png(pointer, handle, bytes, capacity, count),
+      this.romatui.symbols.ot_image_copy_png(pointer, handle, bytes, capacity, count),
     )
     return { status, byteCount: Number(count[0]) }
   }
@@ -10301,7 +10301,7 @@ export class FFIRenderLib {
     const layout = nativeLayouts.ot_image_pixels
     const output = new BigUint64Array(layout.size / 8)
     const status = this.imageCall(context, "ot_image_take_pixels", (pointer) =>
-      this.opentui.symbols.ot_image_take_pixels(pointer, handle, output),
+      this.romatui.symbols.ot_image_take_pixels(pointer, handle, output),
     )
     if (status !== 0) return { status, lease: null, pointer: null, byteCount: 0 }
     try {
@@ -10312,7 +10312,7 @@ export class FFIRenderLib {
         byteCount: Number(output[layout.fields.byte_count.offset / 8]),
       }
     } catch (error) {
-      this.opentui.symbols.ot_image_pixels_release(
+      this.romatui.symbols.ot_image_pixels_release(
         this.nativeContextPointer(context, "ot_image_pixels_release"),
         output,
       )
@@ -10325,7 +10325,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, lease)
     this.getYogaHost().runMutation(() => {
       const pointer = this.nativeContextPointer(context, "ot_image_pixels_release")
-      nativeResult("ot_image_pixels_release", this.opentui.symbols.ot_image_pixels_release(pointer, handle))
+      nativeResult("ot_image_pixels_release", this.romatui.symbols.ot_image_pixels_release(pointer, handle))
     })
   }
 
@@ -10333,7 +10333,7 @@ export class FFIRenderLib {
     const sourceContext = image.context
     const handle = encodeContextHandle(sourceContext, image)
     return this.imageOutput(context ?? sourceContext, "ot_image_clone", (pointer, output) =>
-      this.opentui.symbols.ot_image_clone(
+      this.romatui.symbols.ot_image_clone(
         pointer,
         this.nativeContextPointer(sourceContext, "ot_image_clone"),
         handle,
@@ -10350,7 +10350,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(stride, "Image stride")
     const format = toFFIBool(bgra, "Image BGRA")
     return this.imageCall(context, "ot_image_copy_pixels", (pointer) =>
-      this.opentui.symbols.ot_image_copy_pixels(pointer, handle, bytes, length, stride, format),
+      this.romatui.symbols.ot_image_copy_pixels(pointer, handle, bytes, length, stride, format),
     )
   }
 
@@ -10366,7 +10366,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(height, "Image height")
     toSafeFFIU32Length(filter, "Image resize filter")
     return this.imageOutput(context, "ot_image_resize", (pointer, output) =>
-      this.opentui.symbols.ot_image_resize(pointer, handle, width, height, filter, output),
+      this.romatui.symbols.ot_image_resize(pointer, handle, width, height, filter, output),
     )
   }
 
@@ -10384,7 +10384,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(width, "Image width")
     toSafeFFIU32Length(height, "Image height")
     return this.imageOutput(context, "ot_image_extract", (pointer, output) =>
-      this.opentui.symbols.ot_image_extract(pointer, handle, left, top, width, height, output),
+      this.romatui.symbols.ot_image_extract(pointer, handle, left, top, width, height, output),
     )
   }
 
@@ -10406,7 +10406,7 @@ export class FFIRenderLib {
     toSafeFFIU32Length(bottom, "Image bottom")
     toSafeFFIU32Length(left, "Image left")
     return this.imageOutput(context, "ot_image_extend", (pointer, output) =>
-      this.opentui.symbols.ot_image_extend(pointer, handle, top, right, bottom, left, bytes, output),
+      this.romatui.symbols.ot_image_extend(pointer, handle, top, right, bottom, left, bytes, output),
     )
   }
 
@@ -10415,7 +10415,7 @@ export class FFIRenderLib {
     const handle = encodeContextHandle(context, image)
     toSafeFFIU32Length(operation, "Image transform")
     return this.imageOutput(context, "ot_image_transform", (pointer, output) =>
-      this.opentui.symbols.ot_image_transform(pointer, handle, operation, output),
+      this.romatui.symbols.ot_image_transform(pointer, handle, operation, output),
     )
   }
 
@@ -10435,44 +10435,44 @@ export class FFIRenderLib {
     toSafeFFIU32Length(blend, "Image blend mode")
     if (!isFFIU32(opacity) || opacity > 255) throw new RangeError("Image opacity must be an integer from 0 to 255")
     return this.imageOutput(context, "ot_image_composite", (pointer, output) =>
-      this.opentui.symbols.ot_image_composite(pointer, baseHandle, overlayHandle, left, top, blend, opacity, output),
+      this.romatui.symbols.ot_image_composite(pointer, baseHandle, overlayHandle, left, top, blend, opacity, output),
     )
   }
 }
 
-let opentuiLibPath: string | undefined
-let opentuiLib: RenderLib | undefined
+let romatuiLibPath: string | undefined
+let romatuiLib: RenderLib | undefined
 let renderLibResolved = false
 
 export function setRenderLibPath(libPath: string) {
-  if (opentuiLibPath !== libPath) {
+  if (romatuiLibPath !== libPath) {
     if (renderLibResolved) {
       throw new Error("setRenderLibPath() must be called before resolveRenderLib()")
     }
-    if (opentuiLib instanceof FFIRenderLib) {
-      opentuiLib.dispose()
+    if (romatuiLib instanceof FFIRenderLib) {
+      romatuiLib.dispose()
     }
-    opentuiLibPath = libPath
-    opentuiLib = undefined
+    romatuiLibPath = libPath
+    romatuiLib = undefined
   }
 }
 
 export function resolveRenderLib(): RenderLib {
-  if (!opentuiLib) {
+  if (!romatuiLib) {
     try {
-      opentuiLib = new FFIRenderLib(opentuiLibPath)
+      romatuiLib = new FFIRenderLib(romatuiLibPath)
     } catch (error) {
-      const source = opentuiLibPath ? "" : targetLibSource
+      const source = romatuiLibPath ? "" : targetLibSource
       throw new Error(
-        `Failed to initialize OpenTUI render library${source}: ${error instanceof Error ? error.message : "Unknown error"}`,
+        `Failed to initialize RomaTui render library${source}: ${error instanceof Error ? error.message : "Unknown error"}`,
       )
     }
   }
   renderLibResolved = true
-  return opentuiLib
+  return romatuiLib
 }
 
 // Try eager loading
 try {
-  opentuiLib = new FFIRenderLib(opentuiLibPath)
+  romatuiLib = new FFIRenderLib(romatuiLibPath)
 } catch (error) {}

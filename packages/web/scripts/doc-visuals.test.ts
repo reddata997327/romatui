@@ -1,5 +1,5 @@
 import { readFile, readdir } from "node:fs/promises"
-import { LineNumberRenderable, RGBA, rgbToHex } from "@opentui/core"
+import { LineNumberRenderable, RGBA, rgbToHex } from "@romatui/core"
 import { expect, test } from "bun:test"
 import visuals from "../src/data/doc-visuals.json"
 import { renderDocVisual } from "./doc-visuals/shared"

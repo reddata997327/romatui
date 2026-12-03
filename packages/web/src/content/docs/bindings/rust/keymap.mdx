@@ -1,14 +1,14 @@
 ---
 title: Rust keymap
-description: Layered key bindings, named commands, and key sequences in Rust with opentui::keymap
+description: Layered key bindings, named commands, and key sequences in Rust with romatui::keymap
 ---
 
 # Rust keymap
 
-`opentui::keymap` gives an app layered key bindings and named commands.
+`romatui::keymap` gives an app layered key bindings and named commands.
 Use it when per-widget bindings are not enough: for multi-key sequences such as `gg`, a leader key, modes such as Vim's normal and insert modes, or a command palette that lists every command with its keys.
 
-It is the Rust version of [`@opentui/keymap`](/docs/keymap/overview), and binding strings mean the same thing in both.
+It is the Rust version of [`@romatui/keymap`](/docs/keymap/overview), and binding strings mean the same thing in both.
 It is plain Rust and owns no event loop.
 Your app passes it key events and focus changes, and it tells you whether it consumed each key.
 
@@ -20,8 +20,8 @@ That one maps keys to a single widget's actions; see [Widget key bindings](/docs
 This example registers a layer with a `file.save` command bound to Ctrl+S, presses Ctrl+S, and then removes the layer:
 
 ```rust
-use opentui::input::{KeyCode, KeyEvent, Modifiers};
-use opentui::keymap::{Binding, Command, Keymap, Layer};
+use romatui::input::{KeyCode, KeyEvent, Modifiers};
+use romatui::keymap::{Binding, Command, Keymap, Layer};
 use std::cell::Cell;
 use std::rc::Rc;
 
@@ -82,7 +82,7 @@ The keymap knows nothing about your widgets. The app tells it two things:
 - **Keys:** call `keymap.handle_key(&key)` from a key handler. The returned `KeyResult` says whether the keymap consumed the key.
 - **Focus:** call `keymap.set_focus(path)` when focus moves. The path is the focused target followed by its ancestors. A focus change clears any half-typed key sequence.
 
-`Stroke::from_event` converts an `opentui::input::KeyEvent` to the keymap's key names.
+`Stroke::from_event` converts an `romatui::input::KeyEvent` to the keymap's key names.
 For example, Enter is `return`, Shift with a letter is `shift` plus the lower-case letter, and Alt or Meta is `meta`.
 
 ## How a key is resolved
@@ -150,7 +150,7 @@ The `addons` module has ready-made behavior:
 - `managed_textarea_layer`: the `input.*` commands with the default textarea bindings, with your overrides first. The commands call back with an `EditorAction`.
 - `timed_leader`: a leader key whose sequence clears when no key follows in time. The keymap has no clock, so your app runs the timer: in an `on_pending_sequence` listener, while `armed()` returns a generation, start a timer for `timeout()` and pass the generation to `expire` when it fires. `set_timeout` changes the timeout.
 
-## Differences from `@opentui/keymap`
+## Differences from `@romatui/keymap`
 
 If you know the TypeScript package, these parts have no Rust version:
 

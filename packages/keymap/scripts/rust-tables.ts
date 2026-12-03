@@ -1,18 +1,18 @@
-// Writes the Rust crate's copies of the tables that Core and @opentui/keymap own. With --check, fails instead when the
+// Writes the Rust crate's copies of the tables that Core and @romatui/keymap own. With --check, fails instead when the
 // checked-in file differs.
 import { readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import process from "node:process"
-import { basenameToFiletype, defaultTextareaKeyBindings, extensionToFiletype } from "@opentui/core"
+import { basenameToFiletype, defaultTextareaKeyBindings, extensionToFiletype } from "@romatui/core"
 import { kittyKeyMap } from "../../core/src/lib/kitty-keys.js"
 import {
   editBufferCommandDescriptions,
   editBufferCommandNames,
   keyBindingToString,
-} from "../src/addons/opentui/edit-buffer-bindings.js"
+} from "../src/addons/romatui/edit-buffer-bindings.js"
 import { modifierKeyNames, namedSingleStrokeKeys } from "../src/addons/universal/default-parser.js"
 
-const outputPath = resolve(import.meta.dirname, "../../rust/crates/opentui/src/generated.rs")
+const outputPath = resolve(import.meta.dirname, "../../rust/crates/romatui/src/generated.rs")
 
 const string = (value: string) => JSON.stringify(value)
 const action = (name: string) =>
@@ -48,11 +48,11 @@ const filetypes = (doc: string, names: string, map: Map<string, string>) => {
 function generateRustTables(): string {
   const bindings = defaultTextareaKeyBindings.map((binding) => [keyBindingToString(binding), action(binding.action)])
   return [
-    "// @generated from Core's and @opentui/keymap's tables by packages/keymap/scripts/rust-tables.ts. Do not edit.",
+    "// @generated from Core's and @romatui/keymap's tables by packages/keymap/scripts/rust-tables.ts. Do not edit.",
     "// Regenerate with `bun scripts/rust-tables.ts` in packages/keymap.\n",
     "use crate::widget::EditorAction;\n",
     table(
-      "/// The edit commands, their names, and their descriptions, as `@opentui/keymap`'s edit-buffer addon names them.",
+      "/// The edit commands, their names, and their descriptions, as `@romatui/keymap`'s edit-buffer addon names them.",
       "pub const EDIT_COMMANDS: &[(EditorAction, &str, &str)]",
       Object.entries(editBufferCommandNames).map(
         ([name, command]) =>
@@ -70,12 +70,12 @@ function generateRustTables(): string {
       [...new Set(bindings.map(([key, name]) => `(${string(shortcut(key))}, ${name})`))],
     ),
     table(
-      "/// `@opentui/keymap`'s named keys in binding syntax.",
+      "/// `@romatui/keymap`'s named keys in binding syntax.",
       "pub(crate) const NAMED_KEYS: &[&str]",
       [...namedSingleStrokeKeys].map(string),
     ),
     table(
-      "/// `@opentui/keymap`'s modifier names in binding syntax.",
+      "/// `@romatui/keymap`'s modifier names in binding syntax.",
       "pub(crate) const MODIFIER_KEYS: &[&str]",
       [...modifierKeyNames].map(string),
     ),

@@ -1,9 +1,9 @@
 import { afterEach, expect, it } from "bun:test"
-import { SlotTree, type SlotClaim } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { SlotTree, type SlotClaim } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 import { createComponent, createSignal, onCleanup, onMount, Show, type JSX } from "solid-js"
 // The package entry, so the components share the app's solid-js and their error boundaries catch.
-import { createTreeSlot } from "@opentui/solid"
+import { createTreeSlot } from "@romatui/solid"
 import { _render as renderInternal } from "../src/reconciler.js"
 import { RendererContext } from "../src/elements/index.js"
 

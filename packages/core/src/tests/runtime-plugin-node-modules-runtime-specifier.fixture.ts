@@ -8,13 +8,13 @@ const tempRoot = mkdtempSync(join(tmpdir(), "core-runtime-plugin-node-modules-ru
 const externalPackageDir = join(tempRoot, "node_modules", "consumer")
 const externalPackageEntryPath = join(externalPackageDir, "index.js")
 
-const privateCoreDir = join(externalPackageDir, "node_modules", "@opentui", "core")
+const privateCoreDir = join(externalPackageDir, "node_modules", "@romatui", "core")
 mkdirSync(privateCoreDir, { recursive: true })
 writeFileSync(join(privateCoreDir, "package.json"), JSON.stringify({ type: "module", exports: "./index.js" }))
 writeFileSync(join(privateCoreDir, "index.js"), 'export const marker = "private"')
 
 writeFileSync(join(externalPackageDir, "package.json"), JSON.stringify({ type: "module" }))
-writeFileSync(externalPackageEntryPath, 'export { marker } from "@opentui/core"')
+writeFileSync(externalPackageEntryPath, 'export { marker } from "@romatui/core"')
 
 registerPlugin.clearAll()
 const mode = process.argv[2] ?? "default"

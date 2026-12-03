@@ -1,0 +1,27 @@
+[package]
+name = "romatui-sys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# The crate's code is MIT; the native library it links includes FFmpeg (README.md).
+license = "MIT AND LGPL-2.1-or-later"
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/romatui-sys"
+readme = "README.md"
+keywords = ["tui", "terminal", "ffi", "romatui"]
+categories = ["external-ffi-bindings"]
+links = "romatui"
+description = "Raw FFI declarations for RomaTui's checked C ABI"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[lints]
+workspace = true
+
+[features]
+default = ["static"]
+# Link libromatui.a instead of libromatui.so or libromatui.dylib, and on Windows MSVC romatui-static.lib instead of
+# romatui.dll. The Windows GNU targets link romatui.dll either way.
+static = []

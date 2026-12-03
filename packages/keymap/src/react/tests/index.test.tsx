@@ -1,10 +1,10 @@
-/** @jsxImportSource @opentui/react */
+/** @jsxImportSource @romatui/react */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import type { Renderable } from "@opentui/core"
-import { createTestRenderer, type TestRendererOptions } from "@opentui/core/testing"
-import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import type { Renderable } from "@romatui/core"
+import { createTestRenderer, type TestRendererOptions } from "@romatui/core/testing"
+import { KEYMAP_EXTENSION_CONTEXT, stringifyKeySequence } from "@romatui/keymap"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import {
   KeymapProvider,
   reactiveMatcherFromStore,
@@ -12,8 +12,8 @@ import {
   useBindings,
   useKeymap,
   usePendingSequence,
-} from "@opentui/keymap/react"
-import { createRoot, type Root } from "@opentui/react"
+} from "@romatui/keymap/react"
+import { createRoot, type Root } from "@romatui/react"
 import { act, type ReactNode } from "react"
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"

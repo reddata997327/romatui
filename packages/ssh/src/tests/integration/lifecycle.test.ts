@@ -1,7 +1,7 @@
 import { createRequire } from "node:module"
 import type { Duplex } from "node:stream"
 import { expect, test } from "bun:test"
-import { NativeSession, TextRenderable } from "@opentui/core"
+import { NativeSession, TextRenderable } from "@romatui/core"
 import { Client, type ClientChannel } from "ssh2"
 import { createServer } from "../../index.js"
 import type { Session } from "../../types.js"

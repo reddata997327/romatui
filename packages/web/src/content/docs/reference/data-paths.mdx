@@ -1,11 +1,11 @@
 ---
 title: Application data paths
-description: Inspect and change OpenTUI's process-global configuration and data paths without assuming per-renderer isolation
+description: Inspect and change RomaTui's process-global configuration and data paths without assuming per-renderer isolation
 ---
 
 # Application data paths
 
-This advanced reference is for applications that use OpenTUI's process-global configuration or Tree-sitter data
+This advanced reference is for applications that use RomaTui's process-global configuration or Tree-sitter data
 locations.
 
 `DataPathsManager` computes path strings. It does not read configuration files, create directories, or isolate paths
@@ -37,11 +37,11 @@ class DataPathsManager extends EventEmitter<DataPathsEvents> {
 function getDataPaths(): DataPathsManager
 ```
 
-Import all symbols from `@opentui/core`.
+Import all symbols from `@romatui/core`.
 
 ## Defaults
 
-The default `appName` is `"opentui"`.
+The default `appName` is `"romatui"`.
 
 | Property           | Result                                             |
 | ------------------ | -------------------------------------------------- |
@@ -61,7 +61,7 @@ uses Windows separators under `os.homedir()`.
 ## Read paths
 
 ```typescript
-import { getDataPaths } from "@opentui/core"
+import { getDataPaths } from "@romatui/core"
 
 const paths = getDataPaths()
 console.log(paths.toObject())
@@ -109,14 +109,14 @@ directory, and environment values.
 
 ## Process-global lifecycle
 
-`getDataPaths()` returns a singleton stored on `globalThis` under the OpenTUI singleton bag. It persists across module
+`getDataPaths()` returns a singleton stored on `globalThis` under the RomaTui singleton bag. It persists across module
 imports and Bun hot reloads in the same process.
 
 Every renderer and package import in that process sees the same manager. Changing `appName` in one subsystem changes
 the singleton paths for all consumers. Do not use it for per-renderer or per-session isolation.
 
 `DataPathsManager` has no destroy method. Remove every listener that your application adds. Constructing
-`new DataPathsManager()` creates a separate manager, but OpenTUI services that call `getDataPaths()` do not use it.
+`new DataPathsManager()` creates a separate manager, but RomaTui services that call `getDataPaths()` do not use it.
 
 ## Tree-sitter effect
 

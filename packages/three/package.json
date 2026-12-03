@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/three",
+  "name": "@romatui/three",
   "version": "0.9.12",
-  "description": "Three.js WebGPU renderer for OpenTUI",
+  "description": "Three.js WebGPU renderer for RomaTui",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opentui",
+    "url": "https://github.com/anomalyco/romatui",
     "directory": "packages/three"
   },
   "module": "src/index.ts",
@@ -14,7 +14,7 @@
   "type": "module",
   "scripts": {
     "build": "bun scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/three"
+    "publish": "bun ../../scripts/npm-publish.ts publish @romatui/three"
   },
   "exports": {
     ".": {
@@ -27,7 +27,7 @@
     }
   },
   "dependencies": {
-    "@opentui/core": "workspace:*",
+    "@romatui/core": "workspace:*",
     "jimp": "1.6.1",
     "three": "0.177.0"
   },

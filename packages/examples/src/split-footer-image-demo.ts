@@ -9,7 +9,7 @@ import {
   type ImageRenderProtocol,
   type KeyEvent,
   type ScrollbackSurface,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 // @ts-ignore Bun embeds imported assets and returns their runtime paths.

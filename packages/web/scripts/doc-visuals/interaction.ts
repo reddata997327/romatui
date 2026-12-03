@@ -1,4 +1,4 @@
-import { BoxRenderable, RGBA, TextRenderable, type MouseEvent } from "@opentui/core"
+import { BoxRenderable, RGBA, TextRenderable, type MouseEvent } from "@romatui/core"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

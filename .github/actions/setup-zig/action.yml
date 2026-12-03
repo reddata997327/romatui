@@ -94,7 +94,7 @@ runs:
           start=$((RANDOM % ${#mirrors[@]}))
           urls=()
           for i in 0 1 2; do
-            urls+=("${mirrors[$(((start + i) % ${#mirrors[@]}))]}/$FILE?source=github-anomalyco-opentui")
+            urls+=("${mirrors[$(((start + i) % ${#mirrors[@]}))]}/$FILE?source=github-anomalyco-romatui")
           done
           urls+=("https://ziglang.org/download/$VERSION/$FILE")
           for url in "${urls[@]}"; do

@@ -5,7 +5,7 @@ description: Style text and reason about graphemes, display cells, selection off
 
 # Text and terminal cells
 
-OpenTUI stores text as Unicode data, measures grapheme clusters, and draws the result on a terminal cell grid.
+RomaTui stores text as Unicode data, measures grapheme clusters, and draws the result on a terminal cell grid.
 
 String length and terminal width are different values. Keep that distinction when you wrap, truncate, select, or position text.
 
@@ -16,7 +16,7 @@ String length and terminal width are different values. Keep that distinction whe
 Use `t` as a template tag. Style helpers return chunks that you can insert into the template.
 
 ```typescript
-import { RGBA, TextRenderable, bold, italic, t, underline, createCliRenderer } from "@opentui/core"
+import { RGBA, TextRenderable, bold, italic, t, underline, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -40,7 +40,7 @@ Helpers preserve a chunk's existing style and link while adding new attributes. 
 Use `TextAttributes` when a component accepts an `attributes` bit mask. Combine values with bitwise OR.
 
 ```typescript
-import { TextAttributes, createTextAttributes } from "@opentui/core"
+import { TextAttributes, createTextAttributes } from "@romatui/core"
 
 const attributes = TextAttributes.BOLD | TextAttributes.UNDERLINE
 const inverse = createTextAttributes({ inverse: true })
@@ -62,7 +62,7 @@ See [Text](/docs/components/text) for component options. See [Code](/docs/compon
 | Grapheme cluster      | A user-perceived text unit. It can combine a base, marks, selectors, or joiners.                   |
 | Terminal display cell | One terminal column in one row. A grapheme can occupy zero, one, two, or more cells.               |
 
-OpenTUI receives JavaScript strings, encodes them as UTF-8, and segments text for measurement and drawing. The renderer's width method comes from terminal capabilities.
+RomaTui receives JavaScript strings, encodes them as UTF-8, and segments text for measurement and drawing. The renderer's width method comes from terminal capabilities.
 
 `renderer.widthMethod` is either `"unicode"` or `"wcwidth"`. Use the same method for standalone buffers that share renderer output.
 
@@ -132,7 +132,7 @@ See [Text](/docs/components/text) for the component option.
 Use `drawText()` for normal text, including combining marks, emoji sequences, tabs, and wide code points. A tab draws as two spaces. A control character other than tab takes no cells.
 
 ```typescript
-import { OptimizedBuffer, ResourceContext, RGBA } from "@opentui/core"
+import { OptimizedBuffer, ResourceContext, RGBA } from "@romatui/core"
 
 const owner = new ResourceContext({ objectCapacity: 4, renderCellsMax: 40 })
 try {
@@ -174,13 +174,13 @@ See [Interaction, focus, and selection](/docs/core-concepts/interaction) for glo
 
 ## Add terminal links
 
-`link(url)(text)` adds link metadata to a `TextChunk`. OpenTUI emits an OSC 8 hyperlink only when `capabilities.hyperlinks` is true.
+`link(url)(text)` adds link metadata to a `TextChunk`. RomaTui emits an OSC 8 hyperlink only when `capabilities.hyperlinks` is true.
 
 ```typescript
-import { TextRenderable, createCliRenderer, link, t } from "@opentui/core"
+import { TextRenderable, createCliRenderer, link, t } from "@romatui/core"
 
 const renderer = await createCliRenderer()
-const content = t`Read ${link("https://opentui.dev/docs")("the documentation")}`
+const content = t`Read ${link("https://romatui.dev/docs")("the documentation")}`
 const text = new TextRenderable(renderer, { content })
 renderer.root.add(text)
 ```

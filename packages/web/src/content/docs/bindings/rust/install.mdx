@@ -1,60 +1,60 @@
 ---
 title: Install, link, and ship
-description: Depend on the Rust crates from crates.io, link OpenTUI's native library, and ship the result
+description: Depend on the Rust crates from crates.io, link RomaTui's native library, and ship the result
 ---
 
 # Install, link, and ship
 
-A Rust app needs two things: the crates, and OpenTUI's native library for its platform.
+A Rust app needs two things: the crates, and RomaTui's native library for its platform.
 The crates link the native library, but they do not build it.
 You get the library from a GitHub release, or by building it in a checkout of the repository.
 
 The crates are on crates.io.
-They need Rust 1.88 or later. `opentui-ssh` needs 1.89, and the `tree-sitter` feature needs 1.90.
-Each crate has the version of the OpenTUI release it belongs to.
+They need Rust 1.88 or later. `romatui-ssh` needs 1.89, and the `tree-sitter` feature needs 1.90.
+Each crate has the version of the RomaTui release it belongs to.
 
 ## Depend on a release
 
 1. Add the crate:
 
    ```sh
-   cargo add opentui
+   cargo add romatui
    ```
 
-   To serve apps over SSH, also run `cargo add opentui-ssh`.
+   To serve apps over SSH, also run `cargo add romatui-ssh`.
 
-2. Download the native archive for your platform from the release with the crate's version on [GitHub Releases](https://github.com/anomalyco/opentui/releases), for example `opentui-native-v0.9.12-linux-x64.zip`.
-   The archive has no top-level folder, so extract it into a directory of its own, such as `vendor/opentui-native`.
-   It holds `opentui.h`, the shared and static libraries, and the license notices.
+2. Download the native archive for your platform from the release with the crate's version on [GitHub Releases](https://github.com/anomalyco/romatui/releases), for example `romatui-native-v0.9.12-linux-x64.zip`.
+   The archive has no top-level folder, so extract it into a directory of its own, such as `vendor/romatui-native`.
+   It holds `romatui.h`, the shared and static libraries, and the license notices.
 
-3. Set `OPENTUI_LIB_DIR` to that directory when you run Cargo.
-   Use an absolute path, because Cargo resolves a relative one from the `opentui-sys` crate's directory.
+3. Set `ROMATUI_LIB_DIR` to that directory when you run Cargo.
+   Use an absolute path, because Cargo resolves a relative one from the `romatui-sys` crate's directory.
    In `.cargo/config.toml`, `relative = true` resolves the path from your project directory, so Cargo gets an absolute path:
 
    ```toml
    [env]
-   OPENTUI_LIB_DIR = { value = "vendor/opentui-native", relative = true }
-   OPENTUI_LIB_HINT = "run scripts/fetch-opentui.sh"
+   ROMATUI_LIB_DIR = { value = "vendor/romatui-native", relative = true }
+   ROMATUI_LIB_HINT = "run scripts/fetch-romatui.sh"
    ```
 
 The archive must come from the release with the crates' version.
-The build checks that the archive's `opentui.h` matches the crates and fails if it does not.
+The build checks that the archive's `romatui.h` matches the crates and fails if it does not.
 
-To use the crates of a commit that is not released, depend on them through Git. Build the native library in a checkout of that commit, as [Build from a checkout](#build-from-a-checkout) describes, and set `OPENTUI_LIB_DIR` to its `lib/<artifact directory>`:
+To use the crates of a commit that is not released, depend on them through Git. Build the native library in a checkout of that commit, as [Build from a checkout](#build-from-a-checkout) describes, and set `ROMATUI_LIB_DIR` to its `lib/<artifact directory>`:
 
 ```toml
 [dependencies]
-opentui = { git = "https://github.com/anomalyco/opentui", rev = "<commit>" }
+romatui = { git = "https://github.com/anomalyco/romatui", rev = "<commit>" }
 ```
 
 If a file is missing, the build fails and names the release archive to extract.
-`OPENTUI_LIB_HINT` replaces that message with your own, so it can point to your project's setup step.
-In the example above, `scripts/fetch-opentui.sh` stands for such a step.
+`ROMATUI_LIB_HINT` replaces that message with your own, so it can point to your project's setup step.
+In the example above, `scripts/fetch-romatui.sh` stands for such a step.
 
-The crates are published as `opentui` and `opentui-sys` from the first release after 0.9.5.
-Versions 0.9.4 and 0.9.5 were published as `anomalyco-opentui` and `anomalyco-opentui-sys`.
-To move to a later version, replace `opentui = { package = "anomalyco-opentui", ... }` with `opentui = "<version>"`, and use `opentui` and `opentui-sys` with `cargo -p` and `--features`.
-A Git dependency on a revision from v0.9.4 up to the change that restored the names, tags v0.9.4 and v0.9.5 included, still needs `package = "anomalyco-opentui"`.
+The crates are published as `romatui` and `romatui-sys` from the first release after 0.9.5.
+Versions 0.9.4 and 0.9.5 were published as `anomalyco-romatui` and `anomalyco-romatui-sys`.
+To move to a later version, replace `romatui = { package = "anomalyco-romatui", ... }` with `romatui = "<version>"`, and use `romatui` and `romatui-sys` with `cargo -p` and `--features`.
+A Git dependency on a revision from v0.9.4 up to the change that restored the names, tags v0.9.4 and v0.9.5 included, still needs `package = "anomalyco-romatui"`.
 
 ## Build from a checkout
 
@@ -67,8 +67,8 @@ bun run build   # or `bun run build:native` in packages/core
 cargo test --manifest-path packages/rust/Cargo.toml
 ```
 
-`OPENTUI_LIB_DIR` takes precedence over the checkout's build.
-It can point to an extracted release archive, or to an npm platform package such as `node_modules/@opentui/core-linux-x64`.
+`ROMATUI_LIB_DIR` takes precedence over the checkout's build.
+It can point to an extracted release archive, or to an npm platform package such as `node_modules/@romatui/core-linux-x64`.
 An npm platform package ships only the shared library, so you need to turn the [default features off](#static-and-shared-linking).
 The Windows GNU targets are the exception: they always link the shared library.
 
@@ -91,10 +91,10 @@ The Windows build needs no SDK, so you can build it on any system with Zig: `zig
 | Windows 10 1809 or later       | `x86_64-pc-windows-msvc`, `x86_64-pc-windows-gnu`       | `windows-x64`      | `x86_64-windows`     |
 | Windows 10 1809 or later, Arm  | `aarch64-pc-windows-msvc`, `aarch64-pc-windows-gnullvm` | `windows-arm64`    | `aarch64-windows`    |
 
-The release archive is named `opentui-native-v<version>-<release archive>.zip`.
+The release archive is named `romatui-native-v<version>-<release archive>.zip`.
 A checkout builds into `lib/<artifact directory>` in the native workspace, and Cargo picks the directory for the target it builds.
 
-Rust's musl targets build static executables, which cannot load `libopentui.so`.
+Rust's musl targets build static executables, which cannot load `libromatui.so`.
 On those targets, keep the default `static` feature.
 With the shared library and a static executable, the build fails.
 If you need the shared library there, turn the default features off and build with `RUSTFLAGS='-C target-feature=-crt-static'`.
@@ -108,20 +108,20 @@ If you need the shared library there, turn the default features off and build wi
 
 ## Static and shared linking
 
-By default the crates link OpenTUI statically: `libopentui.a` on Linux and macOS, and `opentui-static.lib` on the Windows MSVC targets.
-The executable then needs no OpenTUI file at run time.
+By default the crates link RomaTui statically: `libromatui.a` on Linux and macOS, and `romatui-static.lib` on the Windows MSVC targets.
+The executable then needs no RomaTui file at run time.
 
 - **Linux:** the static library carries its own private libc++, so the program needs only libc. Other C++ code in the program keeps its own C++ runtime.
-- **macOS:** the crates also link the system frameworks OpenTUI uses for the clipboard, audio, and video.
+- **macOS:** the crates also link the system frameworks RomaTui uses for the clipboard, audio, and video.
 - **Windows MSVC:** the static library is built with MinGW and carries the parts of MinGW's runtime it needs, libc++ among them, so other C++ code keeps MSVC's runtime. Build with `RUSTFLAGS='-C target-feature=+crt-static'` and the `.exe` needs no Visual C++ runtime DLL either. It is then the only file you ship.
-- **Windows GNU:** these targets always link `opentui.dll`, with or without the `static` feature, because their MinGW runtime is not the one the library was built with.
+- **Windows GNU:** these targets always link `romatui.dll`, with or without the `static` feature, because their MinGW runtime is not the one the library was built with.
 
-To link the shared library (`libopentui.so`, `libopentui.dylib`, or `opentui.dll`), turn the default features off with `default-features = false` or `--no-default-features`.
-Cargo merges features across the whole dependency graph, so every crate in your app that depends on `opentui` must turn them off.
+To link the shared library (`libromatui.so`, `libromatui.dylib`, or `romatui.dll`), turn the default features off with `default-features = false` or `--no-default-features`.
+Cargo merges features across the whole dependency graph, so every crate in your app that depends on `romatui` must turn them off.
 
 A shared library must be found at run time:
 
-- On Windows, the crates link `opentui.dll` through its import library, `opentui.lib`, so the library directory needs both. Ship `opentui.dll` beside the `.exe`. The build copies it to where `cargo run` and `cargo test` find it.
+- On Windows, the crates link `romatui.dll` through its import library, `romatui.lib`, so the library directory needs both. Ship `romatui.dll` beside the `.exe`. The build copies it to where `cargo run` and `cargo test` find it.
 - On Linux and macOS, give your executable an rpath, or set `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (macOS). The crates' own tests and examples already have an rpath.
 
 ## Video and licenses
@@ -132,7 +132,7 @@ In a checkout, `bun run build` prepares FFmpeg for the host platform. Without it
 
 FFmpeg is licensed under LGPL-2.1-or-later. The default native library includes it even if your app never uses `VideoView`.
 The Rust code is MIT-licensed.
-`opentui-sys` ships `LICENSE-FFMPEG` and `FFMPEG-SOURCE.md`, and the library carries code under these other notices:
+`romatui-sys` ships `LICENSE-FFMPEG` and `FFMPEG-SOURCE.md`, and the library carries code under these other notices:
 
 - Yoga (`LICENSE-YOGA`)
 - Zig's runtime (`LICENSE-ZIG`)
@@ -140,7 +140,7 @@ The Rust code is MIT-licensed.
 - on Windows, the MinGW-w64 runtime (`LICENSE-MINGW-W64`) and its gdtoa code (`LICENSE-GDTOA`)
 - FFmpeg's zlib code (`LICENSE-ZLIB`)
 
-Ship these notices with an app that links OpenTUI statically, or with `opentui.dll`.
+Ship these notices with an app that links RomaTui statically, or with `romatui.dll`.
 Each release archive also includes them, along with the notices for the library's other bundled code.
 
 To build the native library without FFmpeg, run these in the native workspace of a checkout:
@@ -150,7 +150,7 @@ sh scripts/prepare-zig-deps.sh
 zig build -Dvideo=false -Doptimize=ReleaseFast
 ```
 
-Then set `OPENTUI_LIB_DIR` to the absolute path of the resulting `lib/<artifact directory>` when you run Cargo.
+Then set `ROMATUI_LIB_DIR` to the absolute path of the resulting `lib/<artifact directory>` when you run Cargo.
 
 ## Windows consoles
 

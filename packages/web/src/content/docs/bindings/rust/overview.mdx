@@ -1,22 +1,22 @@
 ---
 title: Rust
-description: Build terminal UIs in Rust with OpenTUI's native renderer, without JavaScript
+description: Build terminal UIs in Rust with RomaTui's native renderer, without JavaScript
 skill:
   entry: true
-  intents: [rust, cargo, rust-crates, opentui-sys]
+  intents: [rust, cargo, rust-crates, romatui-sys]
 ---
 
 # Rust
 
-The Rust crates let you build OpenTUI apps in Rust, with no JavaScript runtime.
+The Rust crates let you build RomaTui apps in Rust, with no JavaScript runtime.
 They drive the same native renderer that Core uses: it keeps a tree of nodes, lays them out with flexbox, and draws them to the terminal.
 
 This app shows a list of tasks and reports the one you pick. Press `q` to quit:
 
 ```rust
-use opentui::prelude::*;
+use romatui::prelude::*;
 
-fn main() -> opentui::Result<()> {
+fn main() -> romatui::Result<()> {
     let app = App::new(AppOptions::default())?;
     let status = Text::new(&app, "Pick a task").fg(app.theme().muted);
     let list = Select::new(&app).options(["Build", "Test", "Ship"]).grow(1.0);
@@ -36,18 +36,18 @@ fn main() -> opentui::Result<()> {
 }
 ```
 
-The other samples in this guide leave out `use opentui::prelude::*` and assume an `app` made with `App::new(AppOptions::default())?`.
+The other samples in this guide leave out `use romatui::prelude::*` and assume an `app` made with `App::new(AppOptions::default())?`.
 
 ## The crates
 
-The crates live in [packages/rust](https://github.com/anomalyco/opentui/tree/main/packages/rust):
+The crates live in [packages/rust](https://github.com/anomalyco/romatui/tree/main/packages/rust):
 
-- `opentui` is the framework: widgets, an event loop, focus, keyboard and mouse input, timers, and a test harness that needs no terminal. Most apps depend only on this crate.
-- `opentui-ssh` serves an app over SSH, one app per session.
-- `opentui-sys` is the raw C API of the native library. `opentui` wraps it safely, so you rarely use it directly.
+- `romatui` is the framework: widgets, an event loop, focus, keyboard and mouse input, timers, and a test harness that needs no terminal. Most apps depend only on this crate.
+- `romatui-ssh` serves an app over SSH, one app per session.
+- `romatui-sys` is the raw C API of the native library. `romatui` wraps it safely, so you rarely use it directly.
 
-The crates are on crates.io under these names from the first release after 0.9.5; versions 0.9.4 and 0.9.5 are `anomalyco-opentui` and `anomalyco-opentui-sys`.
-You add `opentui` and link the native library from the release with the same version.
+The crates are on crates.io under these names from the first release after 0.9.5; versions 0.9.4 and 0.9.5 are `anomalyco-romatui` and `anomalyco-romatui-sys`.
+You add `romatui` and link the native library from the release with the same version.
 [Install, link, and ship](/docs/bindings/rust/install) shows how.
 
 ## Run the examples

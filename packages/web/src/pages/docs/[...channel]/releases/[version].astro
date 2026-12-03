@@ -29,7 +29,7 @@ const api = await channelApi(channel)
 const changes = api?.versions.includes(release.version) ? api.changes(release.version) : []
 const modules = [...new Set(groupChanges(changes).map((group) => group.module))]
 const rendered = release.notes?.rendered
-const title = `OpenTUI ${release.version}`
+const title = `RomaTui ${release.version}`
 const headings = [
   ...(rendered?.metadata?.headings ?? []),
   ...(changes.length > 0 ? [{ depth: 2, slug: "api-changes", text: "API changes" }] : []),
@@ -41,10 +41,10 @@ const headings = [
   <h1>{title}</h1>
   <p class="release-meta">
     {release.data && <time datetime={release.data.date}>{release.data.date}</time>}
-    <a href={`https://www.npmjs.com/package/@opentui/core/v/${release.version}`}>npm</a>
+    <a href={`https://www.npmjs.com/package/@romatui/core/v/${release.version}`}>npm</a>
     {
       release.notes && (
-        <a href={`https://github.com/anomalyco/opentui/releases/tag/v${release.version}`}>GitHub release</a>
+        <a href={`https://github.com/anomalyco/romatui/releases/tag/v${release.version}`}>GitHub release</a>
       )
     }
   </p>

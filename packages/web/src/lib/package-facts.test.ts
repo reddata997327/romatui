@@ -20,11 +20,11 @@ describe("package facts", () => {
 
   test("matches and normalizes native platforms", () => {
     const dependencies = Object.fromEntries(
-      variants.map(({ platform, arch, abi }) => [`@opentui/core-${platform}-${arch}${abi ? `-${abi}` : ""}`, "0.5.3"]),
+      variants.map(({ platform, arch, abi }) => [`@romatui/core-${platform}-${arch}${abi ? `-${abi}` : ""}`, "0.5.3"]),
     )
     dependencies["unrelated-package"] = "1.0.0"
 
-    expect(matchPlatformPackages("@opentui/core", dependencies, variants)).toHaveLength(8)
+    expect(matchPlatformPackages("@romatui/core", dependencies, variants)).toHaveLength(8)
     expect(variants.map(normalizePlatform)).toEqual([
       { os: "macos", architecture: "x86_64" },
       { os: "macos", architecture: "aarch64" },
@@ -39,22 +39,22 @@ describe("package facts", () => {
 
   test("loads workspace facts from all eight native variants", async () => {
     const facts = await loadFirstPartyPackageFacts()
-    const core = facts.find((fact) => fact.id === "opentui-core")
+    const core = facts.find((fact) => fact.id === "romatui-core")
 
     expect(facts).toHaveLength(8)
     expect(core?.entrypoints).toContain("./testing")
     expect(core?.platformPackages).toHaveLength(8)
     expect(core?.platforms).toHaveLength(8)
-    expect(core?.zig).toEqual({ name: "opentui", version: core?.version, minimumZigVersion: "0.17.1" })
+    expect(core?.zig).toEqual({ name: "romatui", version: core?.version, minimumZigVersion: "0.17.1" })
   })
 
   test("extracts Zig package metadata", () => {
     expect(
       extractZigMetadata(`.{
-        .name = .opentui,
+        .name = .romatui,
         .version = "0.1.11",
         .minimum_zig_version = "0.16.0",
       }`),
-    ).toEqual({ name: "opentui", version: "0.1.11", minimumZigVersion: "0.16.0" })
+    ).toEqual({ name: "romatui", version: "0.1.11", minimumZigVersion: "0.16.0" })
   })
 })

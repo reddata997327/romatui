@@ -289,8 +289,8 @@ async function pushRelease(options: Options, branch: string, base: string): Prom
       throw new ReleaseError(`${version} is not a version of ${branch}`)
     }
     if (remoteSha(`refs/tags/v${version}`)) throw new ReleaseError(`Tag v${version} already exists on origin`)
-    if ((await registryIntegrity("@opentui/core", version)) !== undefined) {
-      throw new ReleaseError(`@opentui/core@${version} is already on npm`)
+    if ((await registryIntegrity("@romatui/core", version)) !== undefined) {
+      throw new ReleaseError(`@romatui/core@${version} is already on npm`)
     }
     stopIfInterrupted()
 

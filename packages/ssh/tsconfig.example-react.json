@@ -4,13 +4,13 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "@opentui/react",
+    "jsxImportSource": "@romatui/react",
     "baseUrl": ".",
     "paths": {
-      "@opentui/core": ["../core/dist"],
-      "@opentui/core/*": ["../core/dist/*"],
-      "@opentui/react": ["../react/dist"],
-      "@opentui/react/*": ["../react/dist/*"]
+      "@romatui/core": ["../core/dist"],
+      "@romatui/core/*": ["../core/dist/*"],
+      "@romatui/react": ["../react/dist"],
+      "@romatui/react/*": ["../react/dist/*"]
     }
   },
   "include": ["examples/react.tsx", "src/**/*.ts"],

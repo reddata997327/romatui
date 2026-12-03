@@ -6,7 +6,7 @@ index e5883bb..f9faff5 100644
    }
  }
  
-+// OpenTUI: whether a node's size on an axis comes from the root, its style, or
++// RomaTui: whether a node's size on an axis comes from the root, its style, or
 +// a stretch across a parent styled on that axis, and so not from its content.
 +static bool hasDefinedSize(const yoga::Node* const node, Dimension axis) {
 +  const auto styled = [axis](const yoga::Node* const n) {
@@ -21,7 +21,7 @@ index e5883bb..f9faff5 100644
 +       resolveChildAlignment(owner, node) == Align::Stretch);
 +}
 +
-+// OpenTUI: whether a defined flex basis must be resolved again in a new
++// RomaTui: whether a defined flex basis must be resolved again in a new
 +// layout: a percent basis, or percent padding (resolved against the owner
 +// width), under a parent whose size it resolves against isn't content-sized.
 +static bool resolvesAgainstDefinedOwner(
@@ -45,7 +45,7 @@ index e5883bb..f9faff5 100644
  
    if (useResolvedFlexBasis) {
 -    if (child->getLayout().computedFlexBasis.isUndefined() ||
-+    // OpenTUI: a parent's resize doesn't dirty its children, so a basis that
++    // RomaTui: a parent's resize doesn't dirty its children, so a basis that
 +    // resolves a percentage against a parent that isn't content-sized is
 +    // computed again on its first visit in each layout. Reuse within one
 +    // layout, and of other bases, stays as upstream: under a content-sized

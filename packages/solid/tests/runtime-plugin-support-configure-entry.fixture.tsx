@@ -1,8 +1,8 @@
-import { registerDefaultKeys } from "@opentui/keymap/addons"
-import { commandBindings } from "@opentui/keymap/extras"
-import { useKeymapSelector } from "@opentui/keymap/solid"
-import { stringifyKeyStroke } from "@opentui/keymap"
-import { ThreeRenderable } from "@opentui/three"
+import { registerDefaultKeys } from "@romatui/keymap/addons"
+import { commandBindings } from "@romatui/keymap/extras"
+import { useKeymapSelector } from "@romatui/keymap/solid"
+import { stringifyKeyStroke } from "@romatui/keymap"
+import { ThreeRenderable } from "@romatui/three"
 import { createSignal } from "solid-js"
 
 type FixtureState = typeof globalThis & {

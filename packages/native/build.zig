@@ -24,7 +24,7 @@ const SUPPORTED_TARGETS = [_]SupportedTarget{
 
 const DEFAULT_MACOS_SDK_PATH = "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk";
 
-const LIB_NAME = "opentui";
+const LIB_NAME = "romatui";
 const ROOT_SOURCE_FILE = "src/lib.zig";
 const GHOSTTY_VT_VERSION = "0.1.0-dev+b988efcf";
 
@@ -394,7 +394,7 @@ fn addVideoDependencies(b: *std.Build, module: *std.Build.Module, target: std.Bu
     const prefix = b.root.joinString(b.allocator, b.fmt(".cache/ffmpeg/prefix/{s}", .{target_name})) catch @panic("OOM");
     // scripts/build-ffmpeg.ts writes this marker after a complete install. Its
     // revision names the Zig version whose zig cc compiled the objects.
-    const marker = std.Io.Dir.cwd().readFileAlloc(b.graph.io, b.pathJoin(&.{ prefix, "opentui-build" }), b.allocator, .limited(64)) catch "";
+    const marker = std.Io.Dir.cwd().readFileAlloc(b.graph.io, b.pathJoin(&.{ prefix, "romatui-build" }), b.allocator, .limited(64)) catch "";
     if (!std.mem.endsWith(u8, marker, "-zig-" ++ builtin.zig_version_string)) {
         if (require_video) {
             std.debug.print(
@@ -415,7 +415,7 @@ fn addVideoDependencies(b: *std.Build, module: *std.Build.Module, target: std.Bu
     }
     module.addSystemIncludePath(.{ .cwd_relative = b.pathJoin(&.{ prefix, "include" }) });
     module.addCSourceFile(.{ .file = b.path("src/video-shim.c"), .flags = base_flags });
-    // Objects, not archives: a static libopentui would store archives as nested members other linkers cannot read.
+    // Objects, not archives: a static libromatui would store archives as nested members other linkers cannot read.
     const objects = std.Io.Dir.cwd().readFileAlloc(b.graph.io, b.pathJoin(&.{ prefix, "objects.txt" }), b.allocator, .limited(1 << 20)) catch |err| {
         std.debug.print("error: cannot read the FFmpeg object list in {s}: {s}\n", .{ prefix, @errorName(err) });
         std.process.exit(1);
@@ -521,7 +521,7 @@ fn addContextABIHeader(
     target: std.Build.ResolvedTarget,
 ) void {
     const header = b.addTranslateC(.{
-        .root_source_file = b.path("include/opentui.h"),
+        .root_source_file = b.path("include/romatui.h"),
         .target = target,
         .optimize = optimize,
     });
@@ -557,7 +557,7 @@ fn applyDependencies(
         if (b.lazyDependency("ghostty", .{
             .target = target,
             .optimize = .fast,
-            // Enable once OpenTUI uses Ghostty VT at runtime. Until then,
+            // Enable once RomaTui uses Ghostty VT at runtime. Until then,
             // Highway and simdutf only add binary size and exported symbols.
             .simd = false,
             .@"emit-lib-vt" = true,
@@ -626,8 +626,8 @@ pub fn build(b: *std.Build) void {
     build_options.addOption(bool, "gpa_safe_stats", gpa_safe_stats);
 
     const module_target = b.standardTargetOptions(.{});
-    const opentui_module = b.addModule("opentui", .{
-        .root_source_file = b.path("src/opentui.zig"),
+    const opentui_module = b.addModule("romatui", .{
+        .root_source_file = b.path("src/romatui.zig"),
         .target = module_target,
         .optimize = optimize,
     });
@@ -779,7 +779,7 @@ pub fn build(b: *std.Build) void {
     });
     applyDependencies(b, bench_mod, bench_optimize, native_target, build_options);
     const bench_exe = b.addExecutable(.{
-        .name = "opentui-bench",
+        .name = "romatui-bench",
         .root_module = bench_mod,
     });
     bench_mod.link_libc = true;
@@ -795,7 +795,7 @@ pub fn build(b: *std.Build) void {
         .link_libc = true,
     });
     applyDependencies(b, bench_isolated_mod, bench_optimize, native_target, build_options);
-    bench_mod.addObject(b.addObject(.{ .name = "opentui-bench-isolated", .root_module = bench_isolated_mod }));
+    bench_mod.addObject(b.addObject(.{ .name = "romatui-bench-isolated", .root_module = bench_isolated_mod }));
     const run_bench = b.addRunArtifact(bench_exe);
     run_bench.addPassthruArgs();
     bench_step.dependOn(&run_bench.step);
@@ -832,7 +832,7 @@ pub fn build(b: *std.Build) void {
     });
     applyDependencies(b, debug_mod, .debug, native_target, build_options);
     const debug_exe = b.addExecutable(.{
-        .name = "opentui-debug",
+        .name = "romatui-debug",
         .root_module = debug_mod,
         .use_llvm = debug_use_llvm,
     });
@@ -949,7 +949,7 @@ fn buildTarget(
             if (windows) run.addFileArg(b.path("src/windows-msvc-shim.c"));
             if (windows) run.addDirectoryArg(std.Build.LazyPath.zig_lib.path(b, "libc/mingw/lib-common"));
             run.addArtifactArg(lib);
-            const name = if (windows) "opentui-static.lib" else "libopentui.a";
+            const name = if (windows) "romatui-static.lib" else "libromatui.a";
             const archive = run.addOutputFileArg(name);
             const install_archive = b.addInstallFileWithDir(archive, .{ .custom = install_path }, name);
             build_step.dependOn(&install_archive.step);
@@ -1023,11 +1023,11 @@ fn createLibraries(
     }
     const static = b.addLibrary(.{
         // COFF uses .lib for both archives and DLL import libraries.
-        .name = if (target.result.os.tag == .windows) "opentui-static" else LIB_NAME,
+        .name = if (target.result.os.tag == .windows) "romatui-static" else LIB_NAME,
         .root_module = module,
         .linkage = .static,
     });
-    shared.installHeader(b.path("include/opentui.h"), "opentui.h");
-    static.installHeader(b.path("include/opentui.h"), "opentui.h");
+    shared.installHeader(b.path("include/romatui.h"), "romatui.h");
+    static.installHeader(b.path("include/romatui.h"), "romatui.h");
     return .{ shared, static };
 }

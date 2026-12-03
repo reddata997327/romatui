@@ -20,7 +20,7 @@ const modules = await apiModules((await channelApi(channel))!)
 const source = channel.id === "next" ? "the main-branch source" : `the ${channel.release} release`
 ---
 
-<Docs title="API reference" description={`Every export of each OpenTUI entry point in ${source}.`}>
+<Docs title="API reference" description={`Every export of each RomaTui entry point in ${source}.`}>
   <h1>API reference</h1>
   <p>
     Every export of each published entry point and of the C ABI in {source}, from the type declarations and the C

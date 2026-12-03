@@ -18,7 +18,7 @@ import { buildDocsIndex } from "../src/lib/docs-index"
 
 const REPO_ROOT = join(import.meta.dir, "../../..")
 const DOCS_DIR = join(import.meta.dir, "../src/content/docs")
-const TEST_DIR = "/tmp/opentui-doc-verify"
+const TEST_DIR = "/tmp/romatui-doc-verify"
 const WORKSPACE_PACKAGE_DIRS = ["core", "keymap", "qrcode", "react", "solid", "ssh", "three"] as const
 const TYPESCRIPT_CLI = join(import.meta.dir, "../node_modules/typescript/bin/tsc")
 const KNOWN_WORKSPACE_DIAGNOSTICS = [
@@ -129,7 +129,7 @@ function wrapCodeForTypeCheck(code: string, blockIndex: number): string {
 
   if (
     hasJSX(code) &&
-    !importedModules.some((module) => module.startsWith("@opentui/react") || module.startsWith("@opentui/solid"))
+    !importedModules.some((module) => module.startsWith("@romatui/react") || module.startsWith("@romatui/solid"))
   ) {
     return ""
   }
@@ -154,7 +154,7 @@ function wrapCodeForTypeCheck(code: string, blockIndex: number): string {
   if (usesRenderer && !definesRenderer) {
     // Add renderer declaration and createCliRenderer import if not already imported
     if (!preamble.includes("createCliRenderer")) {
-      preamble = `import { createCliRenderer } from "@opentui/core"\n` + preamble
+      preamble = `import { createCliRenderer } from "@romatui/core"\n` + preamble
     }
     preamble += `\ndeclare const renderer: Awaited<ReturnType<typeof createCliRenderer>>\n`
   }
@@ -343,7 +343,7 @@ async function setupTestEnv(): Promise<boolean> {
     }),
   )
 
-  const packageScope = join(TEST_DIR, "node_modules/@opentui")
+  const packageScope = join(TEST_DIR, "node_modules/@romatui")
   await mkdir(packageScope, { recursive: true })
   for (const packageDir of WORKSPACE_PACKAGE_DIRS) {
     await symlink(join(REPO_ROOT, `packages/${packageDir}`), join(packageScope, packageDir), "dir")
@@ -376,10 +376,10 @@ async function typeCheckBlock(block: CodeBlock, blockIndex: number): Promise<Iss
   const testFile = join(TEST_DIR, testFileName)
   await writeFile(testFile, wrappedCode)
 
-  const jsxImportSource = block.code.includes("@opentui/react")
-    ? "@opentui/react"
-    : block.code.includes("@opentui/solid")
-      ? "@opentui/solid"
+  const jsxImportSource = block.code.includes("@romatui/react")
+    ? "@romatui/react"
+    : block.code.includes("@romatui/solid")
+      ? "@romatui/solid"
       : undefined
   await writeFile(
     join(TEST_DIR, "tsconfig.json"),
@@ -396,7 +396,7 @@ async function typeCheckBlock(block: CodeBlock, blockIndex: number): Promise<Iss
         allowJs: extension === "js",
         checkJs: extension === "js",
         noImplicitAny: extension !== "js",
-        jsx: jsxImportSource === "@opentui/react" ? "react-jsx" : "preserve",
+        jsx: jsxImportSource === "@romatui/react" ? "react-jsx" : "preserve",
         ...(jsxImportSource ? { jsxImportSource } : {}),
         types: ["bun", "node"],
       },

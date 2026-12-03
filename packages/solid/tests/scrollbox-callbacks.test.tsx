@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import { createSignal } from "solid-js"
-import type { ScrollBoxOptions, ScrollBoxRenderable } from "@opentui/core"
+import type { ScrollBoxOptions, ScrollBoxRenderable } from "@romatui/core"
 import { testRender } from "../index.js"
 
 let setup: Awaited<ReturnType<typeof testRender>> | undefined

@@ -19,7 +19,7 @@ index 8099ce7d..8dc6383f 100644
  
  namespace facebook::yoga {
  
-+// OpenTUI: keep sums of resolved lengths finite. NaN stays undefined.
++// RomaTui: keep sums of resolved lengths finite. NaN stays undefined.
 +constexpr float resolveFinitePercent(float percent, float referenceLength) {
 +  const float resolved = percent * referenceLength * 0.01f;
 +  return resolved > 1e30f ? 1e30f : resolved < -1e30f ? -1e30f : resolved;

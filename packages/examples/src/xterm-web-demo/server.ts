@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 //
-// OpenTUI x xterm.js -- shared Pong in the browser.
+// RomaTui x xterm.js -- shared Pong in the browser.
 //
 // Starts a Bun HTTP + WebSocket server that serves xterm.js and mirrors one
 // server-side Pong match across every connected browser tab. Each tab gets its
@@ -34,7 +34,7 @@ import {
   fg,
   type KeyEvent,
   type TextChunk,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const INDEX_HTML = readFileSync(join(__dirname, "index.html"), "utf8")
@@ -777,7 +777,7 @@ function setupPongUI(ws: ServerWebSocket<Session>, renderer: CliRenderer, sessio
     backgroundColor: session.theme.cardColor,
     borderStyle: "double",
     borderColor: session.theme.borderColor,
-    title: " OpenTUI web pong ",
+    title: " RomaTui web pong ",
     titleAlignment: "center",
     border: true,
     flexDirection: "column",
@@ -1009,4 +1009,4 @@ const server = Bun.serve<Session>({
   },
 })
 
-console.log(`OpenTUI web pong ready on http://localhost:${server.port}/`)
+console.log(`RomaTui web pong ready on http://localhost:${server.port}/`)

@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test"
-import { BoxRenderable, InputRenderable, TextareaRenderable } from "@opentui/core"
-import { ManualClock } from "@opentui/core/testing"
+import { BoxRenderable, InputRenderable, TextareaRenderable } from "@romatui/core"
+import { ManualClock } from "@romatui/core/testing"
 import { createSignal, For, mergeProps } from "solid-js"
 import { testRender, type InputProps } from "../index.js"
 

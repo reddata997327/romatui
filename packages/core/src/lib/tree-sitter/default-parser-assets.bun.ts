@@ -38,7 +38,7 @@ const bundledAssetLoaders: Record<string, () => Promise<FileImportModule>> = {
 export function resolveBundledDefaultParserAsset(relativePath: string, fallbackPath: URL): Promise<string> {
   const loadBundledFile = bundledAssetLoaders[relativePath]
   if (!loadBundledFile) {
-    throw new Error(`Unknown OpenTUI default parser asset: ${JSON.stringify(relativePath)}`)
+    throw new Error(`Unknown RomaTui default parser asset: ${JSON.stringify(relativePath)}`)
   }
-  return resolveBundledFilePath(`@opentui/core/${relativePath}`, loadBundledFile, fallbackPath, import.meta.url)
+  return resolveBundledFilePath(`@romatui/core/${relativePath}`, loadBundledFile, fallbackPath, import.meta.url)
 }

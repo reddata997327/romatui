@@ -11,8 +11,8 @@ import {
   fg,
   type MouseEvent,
   type KeyEvent,
-} from "@opentui/core"
-import type { CliRenderer, RenderContext } from "@opentui/core"
+} from "@romatui/core"
+import type { CliRenderer, RenderContext } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const GRAPHEME_LINES: string[] = [

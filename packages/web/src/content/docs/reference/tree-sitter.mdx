@@ -5,14 +5,14 @@ description: Configure Tree-sitter parsers and syntax highlighting
 
 # Syntax highlighting with Tree-sitter
 
-OpenTUI uses Tree-sitter to highlight source text in [Code](/docs/components/code),
+RomaTui uses Tree-sitter to highlight source text in [Code](/docs/components/code),
 [Markdown](/docs/components/markdown), and [Diff](/docs/components/diff).
 
 ## Prerequisites
 
 Meet these requirements before you create a Tree-sitter client:
 
-- Install `@opentui/core` and its `web-tree-sitter` peer dependency at exactly `0.25.10`.
+- Install `@romatui/core` and its `web-tree-sitter` peer dependency at exactly `0.25.10`.
 - Use a supported Bun or Node.js runtime with worker support.
 - Let the worker read the parser worker, Tree-sitter WASM, language WASM, and query files.
 - Give the worker read and write access to the client data path.
@@ -42,7 +42,7 @@ import {
   createCliRenderer,
   destroyTreeSitterClient,
   getTreeSitterClient,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const client = getTreeSitterClient()
@@ -104,7 +104,7 @@ later application data-path changes.
 same `filetype` replaces the previous override during later client initialization.
 
 ```typescript
-import { addDefaultParsers, destroyTreeSitterClient, getTreeSitterClient } from "@opentui/core"
+import { addDefaultParsers, destroyTreeSitterClient, getTreeSitterClient } from "@romatui/core"
 
 addDefaultParsers([
   {
@@ -139,7 +139,7 @@ yourself when shutdown must wait for the worker.
 asynchronous `destroy()` method.
 
 ```typescript
-import { TreeSitterClient } from "@opentui/core"
+import { TreeSitterClient } from "@romatui/core"
 
 const client = new TreeSitterClient({
   dataPath: "./cache",
@@ -207,7 +207,7 @@ type again replaces its descriptor and invalidates that parser's reusable caches
 Bun file imports can supply paths for assets that a build includes.
 
 ```typescript
-import { addDefaultParsers } from "@opentui/core"
+import { addDefaultParsers } from "@romatui/core"
 import pythonWasm from "./parsers/tree-sitter-python.wasm" with { type: "file" }
 import pythonHighlights from "./queries/python/highlights.scm" with { type: "file" }
 
@@ -233,7 +233,7 @@ This example uses local, version-pinned Markdown assets. It relies on the bundle
 TypeScript descriptors for injection targets.
 
 ```typescript
-import { TreeSitterClient } from "@opentui/core"
+import { TreeSitterClient } from "@romatui/core"
 
 const client = new TreeSitterClient({ dataPath: "./cache" })
 
@@ -268,7 +268,7 @@ try {
 }
 ```
 
-If `infoStringMap` has no matching label, OpenTUI uses the fence label as the target file type. Each target must have a
+If `infoStringMap` has no matching label, RomaTui uses the fence label as the target file type. Each target must have a
 registered parser or alias. If a target has no parser, the client emits a `worker:log` event with type `"warn"`, and
 that source gets no injected highlights.
 
@@ -283,7 +283,7 @@ import {
   extensionToFiletype,
   infoStringToFiletype,
   pathToFiletype,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const rust = pathToFiletype("src/main.rs")
 const typescript = extToFiletype(".TS")
@@ -308,7 +308,7 @@ mean that a parser is registered.
 
 ## Manage assets at build time
 
-`@opentui/core/tree-sitter/update-assets` exports `updateAssets`, `runUpdateAssetsCli`, and `UpdateOptions`. This Bun
+`@romatui/core/tree-sitter/update-assets` exports `updateAssets`, `runUpdateAssetsCli`, and `UpdateOptions`. This Bun
 entry point downloads or copies parsers, combines each query list, and generates a TypeScript asset loader.
 
 Use immutable URLs in the parser configuration:
@@ -332,7 +332,7 @@ Use immutable URLs in the parser configuration:
 The package does not publish a command in its `bin` map. Create a Bun script that imports the public entry point:
 
 ```typescript
-import { runUpdateAssetsCli } from "@opentui/core/tree-sitter/update-assets"
+import { runUpdateAssetsCli } from "@romatui/core/tree-sitter/update-assets"
 
 await runUpdateAssetsCli()
 ```
@@ -352,7 +352,7 @@ The CLI accepts `--config`, `--assets`, `--output`, and `--help`. Run it at buil
 You can also call the build helper directly:
 
 ```typescript
-import { updateAssets } from "@opentui/core/tree-sitter/update-assets"
+import { updateAssets } from "@romatui/core/tree-sitter/update-assets"
 
 await updateAssets({
   configPath: "./parsers-config.json",
@@ -369,7 +369,7 @@ The generated module exports `getParsers()` and `defaultParserAssetPaths`. Regis
 initializes:
 
 ```typescript
-import { addDefaultParsers } from "@opentui/core"
+import { addDefaultParsers } from "@romatui/core"
 import { getParsers } from "./parsers.js"
 
 addDefaultParsers(await getParsers())
@@ -384,7 +384,7 @@ See [Package entry points](/docs/reference/package-entrypoints) for the publishe
 | Field         | Type            | Default                        |
 | ------------- | --------------- | ------------------------------ |
 | `dataPath`    | `string`        | Required for a custom client   |
-| `workerPath`  | `string \| URL` | Resolved OpenTUI parser worker |
+| `workerPath`  | `string \| URL` | Resolved RomaTui parser worker |
 | `initTimeout` | `number`        | `10000` milliseconds           |
 
 The client selects its worker path in this order:
@@ -392,7 +392,7 @@ The client selects its worker path in this order:
 1. The `workerPath` client option
 2. The `OTUI_TREE_SITTER_WORKER_PATH` environment value
 3. The build-time `OTUI_TREE_SITTER_WORKER_PATH` global
-4. The default OpenTUI runtime asset
+4. The default RomaTui runtime asset
 
 On Node.js, a plain relative `workerPath` string resolves from the current working directory. Pass `new URL(path,
 import.meta.url)` for a module-relative worker.

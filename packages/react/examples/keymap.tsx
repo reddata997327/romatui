@@ -7,14 +7,14 @@ import {
   type KeyEvent,
   type Renderable,
   type TextareaRenderable,
-} from "@opentui/core"
-import { type ActiveKey, type Binding, type Command } from "@opentui/keymap"
-import * as addons from "@opentui/keymap/addons/opentui"
-import type { ExCommandPayload } from "@opentui/keymap/addons/opentui"
-import { formatKeySequence } from "@opentui/keymap/extras"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
-import { KeymapProvider, useActiveKeys, useBindings, useKeymap, usePendingSequence } from "@opentui/keymap/react"
-import { createRoot, useRenderer } from "@opentui/react"
+} from "@romatui/core"
+import { type ActiveKey, type Binding, type Command } from "@romatui/keymap"
+import * as addons from "@romatui/keymap/addons/romatui"
+import type { ExCommandPayload } from "@romatui/keymap/addons/romatui"
+import { formatKeySequence } from "@romatui/keymap/extras"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
+import { KeymapProvider, useActiveKeys, useBindings, useKeymap, usePendingSequence } from "@romatui/keymap/react"
+import { createRoot, useRenderer } from "@romatui/react"
 import {
   useCallback,
   useEffect,

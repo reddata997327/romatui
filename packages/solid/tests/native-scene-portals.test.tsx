@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it } from "bun:test"
-import { BoxRenderable, TextRenderable, type Renderable } from "@opentui/core"
-import { createTestRenderer, ManualClock } from "@opentui/core/testing"
+import { BoxRenderable, TextRenderable, type Renderable } from "@romatui/core"
+import { createTestRenderer, ManualClock } from "@romatui/core/testing"
 import { batch, createContext, createSignal, onCleanup, Show, useContext } from "solid-js"
 import { Portal, render, useRenderer } from "../index.js"
 

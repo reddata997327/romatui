@@ -1,5 +1,5 @@
-import { render } from "@opentui/solid"
-import { ConsolePosition } from "@opentui/core"
+import { render } from "@romatui/solid"
+import { ConsolePosition } from "@romatui/core"
 import ExampleSelector from "./components/ExampleSelector.js"
 
 // Uncomment to debug solidjs reconciler

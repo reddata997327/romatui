@@ -16,7 +16,7 @@ import { variants } from "./variants.js"
 const scriptRoot = dirname(fileURLToPath(import.meta.url))
 const nativeRoot = resolve(scriptRoot, "../../native")
 export const outputPath = resolve(scriptRoot, "../src/native-abi.generated.ts")
-export const rustOutputPath = resolve(scriptRoot, "../../rust/crates/opentui-sys/src/generated.rs")
+export const rustOutputPath = resolve(scriptRoot, "../../rust/crates/romatui-sys/src/generated.rs")
 const archNames: Record<string, string> = { x64: "x86_64", arm64: "aarch64" }
 const osNames: Record<string, string> = { linux: "linux-musl", darwin: "macos", win32: "windows-gnu" }
 
@@ -85,7 +85,7 @@ export function compileHeader(options: { header?: string; allTargets?: boolean }
   const temporary = mkdtempSync(join(nativeRoot, ".zig-cache/native-abi-"))
   try {
     const headerPath =
-      options.header === undefined ? join(nativeRoot, "include/opentui.h") : join(temporary, "opentui.h")
+      options.header === undefined ? join(nativeRoot, "include/romatui.h") : join(temporary, "romatui.h")
     if (options.header !== undefined) writeFileSync(headerPath, options.header)
     const translatedPath = join(temporary, "header.zig")
     const target = `${hostArch}-${hostOS}`
@@ -105,7 +105,7 @@ export function compileHeader(options: { header?: string; allTargets?: boolean }
     const abi: HeaderABI = JSON.parse(json)
     // Translate-C 0.16 drops some callback conventions, including inline parameter types.
     const callbacks = new Map<string, string>()
-    const declarations = ['#include "opentui.h"', "#include <stddef.h>"]
+    const declarations = ['#include "romatui.h"', "#include <stddef.h>"]
     const prototype = (signature: Signature, name = "") => {
       const args = signature.args.map((type) => cType(type, callbacks)).join(", ") || "void"
       return `${cType(signature.returns, callbacks)} (*${name})(${args})`
@@ -282,7 +282,7 @@ export async function generateNativeABI(
     nativeConstants: abi.constants,
   }
   const source =
-    "// Generated from packages/native/include/opentui.h and scripts/native-abi-pointers.ts.\n" +
+    "// Generated from packages/native/include/romatui.h and scripts/native-abi-pointers.ts.\n" +
     "// Run `bun run generate:abi` in packages/core. Do not edit.\n" +
     "// Inspect audit input: bun scripts/native-abi.ts --audit\n" +
     `// ABI audit SHA-256: ${fingerprint}\n\n` +
@@ -308,7 +308,7 @@ export function verifyNativeABI(typescript: string, rust: string): void {
   if (stale.length > 0) {
     throw new Error(
       `Stale generated ABI: ${stale.map(([path]) => basename(path)).join(", ")}; run bun run generate:abi in packages/core.\n` +
-        "Review ../native/include/opentui.h and scripts/native-abi-pointers.ts changes; " +
+        "Review ../native/include/romatui.h and scripts/native-abi-pointers.ts changes; " +
         "inspect compiler ABI and ownership with bun scripts/native-abi.ts --audit.",
     )
   }
@@ -320,7 +320,7 @@ if (import.meta.main) {
     throw new Error("Expected --check, --all-targets and/or --audit")
   const abi = compileHeader({ allTargets: args.includes("--all-targets") })
   const generated = await generateNativeABI(abi)
-  const rust = generateRustABI(abi, readFileSync(join(nativeRoot, "include/opentui.h")))
+  const rust = generateRustABI(abi, readFileSync(join(nativeRoot, "include/romatui.h")))
   if (args.includes("--check")) verifyNativeABI(generated, rust)
   else if (!args.includes("--audit")) {
     writeFileSync(outputPath, generated)

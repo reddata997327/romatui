@@ -1,5 +1,5 @@
-import { createCliRenderer, type ASCIIFontName } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer, type ASCIIFontName } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 import { useState } from "react"
 
 export const App = () => {

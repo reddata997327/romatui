@@ -1,5 +1,5 @@
 ---
-title: What's Next for OpenTUI
+title: What's Next for RomaTui
 description: "Three milestones: move the render tree into the native Zig core, add Node compatibility, and optimize text rendering."
 date: 2026-07-20
 author: kmdr
@@ -8,7 +8,7 @@ tags: [roadmap, internals, zig, node, performance]
 
 import ScrollbackRecording from "../../components/ScrollbackRecording.astro"
 
-Over the last few months OpenTUI gained a lot of stability improvements, new
+Over the last few months RomaTui gained a lot of stability improvements, new
 unnecessary but fun features like live audio streaming, and useful features like
 rendering to the scrollback buffer mixed with a live TUI, called footer mode.
 Overall the feature set enables building large and complex applications. React
@@ -32,7 +32,7 @@ bindings. This reduces the TypeScript bindings to a very thin layer, with all
 the behavioural logic living in the native binary.
 
 <ScrollbackRecording
-  label="Color space explorer rendered in OpenTUI"
+  label="Color space explorer rendered in RomaTui"
   stories={[
     {
       src: "/recordings/color-space-explorer.json",
@@ -50,7 +50,7 @@ Whole passes and their state need to move together.
 
 We took a big step towards this recently by building yoga-layout into the native
 binary. It exposes part of the official yoga-layout TypeScript package via FFI —
-only the API surface that is actually used by OpenTUI, covered by the test suite
+only the API surface that is actually used by RomaTui, covered by the test suite
 of the original yoga-layout package. This already gave a median speedup of
 ~2.5x, and up to 30x for narrow scenarios. The yoga-layout integration is useful
 beyond the speedup: built-in text and editor measurement can now happen entirely
@@ -96,7 +96,7 @@ AArch64 has room for seven GP and eight FP arguments. Anything that spills onto
 the stack falls back to a slower path.
 
 These are Node fast-path restrictions, not general FFI restrictions. Bun also
-does not support passing structs by value through its current FFI API. OpenTUI
+does not support passing structs by value through its current FFI API. RomaTui
 uses `bun-ffi-structs` to pack ABI-aligned struct data into an `ArrayBuffer` and
 passes a pointer instead. Despite the name, the package also works with Node.
 
@@ -128,11 +128,11 @@ rope. Styles are represented separately as highlights. A `TextBufferView` then
 wraps the rope into visual lines, which are drawn into the visible buffer.
 
 <ScrollbackRecording
-  label="OpenTUI wordmark rendered in a terminal"
+  label="RomaTui wordmark rendered in a terminal"
   stories={[
     {
       src: "/recordings/anomaly.json",
-      title: "OpenTUI",
+      title: "RomaTui",
       tone: "inherit",
       fadeLeft: 0.08,
       fadeRight: 0.08,
@@ -184,4 +184,4 @@ To achieve all of this we might break public interfaces. Thanks to OpenCode and
 a lot of good models, migration to a new version with breaking changes mostly is
 not an issue anymore.
 
-What do you want to see next for OpenTUI?
+What do you want to see next for RomaTui?

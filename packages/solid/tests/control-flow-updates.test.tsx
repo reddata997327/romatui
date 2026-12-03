@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test"
-import { TextNodeRenderable, TextRenderable } from "@opentui/core"
+import { TextNodeRenderable, TextRenderable } from "@romatui/core"
 import { createSignal, For, Match, Show, Switch } from "solid-js"
 import { testRender } from "../index.js"
 

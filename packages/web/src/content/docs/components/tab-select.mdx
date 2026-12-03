@@ -13,7 +13,7 @@ Focus the component to receive keyboard input.
 
 | Field           | Availability               |
 | --------------- | -------------------------- |
-| Package         | `@opentui/core`            |
+| Package         | `@romatui/core`            |
 | Core renderable | `TabSelectRenderable`      |
 | React           | `<tab-select>` (automatic) |
 | Solid           | `<tab_select>` (automatic) |
@@ -24,7 +24,7 @@ Focus the component to receive keyboard input.
 ### Renderable API
 
 ```typescript
-import { TabSelectRenderable, TabSelectRenderableEvents, createCliRenderer } from "@opentui/core"
+import { TabSelectRenderable, TabSelectRenderableEvents, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -72,7 +72,7 @@ When focused, the tab select responds to these keys:
 Emitted when the user presses Enter on a tab:
 
 ```typescript
-import { TabSelectRenderableEvents, type TabSelectOption } from "@opentui/core"
+import { TabSelectRenderableEvents, type TabSelectOption } from "@romatui/core"
 
 tabs.on(TabSelectRenderableEvents.ITEM_SELECTED, (index: number, option: TabSelectOption) => {
   console.log(`Selected tab ${index}: ${option.name}`)
@@ -85,7 +85,7 @@ tabs.on(TabSelectRenderableEvents.ITEM_SELECTED, (index: number, option: TabSele
 Emitted after successful movement or a valid `setSelectedIndex()` call:
 
 ```typescript
-import { TabSelectRenderableEvents, type TabSelectOption } from "@opentui/core"
+import { TabSelectRenderableEvents, type TabSelectOption } from "@romatui/core"
 
 tabs.on(TabSelectRenderableEvents.SELECTION_CHANGED, (index: number, option: TabSelectOption) => {
   console.log(`Hovering: ${option.name}`)
@@ -128,7 +128,7 @@ import {
   TabSelectRenderableEvents,
   TextRenderable,
   createCliRenderer,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const renderer = await createCliRenderer()
 

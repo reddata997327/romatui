@@ -8,7 +8,7 @@ skill:
 
 # Animation and Timeline
 
-OpenTUI animates mutable numeric properties with `Timeline`. Each renderer can own an independent timeline engine.
+RomaTui animates mutable numeric properties with `Timeline`. Each renderer can own an independent timeline engine.
 
 Use a timeline for numeric renderable properties or application state. The API mutates each target directly.
 
@@ -17,7 +17,7 @@ Use a timeline for numeric renderable properties or application state. The API m
 Pass the renderer when you create a registered timeline.
 
 ```typescript
-import { BoxRenderable, createCliRenderer, createTimeline, getTimelineEngine } from "@opentui/core"
+import { BoxRenderable, createCliRenderer, createTimeline, getTimelineEngine } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const engine = getTimelineEngine(renderer)
@@ -84,17 +84,17 @@ import {
   type EasingFunctions,
   type JSAnimation,
   type TimelineOptions,
-} from "@opentui/core"
+} from "@romatui/core"
 ```
 
 Framework hooks use their framework package roots:
 
 ```tsx
-import { useTimeline } from "@opentui/react"
+import { useTimeline } from "@romatui/react"
 ```
 
 ```tsx
-import { useTimeline } from "@opentui/solid"
+import { useTimeline } from "@romatui/solid"
 ```
 
 ## Choose a constructor
@@ -136,7 +136,7 @@ A longer timeline stays active after all its items finish. Its `onComplete` runs
 
 Additional numeric keys in `properties` are animation end values. The timeline ignores non-numeric end values.
 
-When the item first becomes active, OpenTUI reads each matching top-level target property. It captures only existing numeric values.
+When the item first becomes active, RomaTui reads each matching top-level target property. It captures only existing numeric values.
 
 The target properties must remain writable numbers. A missing or non-numeric initial property can produce `NaN`, and a read-only property can throw.
 
@@ -175,7 +175,7 @@ Use a positive integer for numeric `loop`. `false`, `undefined`, and `1` all run
 | `progress`    | Eased forward progress before `alternate` reverses assignment |
 | `currentTime` | Current time of this timeline                                 |
 
-Back and elastic easing can make `progress` less than `0` or greater than `1`. OpenTUI clamps the easing input itself to `0..1`.
+Back and elastic easing can make `progress` less than `0` or greater than `1`. RomaTui clamps the easing input itself to `0..1`.
 
 Callbacks run synchronously inside `update()`. A thrown error propagates to the caller of `update()`.
 
@@ -220,7 +220,7 @@ Strings do not name labels or relative positions. Use finite non-negative number
 
 `call(callback, startTime?)` runs the callback once when timeline time reaches its start. A loop or restart resets that execution flag.
 
-`once(target, properties)` adds an animation at the current timeline time. OpenTUI removes that item after its completion.
+`once(target, properties)` adds an animation at the current timeline time. RomaTui removes that item after its completion.
 
 Normal completed items and callbacks remain in `items`. Only a completed `once` animation removes itself.
 
@@ -252,7 +252,7 @@ Use finite non-negative values for `deltaTime`, item `duration`, `loopDelay`, an
 
 A large delta evaluates each item once for that update. It can skip intermediate `onUpdate` and `onLoop` calls across multiple cycles.
 
-For a looping timeline, OpenTUI keeps only the final duration overshoot. Large deltas do not replay every skipped parent loop.
+For a looping timeline, RomaTui keeps only the final duration overshoot. Large deltas do not replay every skipped parent loop.
 
 ## Timeline state
 
@@ -269,7 +269,7 @@ For a looping timeline, OpenTUI keeps only the final duration overshoot. Large d
 | `loop`         | Parent loop flag                                          |
 | `synced`       | Whether another timeline claimed this timeline as a child |
 
-Prefer the methods for state transitions. Direct item-array mutation relies on internal item shapes that OpenTUI does not export.
+Prefer the methods for state transitions. Direct item-array mutation relies on internal item shapes that RomaTui does not export.
 
 ## Sync child timelines
 
@@ -370,7 +370,7 @@ Each frame runs animation-frame callbacks first. It then runs callbacks from `re
 
 A thrown animation-frame callback error stops that frame. The renderer emits `render:error`, or logs the error when the event has no listener.
 
-OpenTUI no longer installs or replaces process-global `requestAnimationFrame`, `cancelAnimationFrame`, or `window` properties. Migrate terminal applications to the renderer methods. OpenTUI does not change browser animation APIs.
+RomaTui no longer installs or replaces process-global `requestAnimationFrame`, `cancelAnimationFrame`, or `window` properties. Migrate terminal applications to the renderer methods. RomaTui does not change browser animation APIs.
 
 After each animation-frame callback and each `setFrameCallback()` callback, the renderer yields to the shared Session scheduler. Between callbacks, that scheduler runs ready work for every Session that shares it. It parks Sessions that wait for output or host replies. It cannot interrupt a synchronous JavaScript callback. Long callbacks and large timelines still delay that work.
 

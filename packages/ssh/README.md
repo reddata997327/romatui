@@ -1,16 +1,16 @@
-# @opentui/ssh
+# @romatui/ssh
 
-Serve OpenTUI apps over SSH.
+Serve RomaTui apps over SSH.
 
-`@opentui/ssh` gives each incoming SSH shell its own OpenTUI
+`@romatui/ssh` gives each incoming SSH shell its own RomaTui
 [`CliRenderer`](../core). The renderer reads input from the SSH channel, writes
 output to it, and tracks the size of the client's PTY. You choose what to render.
-The package depends only on `@opentui/core`, not on `@opentui/react` or
-`@opentui/solid`, so the same server works with all three.
+The package depends only on `@romatui/core`, not on `@romatui/react` or
+`@romatui/solid`, so the same server works with all three.
 
 ```ts
-import { createServer } from "@opentui/ssh"
-import { BoxRenderable, TextRenderable } from "@opentui/core"
+import { createServer } from "@romatui/ssh"
+import { BoxRenderable, TextRenderable } from "@romatui/core"
 
 const server = createServer({
   hostKey: { path: "./host_key" }, // auto-generated & persisted on first run
@@ -33,12 +33,12 @@ ssh -p 2222 localhost
 ## Install
 
 ```sh
-bun add @opentui/ssh
+bun add @romatui/ssh
 # or
-npm install @opentui/ssh
+npm install @romatui/ssh
 ```
 
-`@opentui/core` is a peer dependency. Supported runtimes are Bun ≥ 1.3.14 and
+`@romatui/core` is a peer dependency. Supported runtimes are Bun ≥ 1.3.14 and
 Node.js ≥ 26.4.0. CI runs the SSH integration suite with Bun on macOS, Linux,
 and Windows. CI also installs the packed ESM packages and runs a real renderer
 session with Node.js and Bun. Start Node applications that create renderers
@@ -148,7 +148,7 @@ The package gives you a `CliRenderer`. You mount any front-end on
 `session.renderer`. Runnable versions of all three are in
 [`examples/`](./examples).
 
-### Imperative (`@opentui/core`)
+### Imperative (`@romatui/core`)
 
 ```ts
 createServer().serve((session) => {
@@ -158,13 +158,13 @@ createServer().serve((session) => {
 })
 ```
 
-### React (`@opentui/react`)
+### React (`@romatui/react`)
 
 `createRoot` adopts the existing renderer as it is. See
 [`examples/react.tsx`](./examples/react.tsx).
 
 ```tsx
-import { createRoot } from "@opentui/react"
+import { createRoot } from "@romatui/react"
 
 createServer().serve((session) => {
   const root = createRoot(session.renderer)
@@ -173,14 +173,14 @@ createServer().serve((session) => {
 })
 ```
 
-### Solid (`@opentui/solid`)
+### Solid (`@romatui/solid`)
 
 `render(node, renderer)` checks `instanceof CliRenderer` and **adopts** the
 renderer you pass. The app draws onto the SSH channel, not the host terminal.
 See [`examples/solid.tsx`](./examples/solid.tsx).
 
 ```tsx
-import { render } from "@opentui/solid"
+import { render } from "@romatui/solid"
 
 createServer().serve(async (session) => {
   // Solid disposes its root when the renderer is destroyed, so there is nothing to wire.
@@ -188,7 +188,7 @@ createServer().serve(async (session) => {
 })
 ```
 
-> `@opentui/react` and `@opentui/solid` are **not** runtime dependencies of this
+> `@romatui/react` and `@romatui/solid` are **not** runtime dependencies of this
 > package. The framework examples use workspace dev dependencies only to show
 > the hand-off. Run the Solid example with
 > `bun run packages/ssh/examples/solid.tsx`. Its launcher registers the required
@@ -224,7 +224,7 @@ you configure):
 | `password: (ctx) => boolean`                      | Password check over `{ username, password }`.                                                                                      |
 | `keyboardInteractive: (ctx) => boolean`           | Prompt/response flow.                                                                                                              |
 
-> `@opentui/ssh` verifies public-key signatures itself, because `ssh2` does not.
+> `@romatui/ssh` verifies public-key signatures itself, because `ssh2` does not.
 > So `publicKey: "any"` proves possession of the private key instead of trusting
 > a claimed key.
 
@@ -251,7 +251,7 @@ not return it.
    handler reads all of them.
 
 ```ts
-import { createServer, type Middleware } from "@opentui/ssh"
+import { createServer, type Middleware } from "@romatui/ssh"
 
 // SETUP/TEARDOWN — author a reusable middleware by typing it as `Middleware`. Before
 // next() is setup; the finally (after next() resolves when the session closes) is teardown.
@@ -292,14 +292,14 @@ Middleware sees a `MiddlewareSession` without the renderer. Only the handler's
 
 ### Built-in: `logging`
 
-`@opentui/ssh` includes one ready-made middleware. `logging()` is a
+`@romatui/ssh` includes one ready-made middleware. `logging()` is a
 setup/teardown link. It emits a `connect` event on entry and a `disconnect` event
 (with duration) on teardown. It **only observes**. It never reports errors, so
 `onError` stays the single error sink. A throwing handler is logged as a normal
 disconnect _and_ still goes to `onError`.
 
 ```ts
-import { createServer, logging } from "@opentui/ssh"
+import { createServer, logging } from "@romatui/ssh"
 
 createServer({ auth: { publicKey: "any" } })
   .use(logging()) // one line per event to console.log…
@@ -397,7 +397,7 @@ const server = createServer({
   listener.
 
 ```
-@opentui/ssh  ▸  ssh://localhost:2222
+@romatui/ssh  ▸  ssh://localhost:2222
 host key      SHA256:nThbg6kX…0bGQ  (ssh-ed25519, generated ./host_key)
 auth          publickey, password
 authorized    2 keys  ·  SHA256:abc… SHA256:def…

@@ -37,7 +37,7 @@ Kitty graphics send pixels base64-encoded in escape sequences by default.
 - `KittyImageTransport::File` writes them to a temporary file that the terminal reads, which suits video frames.
 
 ```rust
-use opentui::native::KittyImageTransport;
+use romatui::native::KittyImageTransport;
 
 app.set_kitty_image_transport(KittyImageTransport::File);
 ```
@@ -81,7 +81,7 @@ That stays true when the app serves a remote client over SSH.
 It decodes WAV, MP3, and FLAC files and mixes up to 32 sounds at once at 48 kHz:
 
 ```rust
-use opentui::audio::Audio;
+use romatui::audio::Audio;
 
 let audio = Audio::new(app.session().context())?;
 let bell = audio.load(&std::fs::read("bell.mp3")?)?;
@@ -100,7 +100,7 @@ Nothing plays, and the test calls `mix` to check what would have played.
 `TerminalView` runs a program, such as a shell, on a pseudo-terminal and shows its screen inside your app:
 
 ```rust
-let terminal = TerminalView::new(&app).grow(1.0).spawn(opentui::pty::shell())?;
+let terminal = TerminalView::new(&app).grow(1.0).spawn(romatui::pty::shell())?;
 terminal.on_exit(|cx, _status| cx.quit());
 app.on_key_capture(|cx, key| {
     if key.matches("ctrl+q") {
@@ -124,7 +124,7 @@ Otherwise the mouse works on the view:
 - The wheel scrolls back through the output. At the live screen or the top of the history, the wheel scrolls the surrounding `ScrollBox` instead.
 - `TerminalView::viewport` returns where the view is in the scrollback.
 
-`spawn` starts the command with `opentui::pty::Pty`, in a new session on a new pseudo-terminal.
+`spawn` starts the command with `romatui::pty::Pty`, in a new session on a new pseudo-terminal.
 Its input and output move on a background thread, so the program never blocks the event loop.
 Dropping the widget hangs up the program.
 

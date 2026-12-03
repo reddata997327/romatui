@@ -215,7 +215,7 @@ function buildNodeBenchmark(): void {
       sourcePath,
       "--target=node",
       `--outdir=${buildDir}`,
-      "--external=@opentui/core-*",
+      "--external=@romatui/core-*",
       "--external=web-tree-sitter",
     ],
     { cwd: packageRoot, encoding: "utf8" },
@@ -229,7 +229,7 @@ function runChild(
   round: number,
   verifyOnly = false,
 ): ChildPayload & { wallMs: number } {
-  const resultPath = join(tmpdir(), `opentui-render-benchmark-${process.pid}-${runtime}-${round}-${scenario.name}.json`)
+  const resultPath = join(tmpdir(), `romatui-render-benchmark-${process.pid}-${runtime}-${round}-${scenario.name}.json`)
   rmSync(resultPath, { force: true })
 
   const command =

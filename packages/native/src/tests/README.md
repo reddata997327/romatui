@@ -1,6 +1,6 @@
 # Test Suite
 
-This directory contains the test suite for the OpenTUI Zig components.
+This directory contains the test suite for the RomaTui Zig components.
 
 ### Run All Tests
 

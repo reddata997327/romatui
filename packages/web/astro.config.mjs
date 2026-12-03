@@ -48,7 +48,7 @@ function grayscaleTheme({ name, type, foreground, background, literal, comment }
 }
 
 const codeLight = grayscaleTheme({
-  name: "opentui-light",
+  name: "romatui-light",
   type: "light",
   foreground: "#000000",
   background: "#ffffff",
@@ -57,7 +57,7 @@ const codeLight = grayscaleTheme({
 })
 
 const codeDark = grayscaleTheme({
-  name: "opentui-dark",
+  name: "romatui-dark",
   type: "dark",
   foreground: "#ededed",
   background: "#000000",
@@ -67,7 +67,7 @@ const codeDark = grayscaleTheme({
 
 // Blue tint: the grayscale ramp shifted onto the ink hue.
 const codeBlue = grayscaleTheme({
-  name: "opentui-blue",
+  name: "romatui-blue",
   type: "light",
   foreground: "#1131e9",
   background: "#ffffff",
@@ -76,7 +76,7 @@ const codeBlue = grayscaleTheme({
 })
 
 const codeCobalt = {
-  name: "opentui-cobalt",
+  name: "romatui-cobalt",
   type: "light",
   colors: {
     "editor.foreground": "#200f1a",
@@ -123,10 +123,10 @@ const codeCobalt = {
 // scripts/build-site.ts writes the sitemap after it merges the channels.
 export default defineConfig({
   integrations: [mdx()],
-  site: "https://opentui.com",
+  site: "https://romatui.com",
   build: {
     // The release channel's build keeps its assets under /docs so its tree can be merged into the main build.
-    assets: process.env.OPENTUI_ASTRO_ASSETS || "_astro",
+    assets: process.env.ROMATUI_ASTRO_ASSETS || "_astro",
   },
   vite: {
     server: {

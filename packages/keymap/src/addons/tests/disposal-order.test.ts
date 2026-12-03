@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { TextareaRenderable } from "@opentui/core"
-import { createTestRenderer, type TestRenderer } from "@opentui/core/testing"
+import { TextareaRenderable } from "@romatui/core"
+import { createTestRenderer, type TestRenderer } from "@romatui/core/testing"
 import {
   registerAliasesField,
   registerBackspacePopsPendingSequence,
@@ -15,10 +15,10 @@ import {
   registerMetadataFields,
   registerTimedLeader,
   registerUnresolvedCommandWarnings,
-} from "@opentui/keymap/addons"
-import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@opentui/keymap/addons/opentui"
-import { Keymap } from "@opentui/keymap"
-import { createDefaultOpenTuiKeymap, createOpenTuiKeymapHost } from "@opentui/keymap/opentui"
+} from "@romatui/keymap/addons"
+import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@romatui/keymap/addons/romatui"
+import { Keymap } from "@romatui/keymap"
+import { createDefaultOpenTuiKeymap, createOpenTuiKeymapHost } from "@romatui/keymap/romatui"
 import { createDiagnosticHarness } from "../../tests/diagnostic-harness.js"
 
 const diagnostics = createDiagnosticHarness()
