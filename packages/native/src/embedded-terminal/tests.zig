@@ -409,7 +409,7 @@ test "embedded terminal selection highlights text without unused cells" {
             .highlight = .{ "##......", "........", "........" },
         },
         .{
-            // Unicode 17 widths, as in OpenTUI text: U+1F6D9 is unassigned (1 cell), and a consonant after
+            // Unicode 17 widths, as in RomaTui text: U+1F6D9 is unassigned (1 cell), and a consonant after
             // U+1CF5 starts its own cell.
             .output = "a\u{1F6D9}b\u{1CF5}\u{0915}",
             .text = "a\u{1F6D9}b\u{1CF5}\u{0915}",

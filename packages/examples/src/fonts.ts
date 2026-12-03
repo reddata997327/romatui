@@ -6,8 +6,8 @@ import {
   RGBA,
   TextRenderable,
   type KeyEvent,
-} from "@opentui/core"
-import { renderFontToFrameBuffer } from "@opentui/core"
+} from "@romatui/core"
+import { renderFontToFrameBuffer } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let scrollY = 0

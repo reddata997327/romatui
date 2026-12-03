@@ -14,7 +14,7 @@ See [Built-in keymap addons](/docs/keymap/addons) for the shipped inventory.
 ## Addon shape
 
 ```ts
-import type { Keymap, KeymapEvent } from "@opentui/keymap"
+import type { Keymap, KeymapEvent } from "@romatui/keymap"
 
 export function registerModeField<TTarget extends object, TEvent extends KeymapEvent>(
   keymap: Keymap<TTarget, TEvent>,
@@ -484,11 +484,11 @@ The [Keymap hosts](/docs/keymap/hosts) page defines focus, target destruction, r
 
 ## Testing addons
 
-Use `@opentui/keymap/testing` for host-independent addon tests.
+Use `@romatui/keymap/testing` for host-independent addon tests.
 `createTestKeymap({ defaultKeys: true })` returns a keymap, fake host, root target, diagnostic capture, and cleanup function.
 
 ```ts
-import { createTestKeymap } from "@opentui/keymap/testing"
+import { createTestKeymap } from "@romatui/keymap/testing"
 import { registerMyAddon } from "./my-addon"
 
 const { keymap, host, diagnostics, cleanup } = createTestKeymap({ defaultKeys: true })
@@ -522,7 +522,7 @@ Test these observable behaviors:
 - Target and host destruction release retained resources.
 - Disposers remain safe before and after host destruction.
 
-Use an adapter-specific test only when the addon depends on HTML or OpenTUI behavior.
+Use an adapter-specific test only when the addon depends on HTML or RomaTui behavior.
 See [Testing](/docs/core-concepts/testing) for renderer, input, and lifecycle tests.
 
 ## Reserved field names

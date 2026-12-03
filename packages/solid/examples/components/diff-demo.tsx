@@ -1,5 +1,5 @@
-import { RGBA, SyntaxStyle, RenderableEvents, type DiffRenderable } from "@opentui/core"
-import { useKeyboard, useRenderer } from "@opentui/solid"
+import { RGBA, SyntaxStyle, RenderableEvents, type DiffRenderable } from "@romatui/core"
+import { useKeyboard, useRenderer } from "@romatui/solid"
 import { createSignal, onCleanup } from "solid-js"
 
 interface DiffTheme {

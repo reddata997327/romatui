@@ -1,6 +1,6 @@
-import type { RuntimeModuleEntry } from "@opentui/core/runtime-plugin"
-import * as threeRuntime from "@opentui/three"
+import type { RuntimeModuleEntry } from "@romatui/core/runtime-plugin"
+import * as threeRuntime from "@romatui/three"
 
 export const runtimeModules = {
-  "@opentui/three": threeRuntime,
+  "@romatui/three": threeRuntime,
 } satisfies Record<string, RuntimeModuleEntry>

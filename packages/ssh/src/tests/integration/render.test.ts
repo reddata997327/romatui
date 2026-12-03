@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { BoxRenderable, TextRenderable } from "@opentui/core"
+import { BoxRenderable, TextRenderable } from "@romatui/core"
 import { createServer } from "../../index.js"
 import type { Session } from "../../types.js"
 import { createHarness, HOST_KEY, waitFor } from "../support.js"

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test"
 import { act, useState } from "react"
 import { fileURLToPath } from "node:url"
-import { VideoRenderable, resolveRenderLib } from "@opentui/core"
+import { VideoRenderable, resolveRenderLib } from "@romatui/core"
 import { testRender } from "../src/test-utils.js"
 
 const VIDEO_FIXTURE = fileURLToPath(
@@ -12,7 +12,7 @@ let testSetup: Awaited<ReturnType<typeof testRender>> | undefined
 
 // Logs native opens with their flags (1: no audio) and play calls, in order.
 function logNativeVideo(): { log: string[]; restore: () => void } {
-  const symbols = (resolveRenderLib() as any).opentui.symbols
+  const symbols = (resolveRenderLib() as any).romatui.symbols
   const log: string[] = []
   const spies = ["ot_video_open", "ot_video_play"].map((name) => {
     const original = symbols[name]
@@ -66,7 +66,7 @@ describe("React Renderer | video element", () => {
     let update: () => void = () => {}
 
     function App() {
-      const [props, setProps] = useState({ source: "/nonexistent/opentui-missing.mp4", audio: true })
+      const [props, setProps] = useState({ source: "/nonexistent/romatui-missing.mp4", audio: true })
       update = () => setProps({ source: VIDEO_FIXTURE, audio: false })
       return (
         <video

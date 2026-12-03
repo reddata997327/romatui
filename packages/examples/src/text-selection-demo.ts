@@ -15,7 +15,7 @@ import {
   magenta,
   type KeyEvent,
   type Selection,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let mainContainer: BoxRenderable | null = null

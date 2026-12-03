@@ -77,7 +77,7 @@ const ATOM_NAMES = [_][]const u8{
     "text/plain",
     "text/plain;charset=utf-8",
     "image/png",
-    "OPENTUI_CLIPBOARD",
+    "ROMATUI_CLIPBOARD",
     "INCR",
     "text/plain;charset=UTF-8",
     "TIMESTAMP",

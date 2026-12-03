@@ -317,7 +317,7 @@ describe("VideoRenderable", () => {
       ["maxFps", 12, "videoSetMaxFps", 12],
     ] as const
     const spies = setters.map(([, , method]) => spyOn(lib, method))
-    const open = spyOn((lib as any).opentui.symbols, "ot_video_open")
+    const open = spyOn((lib as any).romatui.symbols, "ot_video_open")
     try {
       for (const [option, value] of setters) (video as any)[option] = value
       for (const spy of spies) expect(spy).not.toHaveBeenCalled()

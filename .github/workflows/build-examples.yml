@@ -50,8 +50,8 @@ jobs:
           unzip -q npm-packages.zip
 
           # Create node_modules structure
-          mkdir -p node_modules/@opentui
-          mkdir -p packages/core/node_modules/@opentui
+          mkdir -p node_modules/@romatui
+          mkdir -p packages/core/node_modules/@romatui
 
           # Copy core dist (required)
           echo "Copying core dist..."
@@ -77,17 +77,17 @@ jobs:
           test -d "npm-packages/core-native-packages" || (echo "❌ core-native-packages not found in artifact!" && exit 1)
 
           # Remove Bun-managed symlinks first so we can replace them with the prebuilt artifact directories.
-          rm -rf packages/core/node_modules/@opentui/core-darwin-x64
-          rm -rf packages/core/node_modules/@opentui/core-darwin-arm64
-          rm -rf packages/core/node_modules/@opentui/core-linux-x64
-          rm -rf packages/core/node_modules/@opentui/core-linux-arm64
-          rm -rf packages/core/node_modules/@opentui/core-linux-x64-musl
-          rm -rf packages/core/node_modules/@opentui/core-linux-arm64-musl
-          rm -rf packages/core/node_modules/@opentui/core-win32-x64
-          rm -rf packages/core/node_modules/@opentui/core-win32-arm64
+          rm -rf packages/core/node_modules/@romatui/core-darwin-x64
+          rm -rf packages/core/node_modules/@romatui/core-darwin-arm64
+          rm -rf packages/core/node_modules/@romatui/core-linux-x64
+          rm -rf packages/core/node_modules/@romatui/core-linux-arm64
+          rm -rf packages/core/node_modules/@romatui/core-linux-x64-musl
+          rm -rf packages/core/node_modules/@romatui/core-linux-arm64-musl
+          rm -rf packages/core/node_modules/@romatui/core-win32-x64
+          rm -rf packages/core/node_modules/@romatui/core-win32-arm64
 
-          cp -r npm-packages/core-native-packages/* packages/core/node_modules/@opentui/
-          test -n "$(ls -A packages/core/node_modules/@opentui/)" || (echo "❌ No native packages copied!" && exit 1)
+          cp -r npm-packages/core-native-packages/* packages/core/node_modules/@romatui/
+          test -n "$(ls -A packages/core/node_modules/@romatui/)" || (echo "❌ No native packages copied!" && exit 1)
           echo "✅ Native packages copied"
 
           # Copy other package dists (optional)
@@ -106,11 +106,11 @@ jobs:
           ls -lah packages/core/dist/
           ls -lah packages/qrcode/dist/
           ls -lah packages/three/dist/
-          ls -lah packages/core/node_modules/@opentui/
+          ls -lah packages/core/node_modules/@romatui/
 
       - name: Build examples
         env:
-          OPENTUI_EXAMPLES_USE_PREBUILT_ARTIFACTS: "true"
+          ROMATUI_EXAMPLES_USE_PREBUILT_ARTIFACTS: "true"
         run: |
           set -e
           cd packages/examples
@@ -120,10 +120,10 @@ jobs:
         run: |
           set -e
           echo "Verifying example executables..."
-          test -f "packages/examples/dist/darwin-x64/opentui-examples" || (echo "❌ darwin-x64 example missing!" && exit 1)
-          test -f "packages/examples/dist/darwin-arm64/opentui-examples" || (echo "❌ darwin-arm64 example missing!" && exit 1)
-          test -f "packages/examples/dist/linux-x64/opentui-examples" || (echo "❌ linux-x64 example missing!" && exit 1)
-          test -f "packages/examples/dist/windows-x64/opentui-examples.exe" || (echo "❌ windows-x64 example missing!" && exit 1)
+          test -f "packages/examples/dist/darwin-x64/romatui-examples" || (echo "❌ darwin-x64 example missing!" && exit 1)
+          test -f "packages/examples/dist/darwin-arm64/romatui-examples" || (echo "❌ darwin-arm64 example missing!" && exit 1)
+          test -f "packages/examples/dist/linux-x64/romatui-examples" || (echo "❌ linux-x64 example missing!" && exit 1)
+          test -f "packages/examples/dist/windows-x64/romatui-examples.exe" || (echo "❌ windows-x64 example missing!" && exit 1)
 
           echo "✅ All example executables verified"
           echo ""
@@ -153,7 +153,7 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/examples-darwin-x64
-          cp packages/examples/dist/darwin-x64/opentui-examples artifacts/examples-darwin-x64/
+          cp packages/examples/dist/darwin-x64/romatui-examples artifacts/examples-darwin-x64/
           cp artifacts/example-notices/* artifacts/examples-darwin-x64/
           cd artifacts
           zip -r examples-darwin-x64.zip examples-darwin-x64/
@@ -165,7 +165,7 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/examples-darwin-arm64
-          cp packages/examples/dist/darwin-arm64/opentui-examples artifacts/examples-darwin-arm64/
+          cp packages/examples/dist/darwin-arm64/romatui-examples artifacts/examples-darwin-arm64/
           cp artifacts/example-notices/* artifacts/examples-darwin-arm64/
           cd artifacts
           zip -r examples-darwin-arm64.zip examples-darwin-arm64/
@@ -177,7 +177,7 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/examples-linux-x64
-          cp packages/examples/dist/linux-x64/opentui-examples artifacts/examples-linux-x64/
+          cp packages/examples/dist/linux-x64/romatui-examples artifacts/examples-linux-x64/
           cp artifacts/example-notices/* artifacts/examples-linux-x64/
           cd artifacts
           zip -r examples-linux-x64.zip examples-linux-x64/
@@ -189,7 +189,7 @@ jobs:
         run: |
           set -e
           mkdir -p artifacts/examples-windows-x64
-          cp packages/examples/dist/windows-x64/opentui-examples.exe artifacts/examples-windows-x64/
+          cp packages/examples/dist/windows-x64/romatui-examples.exe artifacts/examples-windows-x64/
           cp artifacts/example-notices/* artifacts/examples-windows-x64/
           cd artifacts
           zip -r examples-windows-x64.zip examples-windows-x64/
@@ -206,7 +206,7 @@ jobs:
           test -f artifacts/examples-linux-x64.zip || (echo "❌ examples-linux-x64.zip missing!" && exit 1)
           test -f artifacts/examples-windows-x64.zip || (echo "❌ examples-windows-x64.zip missing!" && exit 1)
           for directory in artifacts/examples-{darwin-x64,darwin-arm64,linux-x64,windows-x64}; do
-            test -f "$directory/LICENSE" || (echo "❌ OpenTUI license missing from $directory" && exit 1)
+            test -f "$directory/LICENSE" || (echo "❌ RomaTui license missing from $directory" && exit 1)
             test -f "$directory/LICENSE-GHOSTTY" || (echo "❌ Ghostty notices missing from $directory" && exit 1)
             test -f "$directory/LICENSE-LIBWEBP" || (echo "❌ libwebp notice missing from $directory" && exit 1)
             test -f "$directory/PATENTS-LIBWEBP" || (echo "❌ libwebp patents missing from $directory" && exit 1)

@@ -15,12 +15,12 @@ import {
   type KeyEvent,
   type Renderable,
   type TextChunk,
-} from "@opentui/core"
-import { type ActiveKey, type Command, type DispatchEvent, type Keymap } from "@opentui/keymap"
-import * as addons from "@opentui/keymap/addons/opentui"
-import { formatKeySequence } from "@opentui/keymap/extras"
-import { getGraphSnapshot, type GraphBinding, type GraphSnapshot } from "@opentui/keymap/extras/graph"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+} from "@romatui/core"
+import { type ActiveKey, type Command, type DispatchEvent, type Keymap } from "@romatui/keymap"
+import * as addons from "@romatui/keymap/addons/romatui"
+import { formatKeySequence } from "@romatui/keymap/extras"
+import { getGraphSnapshot, type GraphBinding, type GraphSnapshot } from "@romatui/keymap/extras/graph"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const P = {

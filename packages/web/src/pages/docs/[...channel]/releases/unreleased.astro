@@ -27,7 +27,7 @@ const modules = [...new Set(groupChanges(changes).map((group) => group.module))]
 
 <Docs
   title="Unreleased changes"
-  description={`API changes on the main branch since OpenTUI ${base}.`}
+  description={`API changes on the main branch since RomaTui ${base}.`}
   headings={modules.map((module) => ({ depth: 3, slug: slugifyHeading(module), text: module }))}
 >
   <h1>Unreleased changes</h1>

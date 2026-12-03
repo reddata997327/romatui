@@ -150,7 +150,7 @@ async function validateNetwork(entries: EntryFile[], violations: string[]) {
       const response = await fetch(url, {
         headers: {
           Accept: "application/vnd.github+json",
-          "User-Agent": "opentui-package-validator",
+          "User-Agent": "romatui-package-validator",
           ...(github && process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
           ...(github ? { "X-GitHub-Api-Version": "2022-11-28" } : {}),
         },

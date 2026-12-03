@@ -42,7 +42,7 @@ index f8857eaf..91b6714c 100644
      float marginColumn,
      const yoga::Config* config);
  
-+// OpenTUI: see Node::heightCapOnlyClamps().
++// RomaTui: see Node::heightCapOnlyClamps().
 +bool canUseMeasurementForLargerHeightCap(
 +    SizingMode widthMode,
 +    float availableWidth,
@@ -60,7 +60,7 @@ index 9762ca4b..dd20a9d0 100644
    child->setLayoutComputedFlexBasisGeneration(generationCount);
  }
  
-+// OpenTUI: a percent resolves against the owner size, which
++// RomaTui: a percent resolves against the owner size, which
 +// canUseMeasurementForLargerHeightCap does not compare.
 +static bool hasPercentBoxLength(const Style& style) {
 +  for (auto dimension : ordinals<Dimension>()) {
@@ -93,7 +93,7 @@ index 9762ca4b..dd20a9d0 100644
        }
      }
 +
-+    // OpenTUI: where Yoga would call the measure function, take a size that
++    // RomaTui: where Yoga would call the measure function, take a size that
 +    // the larger height cap cannot change.
 +    if (cachedResults == nullptr && node->heightCapOnlyClamps() &&
 +        !hasPercentBoxLength(node->style())) {
@@ -171,7 +171,7 @@ index 7c4e7b43..e971de2a 100644
      return measureFunc_ != nullptr;
    }
  
-+  // OpenTUI: the measure function uses an "at most" height only to clamp its
++  // RomaTui: the measure function uses an "at most" height only to clamp its
 +  // result, so a larger cap cannot change a result below the old cap.
 +  bool heightCapOnlyClamps() const {
 +    return heightCapOnlyClamps_;

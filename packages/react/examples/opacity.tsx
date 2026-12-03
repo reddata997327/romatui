@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot, useKeyboard } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot, useKeyboard } from "@romatui/react"
 import { useState, useEffect } from "react"
 
 export default function App() {

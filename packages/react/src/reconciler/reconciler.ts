@@ -1,4 +1,4 @@
-import type { RootRenderable } from "@opentui/core"
+import type { RootRenderable } from "@romatui/core"
 import ReactReconciler from "react-reconciler"
 import { ConcurrentRoot } from "react-reconciler/constants.js"
 import { hostConfig } from "./host-config.js"
@@ -12,7 +12,7 @@ if (process.env["DEV"] === "true") {
     if (error.code === "ERR_MODULE_NOT_FOUND") {
       console.warn(
         `
-The environment variable DEV is set to true, so opentui tried to import \`react-devtools-core\`,
+The environment variable DEV is set to true, so romatui tried to import \`react-devtools-core\`,
 but this failed as it was not installed. Debugging with React DevTools requires it.
 
 To install use this command:

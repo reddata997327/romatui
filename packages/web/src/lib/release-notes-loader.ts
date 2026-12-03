@@ -21,7 +21,7 @@ export interface ReleaseNotesData {
  */
 export function releaseNotesLoader(): Loader {
   return {
-    name: "opentui-release-notes",
+    name: "romatui-release-notes",
     async load(loaderContext) {
       const context = loaderContext as ReleaseLoaderContext
       const directory = new URL("content/docs/releases/", context.config.srcDir)

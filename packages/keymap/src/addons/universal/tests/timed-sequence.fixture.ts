@@ -1,7 +1,7 @@
 import { writeSync } from "node:fs"
-import { createTestRenderer } from "@opentui/core/testing"
-import { registerNeovimDisambiguation, registerTimedLeader } from "@opentui/keymap/addons"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createTestRenderer } from "@romatui/core/testing"
+import { registerNeovimDisambiguation, registerTimedLeader } from "@romatui/keymap/addons"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 
 const [addon, timeout, stall] = process.argv.slice(2)
 const { renderer } = await createTestRenderer({ stdin: process.stdin })

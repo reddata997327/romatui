@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { resolveNativeLibraryPath } from "#opentui/runtime-assets"
+import { resolveNativeLibraryPath } from "#romatui/runtime-assets"
 
 import { ImageError, imageInfo } from "../image.js"
 import { dlopen } from "../platform/ffi.js"

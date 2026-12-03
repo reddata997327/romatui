@@ -3,7 +3,7 @@
     "Terminal reply vectors: what a session reports after a terminal's replies, from terminal_test.zig and the DECRPM rules in terminal.zig. Native (terminal_replies_test.zig) runs this file through the C ABI. A row is [name, reads, expected, context?].",
     "A read is one chunk of terminal input, a string of its bytes. Every byte of a row is part of a reply: none is typed, unless context.keys is \"host\".",
     "The host sets the session up as the bindings do: 20x4 cells, alternate screen, Kitty keyboard flag 1, the DA1 reply sentinel. It expects the sentinel and cursor reports until a DA1 reply arrives, gives each reply to the session as a capability response, and reads the capabilities.",
-    "expected lists what must hold: +NAME or -NAME for a capability flag (OT_CAP_NAME in lowercase) or xtversion (the name came from XTVERSION); width=, multiplexer= and osc52= with the names in opentui.h; name= and version= of the terminal; unchanged: the same record as no reply gives.",
+    "expected lists what must hold: +NAME or -NAME for a capability flag (OT_CAP_NAME in lowercase) or xtversion (the name came from XTVERSION); width=, multiplexer= and osc52= with the names in romatui.h; name= and version= of the terminal; unchanged: the same record as no reply gives.",
     "context.env is the host environment, forwarded in remote mode, or in auto mode with context.mode \"auto\". context.screen \"main\" sets up without the alternate screen. context.pending [\"pixel\"]: the host asked for the pixel size and expects replies until it comes. context.keys \"host\": the row holds a row-1 cursor report after the startup one (CSI 1;2R, CSI 1;3R). Native reports it as a reply while cursor reports are expected; Core types it as a modified F3 (renderer.ts). Only the capabilities are pinned."
   ],
   "rows": [
@@ -198,7 +198,7 @@
       "text sizing from XTVERSION kitty(0.49.2) on the main screen, forced off",
       ["\u001bP>|kitty(0.49.2)\u001b\\"],
       ["-explicit_width", "-scaled_text"],
-      { "screen": "main", "env": { "OPENTUI_FORCE_EXPLICIT_WIDTH": "0" } }
+      { "screen": "main", "env": { "ROMATUI_FORCE_EXPLICIT_WIDTH": "0" } }
     ],
     [
       "text sizing from XTVERSION foot(1.28.0) on the main screen",
@@ -222,7 +222,7 @@
       "text sizing from XTVERSION foot(1.28.0) on the main screen, forced off",
       ["\u001bP>|foot(1.28.0)\u001b\\"],
       ["-explicit_width", "-scaled_text"],
-      { "screen": "main", "env": { "OPENTUI_FORCE_EXPLICIT_WIDTH": "0" } }
+      { "screen": "main", "env": { "ROMATUI_FORCE_EXPLICIT_WIDTH": "0" } }
     ],
     [
       "text sizing from XTVERSION tmux 3.5a on the main screen",
@@ -366,16 +366,16 @@
       ["-kitty_graphics", "name=unknown"]
     ],
     [
-      "OPENTUI_GRAPHICS=0 ignores Kitty graphics",
+      "ROMATUI_GRAPHICS=0 ignores Kitty graphics",
       ["\u001bP>|kitty(0.47.2)\u001b\\", "\u001b_Gi=31337;OK\u001b\\"],
       ["-kitty_graphics"],
-      { "env": { "OPENTUI_GRAPHICS": "0" } }
+      { "env": { "ROMATUI_GRAPHICS": "0" } }
     ],
     [
-      "OPENTUI_GRAPHICS=0 ignores Sixel",
+      "ROMATUI_GRAPHICS=0 ignores Sixel",
       ["\u001bP>|foot(1.20.2)\u001b\\", "\u001b[?62;1;2;4;6c"],
       ["-sixel"],
-      { "env": { "OPENTUI_GRAPHICS": "0" } }
+      { "env": { "ROMATUI_GRAPHICS": "0" } }
     ],
     ["DA1 with Sixel", ["\u001b[?1;2;4c"], ["+sixel"]],
     ["a later DA1 with Sixel", ["\u001b[?62;22c\u001b[?62;1;2;4;6c"], ["+sixel"]],
@@ -578,11 +578,11 @@
       { "env": { "TERM_PROGRAM": "ghostty", "TERM_PROGRAM_VERSION": "1.3.1" }, "mode": "auto" }
     ],
     [
-      "width method: XTVERSION Ghostty 1.3.1 with OPENTUI_FORCE_WCWIDTH",
+      "width method: XTVERSION Ghostty 1.3.1 with ROMATUI_FORCE_WCWIDTH",
       ["\u001b[?2027;2$y\u001bP>|ghostty 1.3.1\u001b\\"],
       ["width=wcwidth"],
       {
-        "env": { "TERM_PROGRAM": "ghostty", "TERM_PROGRAM_VERSION": "1.3.1", "OPENTUI_FORCE_WCWIDTH": "1" },
+        "env": { "TERM_PROGRAM": "ghostty", "TERM_PROGRAM_VERSION": "1.3.1", "ROMATUI_FORCE_WCWIDTH": "1" },
         "mode": "auto"
       }
     ],
@@ -623,25 +623,25 @@
       { "env": { "WT_SESSION": "fixture" }, "mode": "auto" }
     ],
     [
-      "width method: OPENTUI_FORCE_WCWIDTH over XTVERSION kitty",
+      "width method: ROMATUI_FORCE_WCWIDTH over XTVERSION kitty",
       ["\u001bP>|kitty(0.48.2)\u001b\\"],
       ["width=wcwidth"],
-      { "env": { "OPENTUI_FORCE_WCWIDTH": "1" }, "mode": "auto" }
+      { "env": { "ROMATUI_FORCE_WCWIDTH": "1" }, "mode": "auto" }
     ],
     [
-      "width method: OPENTUI_FORCE_UNICODE over DECRPM 2027 unknown",
+      "width method: ROMATUI_FORCE_UNICODE over DECRPM 2027 unknown",
       ["\u001b[?2027;0$y"],
       ["width=unicode"],
-      { "env": { "OPENTUI_FORCE_UNICODE": "1" }, "mode": "auto" }
+      { "env": { "ROMATUI_FORCE_UNICODE": "1" }, "mode": "auto" }
     ],
     [
-      "width method: OPENTUI_FORCE_NOZWJ in tmux",
+      "width method: ROMATUI_FORCE_NOZWJ in tmux",
       ["\u001bP>|tmux 3.7c\u001b\\"],
       ["width=no_zwj"],
-      { "env": { "TMUX": "/tmp/tmux-1000/default,12345,0", "OPENTUI_FORCE_NOZWJ": "1" }, "mode": "auto" }
+      { "env": { "TMUX": "/tmp/tmux-1000/default,12345,0", "ROMATUI_FORCE_NOZWJ": "1" }, "mode": "auto" }
     ],
     [
-      "width method: OPENTUI_FORCE_WCWIDTH in tmux 3.8 over SSH",
+      "width method: ROMATUI_FORCE_WCWIDTH in tmux 3.8 over SSH",
       ["\u001bP>|tmux 3.8\u001b\\", "\u001b[?2027;0$y"],
       ["width=wcwidth"],
       {
@@ -650,13 +650,13 @@
           "TERM_PROGRAM": "tmux",
           "TERM_PROGRAM_VERSION": "3.8",
           "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22",
-          "OPENTUI_FORCE_WCWIDTH": "1"
+          "ROMATUI_FORCE_WCWIDTH": "1"
         },
         "mode": "auto"
       }
     ],
     [
-      "width method: OPENTUI_FORCE_WCWIDTH, Ghostty over SSH",
+      "width method: ROMATUI_FORCE_WCWIDTH, Ghostty over SSH",
       ["\u001b[?2027;1$y\u001bP>|ghostty 1.3.1\u001b\\"],
       ["width=wcwidth"],
       {
@@ -664,25 +664,25 @@
           "TERM_PROGRAM": "ghostty",
           "TERM_PROGRAM_VERSION": "1.3.1",
           "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22",
-          "OPENTUI_FORCE_WCWIDTH": "1"
+          "ROMATUI_FORCE_WCWIDTH": "1"
         },
         "mode": "auto"
       }
     ],
     [
-      "width method: OPENTUI_FORCE_UNICODE, Alacritty over SSH",
+      "width method: ROMATUI_FORCE_UNICODE, Alacritty over SSH",
       ["\u001b[?2027;0$y"],
       ["width=unicode"],
       {
-        "env": { "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22", "TERM": "alacritty", "OPENTUI_FORCE_UNICODE": "1" },
+        "env": { "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22", "TERM": "alacritty", "ROMATUI_FORCE_UNICODE": "1" },
         "mode": "auto"
       }
     ],
     [
-      "width method: OPENTUI_FORCE_NOZWJ over SSH",
+      "width method: ROMATUI_FORCE_NOZWJ over SSH",
       ["\u001b[?2027;0$y"],
       ["width=no_zwj"],
-      { "env": { "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22", "OPENTUI_FORCE_NOZWJ": "1" }, "mode": "auto" }
+      { "env": { "SSH_CONNECTION": "192.0.2.1 54231 192.0.2.2 22", "ROMATUI_FORCE_NOZWJ": "1" }, "mode": "auto" }
     ],
     [
       "width method: tmux 3.8",
@@ -876,7 +876,7 @@
     ],
     [
       "OSC 99 notification reply",
-      ["\u001b]99;i=opentui-notifications:p=?;p=title,body:o=always:u=0,1,2\u001b\\"],
+      ["\u001b]99;i=romatui-notifications:p=?;p=title,body:o=always:u=0,1,2\u001b\\"],
       ["+notifications"]
     ],
     ["OSC 99 reply for another identifier", ["\u001b]99;i=other:p=?;p=title,body\u001b\\"], ["-notifications"]],
@@ -899,7 +899,7 @@
     ],
     [
       "Zellij takes an OSC 99 reply",
-      ["\u001b]1337;Capabilities=T2NoH\u001b\\", "\u001b]99;i=opentui-notifications:p=?;p=title,body:o=always\u001b\\"],
+      ["\u001b]1337;Capabilities=T2NoH\u001b\\", "\u001b]99;i=romatui-notifications:p=?;p=title,body:o=always\u001b\\"],
       ["+notifications", "multiplexer=zellij"],
       {
         "env": {
@@ -920,15 +920,15 @@
     ],
     [
       "XTVERSION Zellij, then an OSC 99 reply",
-      ["\u001bP>|Zellij(0.44.1)\u001b\\", "\u001b]99;i=opentui-notifications:p=?;p=title,body:o=always\u001b\\"],
+      ["\u001bP>|Zellij(0.44.1)\u001b\\", "\u001b]99;i=romatui-notifications:p=?;p=title,body:o=always\u001b\\"],
       ["multiplexer=zellij", "+notifications"],
       { "env": { "TMUX": "/tmp/tmux-1000/default,12345,0", "TERM": "screen-256color", "TERM_PROGRAM": "ghostty" } }
     ],
     [
       "notifications turned off ignore an OSC 99 reply",
-      ["\u001b]99;i=opentui-notifications:p=?;p=title,body:o=always\u001b\\"],
+      ["\u001b]99;i=romatui-notifications:p=?;p=title,body:o=always\u001b\\"],
       ["-notifications"],
-      { "env": { "OPENTUI_NOTIFICATION_PROTOCOL": "none" } }
+      { "env": { "ROMATUI_NOTIFICATION_PROTOCOL": "none" } }
     ],
     ["OSC 7501 ?", ["\u001b]7501;?\u001b\\"], ["+program_status"]],
     ["OSC 7501 ? ended by BEL", ["\u001b]7501;?\u0007"], ["+program_status"]],
@@ -976,16 +976,16 @@
     ],
     ["foot probe reports (width only)", ["\u001b[7;11R\u001b[2;2R\u001b[2;2R"], ["+explicit_width", "-scaled_text"]],
     [
-      "OPENTUI_FORCE_EXPLICIT_WIDTH=0 sends no probe",
+      "ROMATUI_FORCE_EXPLICIT_WIDTH=0 sends no probe",
       ["\u001b[7;11R\u001b[2;2R\u001b[2;2R"],
       ["-explicit_width", "-scaled_text"],
-      { "env": { "OPENTUI_FORCE_EXPLICIT_WIDTH": "0" } }
+      { "env": { "ROMATUI_FORCE_EXPLICIT_WIDTH": "0" } }
     ],
     [
-      "OPENTUI_FORCE_EXPLICIT_WIDTH=true",
+      "ROMATUI_FORCE_EXPLICIT_WIDTH=true",
       ["\u001b[7;11R\u001b[2;2R\u001b[2;2R"],
       ["+explicit_width", "-scaled_text"],
-      { "env": { "OPENTUI_FORCE_EXPLICIT_WIDTH": "true" } }
+      { "env": { "ROMATUI_FORCE_EXPLICIT_WIDTH": "true" } }
     ],
     [
       "probe reports, then the sentinel DA1",

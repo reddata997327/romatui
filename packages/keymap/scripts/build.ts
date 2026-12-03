@@ -55,7 +55,7 @@ if (!packageJson.module) {
   process.exit(1)
 }
 
-console.log("Building @opentui/keymap library...")
+console.log("Building @romatui/keymap library...")
 
 const distDir = join(rootDir, "dist")
 rmSync(distDir, { recursive: true, force: true })
@@ -72,10 +72,10 @@ const keymapEntrypoints = [
   join(rootDir, "src/extras/index.ts"),
   join(rootDir, "src/extras/graph.ts"),
   join(rootDir, "src/addons/index.ts"),
-  join(rootDir, "src/addons/opentui/index.ts"),
+  join(rootDir, "src/addons/romatui/index.ts"),
   join(rootDir, "src/testing/index.ts"),
   join(rootDir, "src/html.ts"),
-  join(rootDir, "src/opentui.ts"),
+  join(rootDir, "src/romatui.ts"),
   join(rootDir, "src/react/index.ts"),
   join(rootDir, "src/solid/index.ts"),
   join(rootDir, "src/runtime-modules.ts"),
@@ -89,9 +89,9 @@ function verifyHtmlBundleIsolation(bundlePath: string): void {
 
   const htmlBundle = readFileSync(bundlePath, "utf8")
   const forbiddenMarkers = [
-    "@opentui/core",
-    "@opentui/react",
-    "@opentui/solid",
+    "@romatui/core",
+    "@romatui/react",
+    "@romatui/solid",
     "createOpenTuiKeymapHost",
     "registerManagedTextareaLayer",
     "registerEditBufferCommands",
@@ -103,12 +103,12 @@ function verifyHtmlBundleIsolation(bundlePath: string): void {
 
   if (foundMarkers.length > 0) {
     console.error(
-      `Error: dist/html.js must stay isolated from OpenTUI runtime entrypoints. Found: ${foundMarkers.join(", ")}`,
+      `Error: dist/html.js must stay isolated from RomaTui runtime entrypoints. Found: ${foundMarkers.join(", ")}`,
     )
     process.exit(1)
   }
 
-  console.log("Verified html bundle stays isolated from OpenTUI runtime entrypoints")
+  console.log("Verified html bundle stays isolated from RomaTui runtime entrypoints")
 }
 
 const buildResult = await Bun.build({
@@ -174,10 +174,10 @@ const exports = {
     import: "./src/addons/index.js",
     require: "./src/addons/index.js",
   },
-  "./addons/opentui": {
-    types: "./src/addons/opentui/index.d.ts",
-    import: "./src/addons/opentui/index.js",
-    require: "./src/addons/opentui/index.js",
+  "./addons/romatui": {
+    types: "./src/addons/romatui/index.d.ts",
+    import: "./src/addons/romatui/index.js",
+    require: "./src/addons/romatui/index.js",
   },
   "./testing": {
     types: "./src/testing/index.d.ts",
@@ -189,10 +189,10 @@ const exports = {
     import: "./src/html.js",
     require: "./src/html.js",
   },
-  "./opentui": {
-    types: "./src/opentui.d.ts",
-    import: "./src/opentui.js",
-    require: "./src/opentui.js",
+  "./romatui": {
+    types: "./src/romatui.d.ts",
+    import: "./src/romatui.js",
+    require: "./src/romatui.js",
   },
   "./react": {
     types: "./src/react/index.d.ts",
@@ -212,12 +212,12 @@ const exports = {
 }
 
 const processedDependencies = { ...packageJson.dependencies }
-if (processedDependencies["@opentui/core"] === "workspace:*") {
-  processedDependencies["@opentui/core"] = packageJson.version
+if (processedDependencies["@romatui/core"] === "workspace:*") {
+  processedDependencies["@romatui/core"] = packageJson.version
 }
 
 const processedPeerDependencies = { ...packageJson.peerDependencies }
-for (const dependencyName of ["@opentui/react", "@opentui/solid"]) {
+for (const dependencyName of ["@romatui/react", "@romatui/solid"]) {
   if (processedPeerDependencies[dependencyName] === "workspace:*") {
     processedPeerDependencies[dependencyName] = packageJson.version
   }

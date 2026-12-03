@@ -8,7 +8,7 @@ import MousePointerPreview from "../../../components/MousePointerPreview.astro"
 
 # Interaction, focus, and selection
 
-OpenTUI routes mouse input through rendered cell bounds. It tracks one focused renderable and one global text selection per renderer.
+RomaTui routes mouse input through rendered cell bounds. It tracks one focused renderable and one global text selection per renderer.
 
 Terminal-window focus is a separate state. A terminal focus report does not give keyboard input to a renderable.
 
@@ -30,7 +30,7 @@ Renderable options accept a catch-all `onMouse` handler and these specific handl
 | `onMouseOut`     | `"out"`      | The hit target changed away from this renderable. |
 | `onMouseScroll`  | `"scroll"`   | The terminal reported wheel input.                |
 
-OpenTUI does not synthesize a `click` event. A click produces `down` and `up`. A double click produces two such pairs.
+RomaTui does not synthesize a `click` event. A click produces `down` and `up`. A double click produces two such pairs.
 Mouse handlers receive these raw pairs. Text selection also counts repeated left-button downs, but `MouseEvent` has no
 click-count field.
 
@@ -45,10 +45,10 @@ Each `MouseEvent` also contains these fields:
 - `source` identifies the captured renderable on `over` and `drop` events.
 - `isDragging` marks mouse events that belong to a text-selection drag.
 
-OpenTUI does not expose a coordinate-conversion helper. Compute local cells from the current target.
+RomaTui does not expose a coordinate-conversion helper. Compute local cells from the current target.
 
 ```typescript
-import { BoxRenderable, createCliRenderer } from "@opentui/core"
+import { BoxRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const box = new BoxRenderable(renderer, {
@@ -70,7 +70,7 @@ Mouse hit testing uses the hit list: the bounds of each visible node, in paint o
 
 Children paint after their parent. Siblings paint in ascending `zIndex` order, so the sibling with the higher `zIndex` gets the hit in overlapping cells.
 
-The hit list uses the same clipping as `overflow: "hidden"` and `"scroll"`. Native code records it only when mouse input is on. During a drag capture, the lookup for drag, `over`, and `drop` events skips the captured renderable. After each rendered frame, OpenTUI checks the hit target under the last pointer position again, unless a drag capture is active. Thus, a layout change can emit `out` and `over` without pointer movement.
+The hit list uses the same clipping as `overflow: "hidden"` and `"scroll"`. Native code records it only when mouse input is on. During a drag capture, the lookup for drag, `over`, and `drop` events skips the captured renderable. After each rendered frame, RomaTui checks the hit target under the last pointer position again, unless a drag capture is active. Thus, a layout change can emit `out` and `over` without pointer movement.
 
 Mouse events start at the hit target and bubble through `parent` links. `event.stopPropagation()` prevents later ancestors from receiving that event.
 
@@ -98,7 +98,7 @@ It does not stop propagation. It also does not undo a new selection that already
 
 `over` and `out` report changes to the top hit target. They are not browser enter and leave events, and they bubble like other mouse events.
 
-The renderable that received the left-button press owns the drag, even when the first motion report is already outside it. OpenTUI captures the drag events to that source. If no renderable owns the press (the press hit nothing, started or extended a text selection that was cleared before the first motion report, or its renderable was destroyed), the renderable under the pointer becomes the source. No public pointer-capture API exists.
+The renderable that received the left-button press owns the drag, even when the first motion report is already outside it. RomaTui captures the drag events to that source. If no renderable owns the press (the press hit nothing, started or extended a text selection that was cleared before the first motion report, or its renderable was destroyed), the renderable under the pointer becomes the source. No public pointer-capture API exists.
 
 On release, the source receives `drag-end` and `up`. The renderable under the pointer receives `drop` with `event.source`, then its normal `up` event. When the renderable under the pointer is the source or one of its descendants, no `drop` and no second `up` are sent, so an ancestor's `onMouseDrop` does not fire for that release. While the drag lasts, the source itself is left out of that lookup, so a release over its own cells reaches the renderable beneath it. A left press while a drag is held means the release was lost: before the press is dispatched, the source receives `drag-end` and `up` at the last drag position, as on a release there, and no `drop` is sent.
 
@@ -110,7 +110,7 @@ Right-button and middle-button drags follow hit testing without this capture. A 
 not to an individual renderable. Use `onMouseOver` to set the style. Use `onMouseOut` to restore `"default"`.
 
 ```typescript
-import { BoxRenderable, createCliRenderer, type MousePointerStyle } from "@opentui/core"
+import { BoxRenderable, createCliRenderer, type MousePointerStyle } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -140,7 +140,7 @@ your browser and operating system. Your terminal can show a different pointer.
 
 <MousePointerPreview />
 
-OpenTUI sends each value with [OSC 22](https://sw.kovidgoyal.net/kitty/pointer-shapes/), but it does not detect OSC 22
+RomaTui sends each value with [OSC 22](https://sw.kovidgoyal.net/kitty/pointer-shapes/), but it does not detect OSC 22
 support. A terminal can ignore an unsupported value or use the nearest available style. `"none"` hides the pointer if
 the terminal supports this value.
 
@@ -173,7 +173,7 @@ deploy --check
 
 By default, a left-button down focuses the nearest focusable target or ancestor. Set renderer `autoFocus: false` to disable this behavior.
 
-OpenTUI Core has no automatic Tab traversal or focus-order property. Your application must choose the next renderable and call `focus()`.
+RomaTui Core has no automatic Tab traversal or focus-order property. Your application must choose the next renderable and call `focus()`.
 
 Focused components apply their own key bindings before editing or changing local state. See [Keyboard input](/docs/core-concepts/keyboard).
 
@@ -204,9 +204,9 @@ behaviors:
 | Drag after the third press  | Extend by logical source lines                               |
 
 Each repeated press must hit the same renderable within 500 ms. Its x and y coordinates can each differ by at most one
-cell from the prior press. OpenTUI does not expose options for this interval or for the selection-word boundary set.
+cell from the prior press. RomaTui does not expose options for this interval or for the selection-word boundary set.
 
-OpenTUI groups adjacent graphemes by whether their first code point is in this boundary set:
+RomaTui groups adjacent graphemes by whether their first code point is in this boundary set:
 
 ```text
 space tab ' " │ ` | : ; , ( ) [ ] { } < > $
@@ -271,8 +271,8 @@ Read [Text and terminal cells](/docs/core-concepts/text-and-cells) before you co
 `createTestRenderer()` returns `mockMouse` and `mockInput`. Both send terminal sequences through the real parser.
 
 ```typescript
-import { InputRenderable, TextRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { InputRenderable, TextRenderable } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 
 const setup = await createTestRenderer({ width: 30, height: 6 })
 
@@ -300,7 +300,7 @@ See [Testing](/docs/core-concepts/testing) for `MockMouse`, `MockInput`, frame c
 
 Mouse protocols, focus reports, hyperlinks, and modifier detail vary by terminal. Keyboard-only operation must not depend on pointer hover or drag.
 
-OpenTUI does not create a browser accessibility tree. Supply visible focus state, keyboard alternatives, and text labels in your application.
+RomaTui does not create a browser accessibility tree. Supply visible focus state, keyboard alternatives, and text labels in your application.
 
 ## Next
 

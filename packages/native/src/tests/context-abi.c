@@ -6,13 +6,13 @@
 /* glibc zeroes the TLS block of a library linked at start for every thread of the host. */
 static int library_tls(struct dl_phdr_info *info, size_t size, void *total) {
     (void)size;
-    for (int i = 0; i < info->dlpi_phnum && strstr(info->dlpi_name, "libopentui"); i++)
+    for (int i = 0; i < info->dlpi_phnum && strstr(info->dlpi_name, "libromatui"); i++)
         if (info->dlpi_phdr[i].p_type == PT_TLS) *(size_t *)total += info->dlpi_phdr[i].p_memsz;
     return 0;
 }
 #endif
 
-#include "opentui.h"
+#include "romatui.h"
 #include <assert.h>
 #include <math.h>
 #include <string.h>

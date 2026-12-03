@@ -1,9 +1,9 @@
-import { Selection } from "@opentui/core"
-import { ConsolePosition } from "@opentui/core"
-import { render, useRenderer, useSelectionHandler, type TextProps } from "@opentui/solid"
+import { Selection } from "@romatui/core"
+import { ConsolePosition } from "@romatui/core"
+import { render, useRenderer, useSelectionHandler, type TextProps } from "@romatui/solid"
 import { createEffect, createSignal, onCleanup, onMount } from "solid-js"
 
-const words = ["Hello", "World", "OpenTUI", "SolidJS", "ReactJS", "TypeScript", "JavaScript", "CSS", "HTML", "JSX"]
+const words = ["Hello", "World", "RomaTui", "SolidJS", "ReactJS", "TypeScript", "JavaScript", "CSS", "HTML", "JSX"]
 
 export default function TextSelectionDemo() {
   const renderer = useRenderer()

@@ -34,7 +34,7 @@ plugin lifecycle. Runtime module loading is a separate concern. See
 Slot names map to the props that each slot receives. The registry passes one shared host context to each contribution.
 
 ```typescript
-import type { PluginContext } from "@opentui/core"
+import type { PluginContext } from "@romatui/core"
 
 type AppSlots = {
   statusbar: { user: string }
@@ -53,7 +53,7 @@ type gives every contribution the same contract.
 ## Create a registry
 
 ```typescript
-import { createSlotRegistry } from "@opentui/core"
+import { createSlotRegistry } from "@romatui/core"
 
 type AppSlots = {
   statusbar: { user: string }

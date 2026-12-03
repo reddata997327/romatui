@@ -844,7 +844,7 @@ test("streaming structured lists reuse existing renderables while appending", as
 test("assistant-style top-level markdown layout", async () => {
   const md = createMarkdownRenderable({
     id: "assistant-style-layout",
-    content: `# OpenTUI Markdown Demo
+    content: `# RomaTui Markdown Demo
 
 Welcome to the **MarkdownRenderable** showcase! This demonstrates automatic table alignment.
 
@@ -894,7 +894,7 @@ Then continue with prose immediately after the code block.
     .map((line) => line.trimEnd())
   expect("\n" + lines.join("\n").trimEnd()).toMatchInlineSnapshot(`
     "
-    OpenTUI Markdown Demo
+    RomaTui Markdown Demo
     
     Welcome to the MarkdownRenderable showcase! This
     demonstrates automatic table alignment.
@@ -1073,8 +1073,8 @@ test("streamed quote text shows in the quote style before it highlights", async 
 
 // Native calls each `content` assignment makes while the stream only grows one bound paragraph.
 async function growCalls(): Promise<string[][]> {
-  const symbols = (resolveRenderLib() as unknown as { opentui: { symbols: Record<string, (...args: any[]) => any> } })
-    .opentui.symbols
+  const symbols = (resolveRenderLib() as unknown as { romatui: { symbols: Record<string, (...args: any[]) => any> } })
+    .romatui.symbols
   setRendererCapabilities(renderer, { hyperlinks: true })
   const md = createMarkdownRenderable({ content: "Intro.\n\nThe", syntaxStyle, streaming: true })
   renderer.root.add(md)
@@ -1358,7 +1358,7 @@ test("table cells use the markdown fg and follow fg changes", async () => {
   const fg2 = RGBA.fromValues(0.75, 0.5, 0.25, 1)
   const md = createMarkdownRenderable({
     id: "markdown-table-fg",
-    content: "[ref]: https://example.com\n\nIntro\n\n| Head |\n| --- |\n| Cell [OpenTUI][ref] |\n",
+    content: "[ref]: https://example.com\n\nIntro\n\n| Head |\n| --- |\n| Cell [RomaTui][ref] |\n",
     syntaxStyle: SyntaxStyle.fromStyles({}, renderer.nativeScene),
     fg: fg1,
     streaming: true,
@@ -1377,7 +1377,7 @@ test("table cells use the markdown fg and follow fg changes", async () => {
   expect(findSpanContaining(captureSpans(), "Head")?.fg?.toInts()).toEqual(fg2.toInts())
   expect(findSpanContaining(captureSpans(), "Cell")?.fg?.toInts()).toEqual(fg2.toInts())
   // A restyle must not re-lex the streaming tail without the earlier link definition.
-  expect(captureFrame()).toContain("OpenTUI (https://example.com)")
+  expect(captureFrame()).toContain("RomaTui (https://example.com)")
 })
 
 test("fenced diff blocks color added and removed lines", async () => {
@@ -1510,7 +1510,7 @@ for (const hyperlinks of [false, true]) {
     resizeRenderer(160, 10)
     const md = createMarkdownRenderable({
       id: "markdown-streaming-link-preview",
-      content: "Read [**OpenTUI**](https://example.com/docs) and https://example.com/bare more",
+      content: "Read [**RomaTui**](https://example.com/docs) and https://example.com/bare more",
       syntaxStyle,
       streaming: true,
     })
@@ -1519,10 +1519,10 @@ for (const hyperlinks of [false, true]) {
     await renderOnce()
 
     const frame = captureFrame()
-    expect(frame).toContain(hyperlinks ? "Read OpenTUI and" : "Read OpenTUI (https://example.com/docs) and")
+    expect(frame).toContain(hyperlinks ? "Read RomaTui and" : "Read RomaTui (https://example.com/docs) and")
     expect(frame.match(/https:\/\/example\.com\/bare/g)).toHaveLength(1)
 
-    const label = findRenderedText("OpenTUI")
+    const label = findRenderedText("RomaTui")
     const bare = findRenderedText("https://example.com/bare")
     expect(renderer.getLinkAt(label.x, label.y)).toBe("https://example.com/docs")
     expect(renderer.getLinkAt(bare.x, bare.y)).toBe("https://example.com/bare")
@@ -1530,8 +1530,8 @@ for (const hyperlinks of [false, true]) {
     renderer.emit("capabilities", setRendererCapabilities(renderer, { hyperlinks: !hyperlinks }))
     await renderOnce()
 
-    expect(captureFrame()).toContain(hyperlinks ? "Read OpenTUI (https://example.com/docs) and" : "Read OpenTUI and")
-    const refreshedLabel = findRenderedText("OpenTUI")
+    expect(captureFrame()).toContain(hyperlinks ? "Read RomaTui (https://example.com/docs) and" : "Read RomaTui and")
+    const refreshedLabel = findRenderedText("RomaTui")
     expect(renderer.getLinkAt(refreshedLabel.x, refreshedLabel.y)).toBe("https://example.com/docs")
 
     // A link that ends the stream's last line waits for the next line (new defect M3-d), so text follows it here.
@@ -3055,7 +3055,7 @@ test("streaming demo-style fenced code block does not flicker unhighlighted", as
     highlights: [[0, 6, "keyword"]],
   })
 
-  const contentBeforeFence = `# OpenTUI Markdown Demo
+  const contentBeforeFence = `# RomaTui Markdown Demo
 
 Welcome to the **MarkdownRenderable** showcase.
 
@@ -4076,7 +4076,7 @@ test("theme switching (syntaxStyle change)", async () => {
   )
 
   // Use the EXACT content from markdown-demo.ts to reproduce the issue
-  const content = `# OpenTUI Markdown Demo
+  const content = `# RomaTui Markdown Demo
 
 Welcome to the **MarkdownRenderable** showcase! This demonstrates automatic table alignment and syntax highlighting.
 
@@ -4101,7 +4101,7 @@ Welcome to the **MarkdownRenderable** showcase! This demonstrates automatic tabl
 Here's how to use it:
 
 \`\`\`typescript
-import { MarkdownRenderable } from "@opentui/core"
+import { MarkdownRenderable } from "@romatui/core"
 
 const md = createMarkdownRenderable({
   content: "# Hello World",
@@ -4124,7 +4124,7 @@ const md = createMarkdownRenderable({
 | Bold | \`**text**\` | **bold text** |
 | Italic | \`*text*\` | *italic text* |
 | Code | \`code\` | \`inline code\` |
-| Link | \`[text](url)\` | [OpenTUI](https://github.com) |
+| Link | \`[text](url)\` | [RomaTui](https://github.com) |
 
 ## Mixed Content
 
@@ -4173,7 +4173,7 @@ The table alignment uses:
   await renderMarkdownRenderable(md)
 
   const frame1 = captureSpans()
-  const headingSpan1 = findSpanContaining(frame1, "OpenTUI Markdown Demo")
+  const headingSpan1 = findSpanContaining(frame1, "RomaTui Markdown Demo")
   expect(headingSpan1).toBeDefined()
   expect(headingSpan1!.fg.r).toBe(0)
   expect(headingSpan1!.fg.g).toBe(1)
@@ -4186,7 +4186,7 @@ The table alignment uses:
   await renderMarkdownRenderable(md)
 
   const frame2 = captureSpans()
-  const headingSpan2 = findSpanContaining(frame2, "OpenTUI Markdown Demo")
+  const headingSpan2 = findSpanContaining(frame2, "RomaTui Markdown Demo")
   expect(headingSpan2).toBeDefined()
   expect(headingSpan2!.fg.r).toBe(1)
   expect(headingSpan2!.fg.g).toBe(1)

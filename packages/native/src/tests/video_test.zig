@@ -293,12 +293,12 @@ test "video output reconfiguration keeps the current frame presentable" {
 
 test "video experimental hardware decoding matches software or falls back to it" {
     if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
-    const saved = try test_env.save(&.{"OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL"});
+    const saved = try test_env.save(&.{"ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL"});
     defer saved.restore();
     // macOS decodes through VideoToolbox; other platforms keep software decoding.
-    test_env.set("OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL", "1");
+    test_env.set("ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL", "1");
     const hardware = openAsset(false);
-    test_env.set("OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL", "0");
+    test_env.set("ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL", "0");
     const accelerated = try hardware;
     defer accelerated.deinit();
     _ = try accelerated.configureOutput(64, 96, false, null);

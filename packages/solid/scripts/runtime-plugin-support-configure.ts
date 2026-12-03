@@ -1,5 +1,5 @@
 import { plugin as registerBunPlugin } from "bun"
-import * as coreRuntime from "@opentui/core"
+import * as coreRuntime from "@romatui/core"
 import {
   createRuntimePlugin,
   isCoreRuntimeModuleSpecifier,
@@ -7,16 +7,16 @@ import {
   type RuntimeModuleEntry,
   type RuntimePluginRewriteOptions,
   type RuntimeSpecifierPreserve,
-} from "@opentui/core/runtime-plugin"
+} from "@romatui/core/runtime-plugin"
 import * as solidJsRuntime from "solid-js"
 import * as solidJsStoreRuntime from "solid-js/store"
-import * as solidRuntime from "@opentui/solid"
-import * as solidComponentsRuntime from "@opentui/solid/components"
-import * as solidJsxRuntime from "@opentui/solid/jsx-runtime"
-import * as solidJsxDevRuntime from "@opentui/solid/jsx-dev-runtime"
+import * as solidRuntime from "@romatui/solid"
+import * as solidComponentsRuntime from "@romatui/solid/components"
+import * as solidJsxRuntime from "@romatui/solid/jsx-runtime"
+import * as solidJsxDevRuntime from "@romatui/solid/jsx-dev-runtime"
 import { ensureSolidTransformPlugin } from "./solid-plugin.js"
 
-const runtimePluginSupportInstalledKey = Symbol.for("opentui.solid.runtime-plugin-support")
+const runtimePluginSupportInstalledKey = Symbol.for("romatui.solid.runtime-plugin-support")
 
 export interface SolidRuntimePluginSupportOptions {
   additional?: Record<string, RuntimeModuleEntry>
@@ -39,10 +39,10 @@ type RuntimePluginSupportState = typeof globalThis & {
 }
 
 const defaultRuntimeModules: Record<string, RuntimeModuleEntry> = {
-  "@opentui/solid": solidRuntime as Record<string, unknown>,
-  "@opentui/solid/components": solidComponentsRuntime as Record<string, unknown>,
-  "@opentui/solid/jsx-runtime": solidJsxRuntime as Record<string, unknown>,
-  "@opentui/solid/jsx-dev-runtime": solidJsxDevRuntime as Record<string, unknown>,
+  "@romatui/solid": solidRuntime as Record<string, unknown>,
+  "@romatui/solid/components": solidComponentsRuntime as Record<string, unknown>,
+  "@romatui/solid/jsx-runtime": solidJsxRuntime as Record<string, unknown>,
+  "@romatui/solid/jsx-dev-runtime": solidJsxDevRuntime as Record<string, unknown>,
   "solid-js": solidJsRuntime as Record<string, unknown>,
   "solid-js/store": solidJsStoreRuntime as Record<string, unknown>,
 }
@@ -75,21 +75,21 @@ function assertCompatibleInstall(
   for (const specifier of Object.keys(modules)) {
     if (!install.specifiers.has(specifier)) {
       throw new Error(
-        `OpenTUI Solid runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @opentui/solid/runtime-plugin-support/configure before importing @opentui/solid/runtime-plugin-support.`,
+        `RomaTui Solid runtime plugin support is already installed without ${specifier}. Call ensureRuntimePluginSupport({ additional }) from @romatui/solid/runtime-plugin-support/configure before importing @romatui/solid/runtime-plugin-support.`,
       )
     }
   }
 
   if (options?.core && options.core !== install.core) {
-    throw new Error("OpenTUI Solid runtime plugin support is already installed with a different core runtime module.")
+    throw new Error("RomaTui Solid runtime plugin support is already installed with a different core runtime module.")
   }
 
   if (options?.preserve && normalizePreserveKey(options.preserve) !== install.preserveKey) {
-    throw new Error("OpenTUI Solid runtime plugin support is already installed with different preserve options.")
+    throw new Error("RomaTui Solid runtime plugin support is already installed with different preserve options.")
   }
 
   if (options?.rewrite && normalizeRewriteKey(options.rewrite) !== install.rewriteKey) {
-    throw new Error("OpenTUI Solid runtime plugin support is already installed with different rewrite options.")
+    throw new Error("RomaTui Solid runtime plugin support is already installed with different rewrite options.")
   }
 }
 
@@ -106,7 +106,7 @@ export function ensureRuntimePluginSupport(options: SolidRuntimePluginSupportOpt
   }
 
   ensureSolidTransformPlugin({
-    moduleName: runtimeModuleIdForSpecifier("@opentui/solid"),
+    moduleName: runtimeModuleIdForSpecifier("@romatui/solid"),
     resolvePath(specifier) {
       if (!isCoreRuntimeModuleSpecifier(specifier) && !modules[specifier]) {
         return null

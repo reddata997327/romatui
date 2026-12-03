@@ -332,7 +332,7 @@ test("ScrollbackSurface forwards hyperlink capability changes to existing Markdo
   const url = "https://example.com/table"
   const markdown = new MarkdownRenderable(surface.renderContext, {
     id: "surface-markdown-capability-transition",
-    content: `| Link |\n|---|\n| [OpenTUI](${url}) |`,
+    content: `| Link |\n|---|\n| [RomaTui](${url}) |`,
     syntaxStyle,
     tableOptions: { widthMode: "content" },
     treeSitterClient: mockTreeSitterClient,
@@ -357,17 +357,17 @@ test("ScrollbackSurface forwards hyperlink capability changes to existing Markdo
   try {
     expect(commits).toHaveLength(3)
     const frames = commits.map((commit) => decoder.decode(commit.snapshot.getRealCharBytes(true)))
-    expect(frames[0]).toContain(`OpenTUI (${url})`)
-    expect(frames[1]).toContain("\u2502OpenTUI\u2502")
+    expect(frames[0]).toContain(`RomaTui (${url})`)
+    expect(frames[1]).toContain("\u2502RomaTui\u2502")
     expect(frames[1]).not.toContain(url)
-    expect(frames[2]).toContain(`OpenTUI (${url})`)
+    expect(frames[2]).toContain(`RomaTui (${url})`)
 
     const driver = renderer.nativeScene.driver
     for (const [index, commit] of commits.entries()) {
       const lines = frames[index]!.split("\n")
-      const y = lines.findIndex((line) => line.includes("OpenTUI"))
+      const y = lines.findIndex((line) => line.includes("RomaTui"))
       expect(y).toBeGreaterThanOrEqual(0)
-      const x = lines[y]!.indexOf("OpenTUI")
+      const x = lines[y]!.indexOf("RomaTui")
 
       const attributes = commit.snapshot.withBuffers((cells) => cells.attributes[y * cells.width + x]!)
       expect(driver.renderLib.contextGetLinkUrl(driver.context, getLinkId(attributes))).toBe(url)

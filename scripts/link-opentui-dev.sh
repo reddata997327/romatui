@@ -29,18 +29,18 @@ if [ -z "$TARGET_ROOT" ]; then
   echo "Example: $0 /path/to/your/project --solid"
   echo "Example: $0 /path/to/your/project --react"
   echo ""
-  echo "This script links OpenTUI dev packages into Bun's cache directory."
-  echo "@opentui/core, @opentui/keymap, and @opentui/qrcode are always linked."
+  echo "This script links RomaTui dev packages into Bun's cache directory."
+  echo "@romatui/core, @romatui/keymap, and @romatui/qrcode are always linked."
   echo "Framework packages can be linked with the flags below."
   echo ""
   echo "Options:"
-  echo "  --react    Also link @opentui/react and React dependencies"
-  echo "  --solid    Also link @opentui/solid and solid-js"
+  echo "  --react    Also link @romatui/react and React dependencies"
+  echo "  --solid    Also link @romatui/solid and solid-js"
   exit 1
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OPENTUI_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+ROMATUI_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 NODE_MODULES_DIR="$TARGET_ROOT/node_modules"
 
 if [ ! -d "$TARGET_ROOT" ]; then
@@ -60,7 +60,7 @@ if [ ! -d "$NODE_MODULES_DIR/.bun" ]; then
   exit 1
 fi
 
-echo "Linking OpenTUI dev packages from: $OPENTUI_ROOT"
+echo "Linking RomaTui dev packages from: $ROMATUI_ROOT"
 echo "To Bun cache in: $NODE_MODULES_DIR/.bun"
 echo
 
@@ -97,37 +97,37 @@ link_in_bun_cache() {
   done
 }
 
-# Always link @opentui/core
-echo "Linking @opentui/core..."
-link_in_bun_cache "@opentui+core@*" "@opentui/core" "$OPENTUI_ROOT/packages/core"
+# Always link @romatui/core
+echo "Linking @romatui/core..."
+link_in_bun_cache "@romatui+core@*" "@romatui/core" "$ROMATUI_ROOT/packages/core"
 
-# Always link @opentui/keymap
-echo "Linking @opentui/keymap..."
-link_in_bun_cache "@opentui+keymap@*" "@opentui/keymap" "$OPENTUI_ROOT/packages/keymap"
+# Always link @romatui/keymap
+echo "Linking @romatui/keymap..."
+link_in_bun_cache "@romatui+keymap@*" "@romatui/keymap" "$ROMATUI_ROOT/packages/keymap"
 
-# Always link @opentui/qrcode
-echo "Linking @opentui/qrcode..."
-link_in_bun_cache "@opentui+qrcode@*" "@opentui/qrcode" "$OPENTUI_ROOT/packages/qrcode"
+# Always link @romatui/qrcode
+echo "Linking @romatui/qrcode..."
+link_in_bun_cache "@romatui+qrcode@*" "@romatui/qrcode" "$ROMATUI_ROOT/packages/qrcode"
 
 # Link web-tree-sitter (required by core)
 echo "Linking web-tree-sitter..."
-if [ -d "$OPENTUI_ROOT/node_modules/web-tree-sitter" ]; then
-  link_in_bun_cache "web-tree-sitter@*" "web-tree-sitter" "$OPENTUI_ROOT/node_modules/web-tree-sitter"
-elif [ -d "$OPENTUI_ROOT/packages/core/node_modules/web-tree-sitter" ]; then
-  link_in_bun_cache "web-tree-sitter@*" "web-tree-sitter" "$OPENTUI_ROOT/packages/core/node_modules/web-tree-sitter"
+if [ -d "$ROMATUI_ROOT/node_modules/web-tree-sitter" ]; then
+  link_in_bun_cache "web-tree-sitter@*" "web-tree-sitter" "$ROMATUI_ROOT/node_modules/web-tree-sitter"
+elif [ -d "$ROMATUI_ROOT/packages/core/node_modules/web-tree-sitter" ]; then
+  link_in_bun_cache "web-tree-sitter@*" "web-tree-sitter" "$ROMATUI_ROOT/packages/core/node_modules/web-tree-sitter"
 else
-  echo "⚠ Warning: web-tree-sitter not found in OpenTUI node_modules"
+  echo "⚠ Warning: web-tree-sitter not found in RomaTui node_modules"
 fi
 
-# Link @opentui/solid if requested
+# Link @romatui/solid if requested
 if [ "$LINK_SOLID" = true ]; then
-  echo "Linking @opentui/solid..."
-  link_in_bun_cache "@opentui+solid@*" "@opentui/solid" "$OPENTUI_ROOT/packages/solid"
+  echo "Linking @romatui/solid..."
+  link_in_bun_cache "@romatui+solid@*" "@romatui/solid" "$ROMATUI_ROOT/packages/solid"
 
-  # Deduplicate solid-js: both opentui and the target must use the SAME solid-js
+  # Deduplicate solid-js: both romatui and the target must use the SAME solid-js
   # instance, otherwise Solid's context system breaks (two runtimes = two registries).
   # The target project's solid-js may be patched, so we keep that copy and point
-  # opentui's resolution at it instead of the other way around.
+  # romatui's resolution at it instead of the other way around.
   echo "Deduplicating solid-js..."
 
   # Find the target project's solid-js in its Bun cache
@@ -147,33 +147,33 @@ if [ "$LINK_SOLID" = true ]; then
     # Point framework packages at the target's copy. Keymap's Solid adapter also
     # creates contexts, so it must share the same runtime as the provider.
     for package in solid keymap; do
-      OPENTUI_PACKAGE_SOLIDJS="$OPENTUI_ROOT/packages/$package/node_modules/solid-js"
-      if [ -e "$OPENTUI_PACKAGE_SOLIDJS" ] || [ -L "$OPENTUI_PACKAGE_SOLIDJS" ]; then
-        rm -rf "$OPENTUI_PACKAGE_SOLIDJS"
+      ROMATUI_PACKAGE_SOLIDJS="$ROMATUI_ROOT/packages/$package/node_modules/solid-js"
+      if [ -e "$ROMATUI_PACKAGE_SOLIDJS" ] || [ -L "$ROMATUI_PACKAGE_SOLIDJS" ]; then
+        rm -rf "$ROMATUI_PACKAGE_SOLIDJS"
       fi
-      ln -s "$TARGET_SOLIDJS" "$OPENTUI_PACKAGE_SOLIDJS"
+      ln -s "$TARGET_SOLIDJS" "$ROMATUI_PACKAGE_SOLIDJS"
       echo "  ✓ Linked packages/$package/node_modules/solid-js -> target's solid-js"
     done
 
-    # Also override the top-level resolution for any other opentui code
+    # Also override the top-level resolution for any other romatui code
     # that might resolve solid-js from the workspace root.
-    OPENTUI_ROOT_SOLIDJS="$OPENTUI_ROOT/node_modules/solid-js"
-    if [ -e "$OPENTUI_ROOT_SOLIDJS" ] || [ -L "$OPENTUI_ROOT_SOLIDJS" ]; then
-      rm -rf "$OPENTUI_ROOT_SOLIDJS"
+    ROMATUI_ROOT_SOLIDJS="$ROMATUI_ROOT/node_modules/solid-js"
+    if [ -e "$ROMATUI_ROOT_SOLIDJS" ] || [ -L "$ROMATUI_ROOT_SOLIDJS" ]; then
+      rm -rf "$ROMATUI_ROOT_SOLIDJS"
     fi
-    ln -s "$TARGET_SOLIDJS" "$OPENTUI_ROOT_SOLIDJS"
+    ln -s "$TARGET_SOLIDJS" "$ROMATUI_ROOT_SOLIDJS"
     echo "  ✓ Linked node_modules/solid-js -> target's solid-js"
   fi
 fi
 
-# Link @opentui/react if requested
+# Link @romatui/react if requested
 if [ "$LINK_REACT" = true ]; then
-  echo "Linking @opentui/react..."
-  link_in_bun_cache "@opentui+react@*" "@opentui/react" "$OPENTUI_ROOT/packages/react"
+  echo "Linking @romatui/react..."
+  link_in_bun_cache "@romatui+react@*" "@romatui/react" "$ROMATUI_ROOT/packages/react"
 
-  # Deduplicate react dependencies: both opentui and the target must use the
+  # Deduplicate react dependencies: both romatui and the target must use the
   # SAME react/react-dom/react-reconciler instances, otherwise React's context
-  # system breaks. Keep the target's copies and point opentui at them.
+  # system breaks. Keep the target's copies and point romatui at them.
   for react_pkg in react react-dom react-reconciler; do
     echo "Deduplicating $react_pkg..."
 
@@ -192,25 +192,25 @@ if [ "$LINK_REACT" = true ]; then
 
     echo "  Using target's $react_pkg: $TARGET_PKG"
 
-    # Point opentui's package-level resolution at the target's copy
-    OPENTUI_REACT_PKG="$OPENTUI_ROOT/packages/react/node_modules/$react_pkg"
-    if [ -e "$OPENTUI_REACT_PKG" ] || [ -L "$OPENTUI_REACT_PKG" ]; then
-      rm -rf "$OPENTUI_REACT_PKG"
+    # Point romatui's package-level resolution at the target's copy
+    ROMATUI_REACT_PKG="$ROMATUI_ROOT/packages/react/node_modules/$react_pkg"
+    if [ -e "$ROMATUI_REACT_PKG" ] || [ -L "$ROMATUI_REACT_PKG" ]; then
+      rm -rf "$ROMATUI_REACT_PKG"
     fi
-    mkdir -p "$(dirname "$OPENTUI_REACT_PKG")"
-    ln -s "$TARGET_PKG" "$OPENTUI_REACT_PKG"
+    mkdir -p "$(dirname "$ROMATUI_REACT_PKG")"
+    ln -s "$TARGET_PKG" "$ROMATUI_REACT_PKG"
     echo "  ✓ Linked packages/react/node_modules/$react_pkg -> target's $react_pkg"
 
     # Also override the top-level resolution
-    OPENTUI_ROOT_PKG="$OPENTUI_ROOT/node_modules/$react_pkg"
-    if [ -e "$OPENTUI_ROOT_PKG" ] || [ -L "$OPENTUI_ROOT_PKG" ]; then
-      rm -rf "$OPENTUI_ROOT_PKG"
+    ROMATUI_ROOT_PKG="$ROMATUI_ROOT/node_modules/$react_pkg"
+    if [ -e "$ROMATUI_ROOT_PKG" ] || [ -L "$ROMATUI_ROOT_PKG" ]; then
+      rm -rf "$ROMATUI_ROOT_PKG"
     fi
-    ln -s "$TARGET_PKG" "$OPENTUI_ROOT_PKG"
+    ln -s "$TARGET_PKG" "$ROMATUI_ROOT_PKG"
     echo "  ✓ Linked node_modules/$react_pkg -> target's $react_pkg"
   done
 fi
 
 echo
-echo "✓ OpenTUI development linking complete!"
-echo "  Selected OpenTUI packages will now resolve to your dev version through Bun's cache."
+echo "✓ RomaTui development linking complete!"
+echo "  Selected RomaTui packages will now resolve to your dev version through Bun's cache."

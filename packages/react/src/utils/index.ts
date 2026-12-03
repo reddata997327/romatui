@@ -1,4 +1,4 @@
-import { setRenderableProp } from "@opentui/core"
+import { setRenderableProp } from "@romatui/core"
 import type { Instance, Props, Type } from "../types/host.js"
 
 // The React reconciler handles children, so these loops skip them.

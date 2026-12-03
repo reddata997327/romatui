@@ -4,8 +4,8 @@ import { TextRenderable } from "../renderables/Text.js"
 import { createTestRenderer } from "../testing/test-renderer.js"
 
 test("native scene forwards initialization environment into actual text cells", async () => {
-  const saved = process.env.OPENTUI_FORCE_WCWIDTH
-  process.env.OPENTUI_FORCE_WCWIDTH = "1"
+  const saved = process.env.ROMATUI_FORCE_WCWIDTH
+  process.env.ROMATUI_FORCE_WCWIDTH = "1"
   try {
     const target = await createTestRenderer({
       width: 16,
@@ -14,10 +14,10 @@ test("native scene forwards initialization environment into actual text cells", 
       externalOutputMode: "passthrough",
       consoleMode: "disabled",
       remote: false,
-      forwardEnvKeys: ["OPENTUI_FORCE_WCWIDTH"],
+      forwardEnvKeys: ["ROMATUI_FORCE_WCWIDTH"],
     })
     try {
-      delete process.env.OPENTUI_FORCE_WCWIDTH
+      delete process.env.ROMATUI_FORCE_WCWIDTH
       assert.equal(target.renderer.widthMethod, "wcwidth")
       const text = new TextRenderable(target.renderer, {
         id: "width",
@@ -35,7 +35,7 @@ test("native scene forwards initialization environment into actual text cells", 
       await target.renderer.closed
     }
   } finally {
-    if (saved === undefined) delete process.env.OPENTUI_FORCE_WCWIDTH
-    else process.env.OPENTUI_FORCE_WCWIDTH = saved
+    if (saved === undefined) delete process.env.ROMATUI_FORCE_WCWIDTH
+    else process.env.ROMATUI_FORCE_WCWIDTH = saved
   }
 })

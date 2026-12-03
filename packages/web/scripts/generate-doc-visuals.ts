@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises"
-import { BoxRenderable, RGBA, TextRenderable } from "@opentui/core"
+import { BoxRenderable, RGBA, TextRenderable } from "@romatui/core"
 import { foundationVisuals } from "./doc-visuals/foundation"
 import { formVisuals } from "./doc-visuals/forms"
 import { graphicsVisuals } from "./doc-visuals/graphics"
@@ -20,7 +20,7 @@ const styles = [
 
 const boxBorders: DocVisualFixture = {
   id: "box-borders",
-  label: "Four OpenTUI box border styles: single, double, rounded, and heavy",
+  label: "Four RomaTui box border styles: single, double, rounded, and heavy",
   width: 38,
   height: 7,
   render({ renderer }) {

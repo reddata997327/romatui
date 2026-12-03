@@ -1,7 +1,7 @@
 /*
- * Exposes runtime-only modules (for example `@opentui/core`, `@opentui/solid`,
+ * Exposes runtime-only modules (for example `@romatui/core`, `@romatui/solid`,
  * `solid-js`) to externally loaded plugins by rewriting matching imports to
- * virtual `opentui:runtime-module:*` ids.
+ * virtual `romatui:runtime-module:*` ids.
  *
  * Why this is exact-path + prescan instead of one broad `onLoad`:
  * - Bun can break CJS/UMD interop if a file is routed through plugin `onLoad`
@@ -33,7 +33,7 @@
  * Notes:
  * - import scanning is regex-based, not a full parser. A match that starts
  *   immediately inside quotes is left unchanged so string literals such as
- *   `'from "@opentui/core"'` are not rewritten.
+ *   `'from "@romatui/core"'` are not rewritten.
  * - CJS helper libraries that themselves import runtime modules are still not
  *   supported.
  * - `package.json#type` caching is per plugin setup, not module-global, so a
@@ -43,7 +43,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs"
 import { basename, dirname, isAbsolute, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { type BunPlugin } from "bun"
-import * as coreRuntime from "@opentui/core"
+import * as coreRuntime from "@romatui/core"
 
 export type RuntimeModuleExports = Record<string, unknown>
 export type RuntimeModuleLoader = () => RuntimeModuleExports | Promise<RuntimeModuleExports>
@@ -67,9 +67,9 @@ export interface CreateRuntimePluginOptions {
   rewrite?: RuntimePluginRewriteOptions
 }
 
-const CORE_RUNTIME_SPECIFIER = "@opentui/core"
-const CORE_TESTING_RUNTIME_SPECIFIER = "@opentui/core/testing"
-const RUNTIME_MODULE_PREFIX = "opentui:runtime-module:"
+const CORE_RUNTIME_SPECIFIER = "@romatui/core"
+const CORE_TESTING_RUNTIME_SPECIFIER = "@romatui/core/testing"
+const RUNTIME_MODULE_PREFIX = "romatui:runtime-module:"
 const MAX_RUNTIME_RESOLVE_PARENTS = 64
 const DEFAULT_RUNTIME_PLUGIN_REWRITE_OPTIONS: Required<RuntimePluginRewriteOptions> = {
   nodeModulesRuntimeSpecifiers: true,
@@ -85,7 +85,7 @@ export const isCoreRuntimeModuleSpecifier = (specifier: string): boolean => {
 }
 
 const loadCoreTestingRuntimeModule = async (): Promise<RuntimeModuleExports> => {
-  return (await import("@opentui/core/testing")) as RuntimeModuleExports
+  return (await import("@romatui/core/testing")) as RuntimeModuleExports
 }
 
 const escapeRegExp = (value: string): string => {
@@ -447,7 +447,7 @@ export function createRuntimePlugin(input: CreateRuntimePluginOptions = {}): Bun
   const isPreservedSpecifier = createPreservePredicate(input.preserve)
 
   return {
-    name: "bun-plugin-opentui-runtime-modules",
+    name: "bun-plugin-romatui-runtime-modules",
     setup: (build) => {
       const runtimeModuleIdsBySpecifier = new Map<string, string>()
       const resolveParentsByRecency: string[] = []

@@ -6,7 +6,7 @@ index b344e9ab..64bfd1fd 100644
        ? availableHeight
        : yoga::maxOrDefined(0.0f, availableHeight - paddingAndBorderAxisColumn);
  
-+  // OpenTUI: keep the size before min and max for the cache entry, see
++  // RomaTui: keep the size before min and max for the cache entry, see
 +  // CachedMeasurement::unboundedWidth.
 +  const auto setMeasured = [&](FlexDirection axis, float size, float axisSize) {
 +    const auto dimension = isRow(axis) ? Dimension::Width : Dimension::Height;
@@ -134,7 +134,7 @@ index b344e9ab..64bfd1fd 100644
            layout->measuredDimension(Dimension::Height);
        newCacheEntry->ownerWidth = ownerWidth;
        newCacheEntry->ownerHeight = ownerHeight;
-+      // OpenTUI: read only for nodes with a measure function.
++      // RomaTui: read only for nodes with a measure function.
 +      newCacheEntry->unboundedWidth =
 +          layoutMarkerData.unboundedMeasuredDimensions[0];
 +      newCacheEntry->unboundedHeight =
@@ -163,7 +163,7 @@ index 0d032240..8bc05ee4 100644
    int measureCallbacks = 0;
    std::array<int, static_cast<uint8_t>(LayoutPassReason::COUNT)>
        measureCallbackReasonsCount;
-+  // OpenTUI: the last measured node's CachedMeasurement::unboundedWidth and
++  // RomaTui: the last measured node's CachedMeasurement::unboundedWidth and
 +  // unboundedHeight, from its measure to its cache entry.
 +  std::array<float, 2> unboundedMeasuredDimensions;
  };
@@ -177,7 +177,7 @@ index 4cee330f..f9c518f1 100644
    float ownerWidth{-1};
    float ownerHeight{-1};
  
-+  // OpenTUI: a measured node's size before its min and max size, with its
++  // RomaTui: a measured node's size before its min and max size, with its
 +  // padding and border. The cache rules for nodes with a measure function
 +  // compare a new size with this one: a minimum that raised the width kept a
 +  // height measured at the narrower width.

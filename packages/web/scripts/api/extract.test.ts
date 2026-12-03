@@ -99,7 +99,7 @@ test.each([
   ["a:\n    string;", "a: string"],
   ["\"two  spaces\"  |  'a\tb'", "\"two  spaces\" | 'a\tb'"],
   ["`${number}  %`", "`${number}  %`"],
-  ['import("./a.js").B<import("@opentui/core").C>', "B<C>"],
+  ['import("./a.js").B<import("@romatui/core").C>', "B<C>"],
   ['typeof import("./yoga.js")', 'typeof import("./yoga.js")'],
 ])("normalizeSignature(%j)", (input, output) => expect(normalizeSignature(input)).toBe(output))
 
@@ -171,7 +171,7 @@ describe("published exports maps", () => {
   )
 
   test("reads an inline exports map", () => {
-    const ssh = RELEASE_PACKAGES.find((releasePackage) => releasePackage.name === "@opentui/ssh")!
+    const ssh = RELEASE_PACKAGES.find((releasePackage) => releasePackage.name === "@romatui/ssh")!
     expect(publishedExports(join(ssh.rootDir, "scripts", "build.ts"))).toEqual({
       ".": { types: "./src/index.d.ts", import: "./index.js" },
     })

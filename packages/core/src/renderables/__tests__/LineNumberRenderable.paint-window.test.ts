@@ -348,7 +348,7 @@ describe("LineNumber paint window", () => {
     doc.scroll.scrollTo(5000)
     doc.text.lineInfoReads = 0
     doc.text.sourceRows = 0
-    const symbols = (setup.renderer.nativeScene.driver.renderLib as any).opentui.symbols
+    const symbols = (setup.renderer.nativeScene.driver.renderLib as any).romatui.symbols
     const getLines = spyOn(symbols, "ot_scene_get_text_lines")
     // The gutter records into the frame: a scroll makes no native draw call.
     const draws = spyOn(symbols, "ot_buffer_draw")

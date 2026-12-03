@@ -123,7 +123,7 @@ pub const Transport = struct {
             var reader = entropy.readerStreaming(io, &.{});
             try reader.interface.readSliceAll(&random);
         } else try io.randomSecure(&random);
-        const path = try std.fmt.bufPrint(&lease.path, "{s}/opentui-kitty-{s}", .{ directory, std.fmt.bytesToHex(random, .lower) });
+        const path = try std.fmt.bufPrint(&lease.path, "{s}/romatui-kitty-{s}", .{ directory, std.fmt.bytesToHex(random, .lower) });
         const file = try std.Io.Dir.createFileAbsolute(io, path, .{ .exclusive = true, .permissions = .fromMode(0o600) });
         lease.path_len = path.len;
         lease.size = size;

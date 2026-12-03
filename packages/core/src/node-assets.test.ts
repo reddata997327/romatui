@@ -30,8 +30,8 @@ describe("getNodeAssets", () => {
     expect(first).toEqual(second)
     expect(keys).toEqual([...keys].sort())
     expect(keys).toHaveLength(3 + defaultParserAssetPaths.length)
-    expect(keys).toContain("@opentui/core/parser.worker.js")
-    expect(keys).toContain("@opentui/core/assets/markdown/highlights.scm")
+    expect(keys).toContain("@romatui/core/parser.worker.js")
+    expect(keys).toContain("@romatui/core/assets/markdown/highlights.scm")
     expect(keys).toContain("web-tree-sitter/tree-sitter.wasm")
 
     for (const asset of first) {

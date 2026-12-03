@@ -123,7 +123,7 @@ jobs:
       - name: Set up
         uses: ./.github/actions/setup-build
 
-      # The packed consumer resolves @opentui/solid from its build.
+      # The packed consumer resolves @romatui/solid from its build.
       - name: Build solid
         working-directory: packages/solid
         run: bun run build --ci

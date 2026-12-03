@@ -26,7 +26,7 @@ pub const NativeRenderable = struct {
 
     pub fn init() native_yoga.Error!NativeRenderable {
         var yoga_node: native_yoga.YGNodeRef = null;
-        try native_yoga.check(native_yoga.yogaNodeCreateForOpenTUIChecked(&yoga_node));
+        try native_yoga.check(native_yoga.yogaNodeCreateForRomaTuiChecked(&yoga_node));
         return .{ .yoga_node = yoga_node };
     }
 

@@ -5,8 +5,8 @@ import {
   RGBA,
   type BoxOptions,
   type RenderContext,
-} from "@opentui/core"
-import { createRoot, extend } from "@opentui/react"
+} from "@romatui/core"
+import { createRoot, extend } from "@romatui/react"
 
 // Custom renderable that extends BoxRenderable
 class ConsoleButtonRenderable extends BoxRenderable {
@@ -44,8 +44,8 @@ class ConsoleButtonRenderable extends BoxRenderable {
 }
 
 // TypeScript module augmentation for proper typing
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     consoleButton: typeof ConsoleButtonRenderable
   }
 }

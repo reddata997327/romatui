@@ -2,7 +2,7 @@ import { plugin as registerBunPlugin, type BunPlugin } from "bun"
 import { readFile } from "node:fs/promises"
 import { stripQueryAndHash, transformSolidSource, type ResolveImportPath } from "./solid-transform.js"
 
-const solidTransformStateKey = Symbol.for("opentui.solid.transform")
+const solidTransformStateKey = Symbol.for("romatui.solid.transform")
 
 type SolidTransformRuntime = {
   moduleName?: string
@@ -91,7 +91,7 @@ export function createSolidTransformPlugin(input: CreateSolidTransformPluginOpti
         const path = stripQueryAndHash(args.path)
         const code = await readFile(path, "utf8")
         const runtime = getSolidTransformRuntime()
-        const moduleName = input.moduleName ?? runtime.moduleName ?? "@opentui/solid"
+        const moduleName = input.moduleName ?? runtime.moduleName ?? "@romatui/solid"
         const resolvePath = input.resolvePath ?? runtime.resolvePath
         const contents = await transformSolidSource(code, {
           filename: path,

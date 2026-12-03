@@ -39,7 +39,7 @@ export class DataPathsManager extends EventEmitter<DataPathsEvents> {
   private _globalDataPath?: string
   constructor() {
     super()
-    this._appName = "opentui"
+    this._appName = "romatui"
   }
 
   get appName(): string {
@@ -105,5 +105,5 @@ export class DataPathsManager extends EventEmitter<DataPathsEvents> {
 }
 
 export function getDataPaths(): DataPathsManager {
-  return singleton("data-paths-opentui", () => new DataPathsManager())
+  return singleton("data-paths-romatui", () => new DataPathsManager())
 }

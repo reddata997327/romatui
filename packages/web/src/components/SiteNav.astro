@@ -1,5 +1,5 @@
 ---
-import OpenTUILogo from "./OpenTUILogo.astro"
+import RomaTuiLogo from "./RomaTuiLogo.astro"
 
 interface Props {
   /** Target of the Docs link: documentation pages keep readers in their channel. */
@@ -38,8 +38,8 @@ const hasEnd = Astro.slots.has("end")
 
 <header>
   <div class="bar">
-    <a class="brand" href="/" aria-label="OpenTUI home">
-      <OpenTUILogo class="wordmark" />
+    <a class="brand" href="/" aria-label="RomaTui home">
+      <RomaTuiLogo class="wordmark" />
     </a>
     <nav aria-label="Site" class:list={{ collapsible: hasMenu, "site-menu": !hasMenu }}>
       {

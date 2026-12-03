@@ -25,7 +25,7 @@ index 64bfd1fd..e15eb688 100644
 +      (!sameHeight && node->style().resolvesAgainstOwnerHeight())) {
 +    return false;
 +  }
-+  // OpenTUI: the flex steps resolve a layout child's percent min and max
++  // RomaTui: the flex steps resolve a layout child's percent min and max
 +  // sizes, and with content-box sizing its percent padding, against this
 +  // node's owner size too (calculateFlexLine, distributeFreeSpace*).
 +  for (const auto child : node->getLayoutChildren()) {

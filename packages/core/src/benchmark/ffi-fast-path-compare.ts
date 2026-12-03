@@ -53,7 +53,7 @@ const results = candidate.results.map((after) => {
 
 const payload = {
   schemaVersion: 1,
-  benchmark: "opentui-ffi-fast-path-comparison",
+  benchmark: "romatui-ffi-fast-path-comparison",
   baselineRunId: baseline.runId,
   candidateRunId: candidate.runId,
   baselineRunIds: baselineReports.map((report) => report.runId),
@@ -93,7 +93,7 @@ function compareRuntime(before: ScenarioResult, after: ScenarioResult, runtime: 
   const ci95 = bootstrapMedianChange(
     baselineValues,
     candidateValues,
-    seedFromString(`${before.name}:${runtime}:opentui-ffi-fast-path-v1`),
+    seedFromString(`${before.name}:${runtime}:romatui-ffi-fast-path-v1`),
   )
   const enoughRounds =
     baselineValues.length >= MINIMUM_PROCESS_ROUNDS && candidateValues.length >= MINIMUM_PROCESS_ROUNDS
@@ -148,7 +148,7 @@ function sampleValues(result: ScenarioResult, runtime: RuntimeName): number[] {
 
 function validateReports(baselineReport: BenchmarkReport, candidateReport: BenchmarkReport): void {
   for (const report of [baselineReport, candidateReport]) {
-    if (report.schemaVersion !== 1 || report.benchmark !== "opentui-ffi-fast-path") {
+    if (report.schemaVersion !== 1 || report.benchmark !== "romatui-ffi-fast-path") {
       throw new Error("input is not an ffi-fast-path benchmark report")
     }
   }

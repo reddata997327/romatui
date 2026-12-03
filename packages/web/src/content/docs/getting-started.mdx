@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Start with one OpenTUI quickstart, then choose a binding
+description: Start with one RomaTui quickstart, then choose a binding
 skill:
   entry: true
   intents: [getting-started, intro, examples, agent-skill]
@@ -8,17 +8,17 @@ skill:
 
 # Getting started
 
-OpenTUI is a native terminal UI core written in Zig with TypeScript and Rust bindings.
+RomaTui is a native terminal UI core written in Zig with TypeScript and Rust bindings.
 
 It renders a component tree, lays it out with Flexbox, handles terminal input, and updates the cells that changed.
-OpenTUI's TypeScript packages call the Zig library through its native interface. OpenTUI powers OpenCode in production.
+RomaTui's TypeScript packages call the Zig library through its native interface. RomaTui powers OpenCode in production.
 
 ## Start with the quickstart
 
 [Build your first app in the quickstart](/docs/getting-started/quickstart). In the quickstart, you create a project
 from an empty directory, compose a small interface, handle keyboard input, and run it in your terminal.
 
-The quickstart uses `@opentui/core` directly to teach the renderer, component tree, input, and layout model once. You
+The quickstart uses `@romatui/core` directly to teach the renderer, component tree, input, and layout model once. You
 do not need to choose a framework before you complete it.
 
 Check [Runtime and platform support](/docs/getting-started/runtime-support) before you use Node.js, cross-compile, or
@@ -26,11 +26,11 @@ deploy to another target.
 
 ## Choose a binding
 
-- [`@opentui/core`](/docs/core-concepts/renderables) uses imperative renderables and events from TypeScript.
-- [`@opentui/react`](/docs/bindings/react) uses React components, hooks, and state.
-- [`@opentui/solid`](/docs/bindings/solid) uses Solid components, signals, and effects.
-- [Rust](/docs/bindings/rust) uses the `opentui` crate's widgets and event loop on the native renderer, without JavaScript.
-- [C and Zig](/docs/native/overview) call the native library through `opentui.h`.
+- [`@romatui/core`](/docs/core-concepts/renderables) uses imperative renderables and events from TypeScript.
+- [`@romatui/react`](/docs/bindings/react) uses React components, hooks, and state.
+- [`@romatui/solid`](/docs/bindings/solid) uses Solid components, signals, and effects.
+- [Rust](/docs/bindings/rust) uses the `romatui` crate's widgets and event loop on the native renderer, without JavaScript.
+- [C and Zig](/docs/native/overview) call the native library through `romatui.h`.
 
 If you use Core, read [Renderables](/docs/core-concepts/renderables) after the quickstart.
 
@@ -47,28 +47,28 @@ If you use Core, read [Renderables](/docs/core-concepts/renderables) after the q
 
 ## Explore the examples
 
-Run the OpenTUI example browser without cloning the repository. Release executables support macOS x64 and arm64,
+Run the RomaTui example browser without cloning the repository. Release executables support macOS x64 and arm64,
 Linux x64, and Windows x64. On those targets, including x64 WSL and Git Bash:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/anomalyco/opentui/main/packages/examples/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/anomalyco/romatui/main/packages/examples/install.sh | sh
 ```
 
-On Windows, download the latest release from [GitHub Releases](https://github.com/anomalyco/opentui/releases/latest).
+On Windows, download the latest release from [GitHub Releases](https://github.com/anomalyco/romatui/releases/latest).
 
 ## Give an agent the docs
 
-OpenTUI includes a skill that teaches AI coding assistants its APIs and patterns. It holds these docs and the release
+RomaTui includes a skill that teaches AI coding assistants its APIs and patterns. It holds these docs and the release
 notes. Install the skill of the latest release with [`npx skills`](https://skills.sh):
 
 ```bash
-npx skills add https://opentui.com --skill opentui
+npx skills add https://romatui.com --skill romatui
 ```
 
 Add `-g` to install the skill globally for every project. OpenCode uses the same install command. `npx skills update`
-moves the skill to the newest release. For the main branch, install from `https://opentui.com/docs/next` instead.
+moves the skill to the newest release. For the main branch, install from `https://romatui.com/docs/next` instead.
 
-A skill installed with `npx skills add anomalyco/opentui` follows the main branch. Run the command above to switch it
+A skill installed with `npx skills add anomalyco/romatui` follows the main branch. Run the command above to switch it
 to releases.
 
 ## Versions

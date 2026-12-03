@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 // Run: bun src/pcm-playback.ts [--headless]
-import { Audio, type AudioStream } from "@opentui/core"
+import { Audio, type AudioStream } from "@romatui/core"
 
 const headless = process.argv.includes("--headless")
 const audio = Audio.create({ autoStart: false })
@@ -23,7 +23,7 @@ async function* tone(): AsyncGenerator<Uint8Array> {
       view.setFloat32(frame * 4, Math.sin(2 * Math.PI * 440 * time) * 0.15 * envelope, true)
     }
     yield chunk
-    // OpenTUI has consumed this chunk when the generator resumes, so it can be reused.
+    // RomaTui has consumed this chunk when the generator resumes, so it can be reused.
   }
 }
 

@@ -34,10 +34,10 @@ test("dist package exports resolve when dist exists", async () => {
     "./extras",
     "./extras/graph",
     "./addons",
-    "./addons/opentui",
+    "./addons/romatui",
     "./testing",
     "./html",
-    "./opentui",
+    "./romatui",
     "./react",
     "./solid",
     "./runtime-modules",
@@ -79,7 +79,7 @@ test("dist adapter and addon entrypoints stay isolated when dist exists", () => 
     return
   }
 
-  const isolatedExports = ["./html", "./opentui", "./addons", "./addons/opentui", "./testing"] as const
+  const isolatedExports = ["./html", "./romatui", "./addons", "./addons/romatui", "./testing"] as const
 
   for (const exportName of isolatedExports) {
     const entry = dist.packageJson.exports?.[exportName]
@@ -98,17 +98,17 @@ test("dist package self-imports resolve from dist when dist exists", () => {
   }
 
   const exportNames = [
-    "@opentui/keymap",
-    "@opentui/keymap/extras",
-    "@opentui/keymap/extras/graph",
-    "@opentui/keymap/addons",
-    "@opentui/keymap/addons/opentui",
-    "@opentui/keymap/testing",
-    "@opentui/keymap/html",
-    "@opentui/keymap/opentui",
-    "@opentui/keymap/react",
-    "@opentui/keymap/solid",
-    "@opentui/keymap/runtime-modules",
+    "@romatui/keymap",
+    "@romatui/keymap/extras",
+    "@romatui/keymap/extras/graph",
+    "@romatui/keymap/addons",
+    "@romatui/keymap/addons/romatui",
+    "@romatui/keymap/testing",
+    "@romatui/keymap/html",
+    "@romatui/keymap/romatui",
+    "@romatui/keymap/react",
+    "@romatui/keymap/solid",
+    "@romatui/keymap/runtime-modules",
   ] as const
 
   const result = spawnSync("bun", ["-e", `for (const spec of ${JSON.stringify(exportNames)}) await import(spec)`], {

@@ -1,24 +1,24 @@
 ---
-id: opentui-react
-name: OpenTUI React
-summary: React renderer for building terminal user interfaces with OpenTUI Core.
+id: romatui-react
+name: RomaTui React
+summary: React renderer for building terminal user interfaces with RomaTui Core.
 kind: renderer
 official: true
 source:
-  url: https://github.com/anomalyco/opentui
+  url: https://github.com/anomalyco/romatui
   directory: packages/react
 surfaces:
   - name: React
     language: typescript
-    import: "@opentui/react"
+    import: "@romatui/react"
     docs: /docs/bindings/react
   - name: Test utilities
     language: typescript
-    import: "@opentui/react/test-utils"
+    import: "@romatui/react/test-utils"
 distributions:
   - type: npm
-    identifier: "@opentui/react"
-    install: bun add @opentui/react react
+    identifier: "@romatui/react"
+    install: bun add @romatui/react react
 links:
   docs: /docs/bindings/react
 categories:
@@ -26,11 +26,11 @@ categories:
   - rendering
 ---
 
-`@opentui/react` is a React renderer for OpenTUI. It requires React `>=19.2.0`.
+`@romatui/react` is a React renderer for RomaTui. It requires React `>=19.2.0`.
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 function App() {
   return <text>Hello, world!</text>

@@ -1,4 +1,4 @@
-# OpenTUI Web Design Constraints
+# RomaTui Web Design Constraints
 
 Use these rules when you add, change, or refactor a page. Show the smallest complete version of the information.
 
@@ -6,7 +6,7 @@ Remove an element when spacing, order, plain text, or standard HTML can do the s
 
 ## Content
 
-- State what OpenTUI is in one sentence.
+- State what RomaTui is in one sentence.
 - Use short, factual statements. Put one idea in each paragraph or list item.
 - Prefer a list to a group of feature sections.
 - Use direct verbs such as "is," "uses," "writes," and "builds."
@@ -18,7 +18,7 @@ Remove an element when spacing, order, plain text, or standard HTML can do the s
 
 - Use black text on a white background, or the dark-mode equivalent.
 - Use the standard browser link color, but do not use the visited color.
-- Use OpenMono as the primary typeface. Use the OpenTUI wordmark as the main brand element.
+- Use OpenMono as the primary typeface. Use the RomaTui wordmark as the main brand element.
 - Use whitespace and standard HTML elements to separate ideas.
 - Do not add cards, panels, badges, decorative rules, gradients, shadows, rounded containers, or ornamental backgrounds.
 - Do not add an element only to fill empty space.
@@ -139,15 +139,15 @@ The site works like go.dev and tip.golang.org. `scripts/build-site.ts` builds it
   `bun run release-notes [patch|minor|major]` from the repository root, edit the file, and then release. Edit them like
   other docs after a release too; they stay current on both channels.
 - `api/<version>.txt` at the repository root records each release's API changes (`api/README.md`), including the C
-  ABI of `opentui.h`. The release process writes it, and the release workflow compares it with the published packages
+  ABI of `romatui.h`. The release process writes it, and the release workflow compares it with the published packages
   (`api.ts verify`). Do not edit it by hand. `api.ts squash <version>` drops the releases before a version once
   nobody uses them.
-- The `opentui.h` section of `reference/api-index.mdx` maps C declarations to the native guides, like the package
+- The `romatui.h` section of `reference/api-index.mdx` maps C declarations to the native guides, like the package
   sections do for exports.
 - A release from a maintenance branch, such as 0.5.x, writes its API file and release notes on that branch. Copy both
   to main: the site reads them from main.
 - `bun run dev` and `bun run build` render both channels from the working tree. Unreleased API changes need a source
-  snapshot: set `OPENTUI_API_CURRENT` to a file from `bun run api:current --out <file>`.
+  snapshot: set `ROMATUI_API_CURRENT` to a file from `bun run api:current --out <file>`.
 - Check a full build with `bun run build:site --release <version>` and `bun run preview:site`.
 
 ## Exceptions

@@ -1,10 +1,10 @@
 {
-  "name": "@opentui/solid",
+  "name": "@romatui/solid",
   "version": "0.9.13",
-  "description": "SolidJS renderer for OpenTUI",
+  "description": "SolidJS renderer for RomaTui",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opentui",
+    "url": "https://github.com/anomalyco/romatui",
     "directory": "packages/solid"
   },
   "module": "index.ts",
@@ -16,7 +16,7 @@
     "build": "bun scripts/build.ts",
     "build:examples": "bun examples/build.ts",
     "bench:reconciler": "bun scripts/reconciler-benchmark.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/solid",
+    "publish": "bun ../../scripts/npm-publish.ts publish @romatui/solid",
     "test:dist": "bun scripts/test-packed-consumer.ts",
     "test:js:node": "bun scripts/test-node.ts",
     "test": "bun test"
@@ -54,7 +54,7 @@
     }
   },
   "devDependencies": {
-    "@opentui/keymap": "workspace:*",
+    "@romatui/keymap": "workspace:*",
     "@types/babel__core": "7.20.5",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
@@ -64,7 +64,7 @@
   "dependencies": {
     "@babel/core": "7.29.7",
     "@babel/preset-typescript": "7.27.1",
-    "@opentui/core": "workspace:*",
+    "@romatui/core": "workspace:*",
     "babel-preset-solid": "1.9.16",
     "entities": "7.0.1",
     "s-js": "^0.4.9"

@@ -744,7 +744,7 @@ pub const Connection = struct {
         std.debug.assert(self.core_data_device);
         std.debug.assert(self.helper_surface == null);
         // Core data-device selection is focus-scoped, so WSLg needs a transparent 1x1 focused surface.
-        const fd = std.posix.memfd_create("opentui-clipboard", std.os.linux.MFD.CLOEXEC) catch return false;
+        const fd = std.posix.memfd_create("romatui-clipboard", std.os.linux.MFD.CLOEXEC) catch return false;
         self.helper_fd = fd;
         posix_io.truncate(fd, 4) catch {
             self.destroyCoreHelper();
@@ -778,7 +778,7 @@ pub const Connection = struct {
             return false;
         }
         _ = self.marshal(self.helper_shell_surface.?, 3, null, 1, &.{});
-        var title = [_]WlArgument{.{ .s = "OpenTUI Clipboard" }};
+        var title = [_]WlArgument{.{ .s = "RomaTui Clipboard" }};
         _ = self.marshal(self.helper_shell_surface.?, 8, null, 1, &title);
 
         var pool_arguments = [_]WlArgument{ .{ .n = 0 }, .{ .h = fd }, .{ .i = 4 } };
@@ -1569,7 +1569,7 @@ test "Wayland connection setup caps the receive buffer, records an inherited soc
     const saved = try test_env.save(&.{ "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "WAYLAND_SOCKET" });
     defer saved.restore();
     // A socket path must fit sun_path, which the test cache directory can exceed.
-    var dir_buffer = "/tmp/opentui-wayland-XXXXXX".*;
+    var dir_buffer = "/tmp/romatui-wayland-XXXXXX".*;
     const dir = std.mem.span(Environment.mkdtemp(&dir_buffer) orelse return error.MkdtempFailed);
     // Directory names that make <dir>/<name>/wayland-7 107 and 108 bytes long.
     const long: [107]u8 = @splat('l');

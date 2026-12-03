@@ -75,7 +75,7 @@ function writeConsumerPackage(consumerDir: string, coreTarball: string, nativeTa
     join(consumerDir, "package.json"),
     JSON.stringify(
       {
-        name: "opentui-core-sea-test",
+        name: "romatui-core-sea-test",
         private: true,
         type: "module",
         dependencies: {
@@ -104,7 +104,7 @@ const assets = getNodeAssets({
 writeFileSync(${JSON.stringify(manifestPath)}, JSON.stringify(assets))
 `,
   )
-  run(nodePath, ["manifest.mjs"], consumerDir, "Failed to collect OpenTUI Node assets")
+  run(nodePath, ["manifest.mjs"], consumerDir, "Failed to collect RomaTui Node assets")
   return JSON.parse(readFileSync(manifestPath, "utf8")) as NodeAsset[]
 }
 
@@ -156,7 +156,7 @@ assert.ok(process.env.OTUI_ASSET_ROOT)
 assert.equal(isAbsolute(process.env.OTUI_ASSET_ROOT), true)
 ${rendererFixture}
 
-const dataPath = mkdtempSync(join(tmpdir(), "opentui-sea-tree-sitter-"))
+const dataPath = mkdtempSync(join(tmpdir(), "romatui-sea-tree-sitter-"))
 const client = new TreeSitterClient({ dataPath })
 try {
   const result = await client.highlightOnce(${JSON.stringify("# SEA\n\n```js\nconst answer = 42\n```\n")}, "markdown")
@@ -167,7 +167,7 @@ try {
   rmSync(dataPath, { recursive: true, force: true })
 }
 
-console.log("OpenTUI Node SEA acceptance passed")
+console.log("RomaTui Node SEA acceptance passed")
 `,
   )
 }
@@ -190,7 +190,7 @@ const yogaNode = Yoga.Node.create()
 yogaNode.free()
 ${rendererFixture}
 
-const dataPath = mkdtempSync(join(tmpdir(), "opentui-bun-tree-sitter-"))
+const dataPath = mkdtempSync(join(tmpdir(), "romatui-bun-tree-sitter-"))
 const client = new TreeSitterClient({ dataPath })
 try {
   const result = await client.highlightOnce(${JSON.stringify("# Bun\n\n```js\nconst answer = 42\n```\n")}, "markdown")
@@ -201,7 +201,7 @@ try {
   rmSync(dataPath, { recursive: true, force: true })
 }
 
-console.log("OpenTUI Bun executable acceptance passed")
+console.log("RomaTui Bun executable acceptance passed")
 `,
   )
 }
@@ -221,7 +221,7 @@ import { tmpdir as __otuiTmpdir } from "node:os"
 import { isAbsolute as __otuiIsAbsolute, join as __otuiJoin, dirname as __otuiDirname } from "node:path"
 import { getAssetKeys as __otuiAssetKeys, getRawAsset as __otuiRawAsset, isSea as __otuiIsSea } from "node:sea"
 if (!__otuiIsSea()) throw new Error("Expected a Node SEA executable")
-const __otuiRoot = __otuiJoin(__otuiTmpdir(), ${JSON.stringify(`opentui-core-sea-${hash}`)})
+const __otuiRoot = __otuiJoin(__otuiTmpdir(), ${JSON.stringify(`romatui-core-sea-${hash}`)})
 for (const __otuiKey of __otuiAssetKeys()) {
   if (__otuiIsAbsolute(__otuiKey) || __otuiKey.includes("\\\\") || __otuiKey.split("/").includes("..")) {
     throw new Error(\`Invalid SEA asset key: \${__otuiKey}\`)
@@ -245,7 +245,7 @@ try {
     throw new Error("Missing core or native build artifacts")
   }
 
-  temporaryRoot = mkdtempSync(join(tmpdir(), "opentui-core-standalone-test-"))
+  temporaryRoot = mkdtempSync(join(tmpdir(), "romatui-core-standalone-test-"))
   const buildDir = join(temporaryRoot, "build")
   const consumerDir = join(buildDir, "consumer")
   const packDir = join(buildDir, "packs")
@@ -264,10 +264,10 @@ try {
   const assets = collectManifest(consumerDir)
   writeApplication(consumerDir)
   writeBunApplication(consumerDir)
-  const builtBunExecutable = join(buildDir, process.platform === "win32" ? "opentui-bun.exe" : "opentui-bun")
+  const builtBunExecutable = join(buildDir, process.platform === "win32" ? "romatui-bun.exe" : "romatui-bun")
   const bunCompileArgs = ["build", "--compile", `--outfile=${builtBunExecutable}`, join(consumerDir, "bun-app.ts")]
   if (process.platform === "linux") {
-    bunCompileArgs.push(`--define=process.env.OPENTUI_LIBC=${JSON.stringify("glibc")}`)
+    bunCompileArgs.push(`--define=process.env.ROMATUI_LIBC=${JSON.stringify("glibc")}`)
   }
   run("bun", bunCompileArgs, consumerDir, "Bun executable build failed", { timeout: 10 * 60_000 })
   const bundlePath = join(consumerDir, "bundle.mjs")
@@ -281,16 +281,16 @@ try {
   if (/with:\s*\{\s*type:\s*["'](?:file|wasm)["']/.test(bundle)) {
     throw new Error("SEA application bundle contains a Bun file import attribute")
   }
-  if (/import\(["']@opentui\/core-(?:darwin|linux|win32)-/.test(bundle)) {
-    throw new Error("SEA application bundle contains a static OpenTUI native package import")
+  if (/import\(["']@romatui\/core-(?:darwin|linux|win32)-/.test(bundle)) {
+    throw new Error("SEA application bundle contains a static RomaTui native package import")
   }
 
   const hash = assetHash(assets)
-  const extractionRoot = join(dataDir, `opentui-core-sea-${hash}`)
+  const extractionRoot = join(dataDir, `romatui-core-sea-${hash}`)
   rmSync(extractionRoot, { recursive: true, force: true })
   const seaMain = join(consumerDir, "sea-main.mjs")
   writeFileSync(seaMain, seaPrelude(hash) + bundle)
-  const builtExecutable = join(buildDir, process.platform === "win32" ? "opentui-sea.exe" : "opentui-sea")
+  const builtExecutable = join(buildDir, process.platform === "win32" ? "romatui-sea.exe" : "romatui-sea")
   writeFileSync(
     join(consumerDir, "sea-config.json"),
     JSON.stringify(
@@ -312,8 +312,8 @@ try {
   )
   run(nodePath, ["--build-sea", "sea-config.json"], consumerDir, "Node SEA build failed", { timeout: 10 * 60_000 })
 
-  const deployedExecutable = join(deployDir, process.platform === "win32" ? "opentui-sea.exe" : "opentui-sea")
-  const deployedBunExecutable = join(deployDir, process.platform === "win32" ? "opentui-bun.exe" : "opentui-bun")
+  const deployedExecutable = join(deployDir, process.platform === "win32" ? "romatui-sea.exe" : "romatui-sea")
+  const deployedBunExecutable = join(deployDir, process.platform === "win32" ? "romatui-bun.exe" : "romatui-bun")
   copyFileSync(builtExecutable, deployedExecutable)
   copyFileSync(builtBunExecutable, deployedBunExecutable)
   if (process.platform !== "win32") chmodSync(deployedExecutable, 0o755)
@@ -329,7 +329,7 @@ try {
     TMP: dataDir,
   }
   delete runtimeEnv.OTUI_ASSET_ROOT
-  delete runtimeEnv.OPENTUI_LIB_PATH
+  delete runtimeEnv.ROMATUI_LIB_PATH
   delete runtimeEnv.OTUI_TREE_SITTER_WORKER_PATH
   for (let runIndex = 0; runIndex < 2; runIndex++) {
     const result = run(deployedExecutable, [], workDir, `Node SEA run ${runIndex + 1} failed`, {
@@ -337,7 +337,7 @@ try {
       pipe: true,
       timeout: 60_000,
     })
-    if (!result.stdout.toString("utf8").includes("OpenTUI Node SEA acceptance passed")) {
+    if (!result.stdout.toString("utf8").includes("RomaTui Node SEA acceptance passed")) {
       throw new Error(`Node SEA run ${runIndex + 1} did not print the success marker`)
     }
   }
@@ -347,7 +347,7 @@ try {
     pipe: true,
     timeout: 60_000,
   })
-  if (!bunResult.stdout.toString("utf8").includes("OpenTUI Bun executable acceptance passed")) {
+  if (!bunResult.stdout.toString("utf8").includes("RomaTui Bun executable acceptance passed")) {
     throw new Error("Bun executable did not print the success marker")
   }
 

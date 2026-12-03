@@ -107,7 +107,7 @@ export async function loadFirstPartyPackageFacts(repoRoot = findRepoRoot()): Pro
 
       if (
         typeof manifest.name !== "string" ||
-        !manifest.name.startsWith("@opentui/") ||
+        !manifest.name.startsWith("@romatui/") ||
         typeof manifest.version !== "string" ||
         typeof manifest.license !== "string"
       ) {
@@ -115,13 +115,13 @@ export async function loadFirstPartyPackageFacts(repoRoot = findRepoRoot()): Pro
       }
 
       const packageFacts: PackageFacts = {
-        id: `opentui-${manifest.name.slice("@opentui/".length)}`,
+        id: `romatui-${manifest.name.slice("@romatui/".length)}`,
         version: manifest.version,
         license: manifest.license,
         entrypoints: extractEntrypoints(manifest.exports),
       }
 
-      if (manifest.name === "@opentui/core") {
+      if (manifest.name === "@romatui/core") {
         packageFacts.platformPackages = matchPlatformPackages(manifest.name, manifest.optionalDependencies, variants)
         packageFacts.platforms = variants.map(normalizePlatform)
         packageFacts.zig = extractZigMetadata(await readFile(join(packagesRoot, "native", "build.zig.zon"), "utf8"))
@@ -137,6 +137,6 @@ export async function loadFirstPartyPackageFacts(repoRoot = findRepoRoot()): Pro
 function findRepoRoot(): string {
   const candidates = [resolve(process.cwd()), resolve(process.cwd(), "../..")]
   const root = candidates.find((candidate) => existsSync(join(candidate, "packages/core/package.json")))
-  if (!root) throw new Error(`Could not find the OpenTUI repository from ${process.cwd()}`)
+  if (!root) throw new Error(`Could not find the RomaTui repository from ${process.cwd()}`)
   return root
 }

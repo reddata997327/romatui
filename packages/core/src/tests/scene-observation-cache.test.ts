@@ -93,7 +93,7 @@ describe("scene layout observations", () => {
           if (got.join() !== want.join()) stale.push(`${label} #${nodes.indexOf(node)}: ${got} != ${want}`)
         })
       // ot_scene_get_layout calls by mode (public, paint) and ot_scene_flush calls, while `read` runs.
-      const symbols = (scene.driver.renderLib as any).opentui.symbols
+      const symbols = (scene.driver.renderLib as any).romatui.symbols
       const { ot_scene_get_layout: getLayout, ot_scene_flush: flush } = symbols
       const work = (read: () => void) => {
         const counts = [0, 0, 0]
@@ -709,18 +709,18 @@ describe("scene staging", () => {
     for (let slot = 1; slot <= 3; slot++) stageWidth(staging, nodeAt(slot, 1))
     // Swap in a native flush that accepts one record and then fails with the status.
     const lib = resolveRenderLib()
-    const internals = lib as unknown as { opentui: unknown; nativeContexts: Map<NativeContextHandle, number> }
-    const opentui = internals.opentui
+    const internals = lib as unknown as { romatui: unknown; nativeContexts: Map<NativeContextHandle, number> }
+    const romatui = internals.romatui
     const ot_scene_flush = (_context: unknown, _updates: unknown, _bytes: number, applied: Uint32Array) => {
       applied[0] = 1
       return NativeStatus[status]
     }
-    internals.opentui = { symbols: { ot_scene_flush } }
+    internals.romatui = { symbols: { ot_scene_flush } }
     internals.nativeContexts.set(context, 1)
     try {
       expect(() => lib.sceneFlush(context, staging)).toThrow(`${status} after 1 of 3 staged entries`)
     } finally {
-      internals.opentui = opentui
+      internals.romatui = romatui
       internals.nativeContexts.delete(context)
     }
     // A record native rejects for its node is dropped; any other failure keeps it for retry.

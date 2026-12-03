@@ -59,7 +59,7 @@ pub const SelectionRange = struct {
 };
 
 /// Ghostty-style boundaries for double-click selection. NUL is omitted because
-/// OpenTUI text buffers do not use it for unwritten terminal cells.
+/// RomaTui text buffers do not use it for unwritten terminal cells.
 /// Keep this policy separate from `utf8.findChunkLayoutInfo`: wrap and editor
 /// motion split on `/`, `-`, and CJK/ASCII transitions, but selection does not.
 /// Wrapping also permits breaks between adjacent CJK characters.

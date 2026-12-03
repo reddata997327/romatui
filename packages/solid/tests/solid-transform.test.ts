@@ -31,7 +31,7 @@ const cases: [file: string, source: string, expected: string][] = [
   ],
   ["a.ts", 'import type { T } from "m"; import { v } from "m"; v', 'import { v } from "m!"; v'],
   ["a.tsx", 'export const A = () => <box>{require("m")}</box>', 'require("m!")'],
-  ["a.tsx", "export const A = () => <text>hi</text>", 'from "@opentui/solid!"'],
+  ["a.tsx", "export const A = () => <text>hi</text>", 'from "@romatui/solid!"'],
 ]
 
 describe("transformSolidSource resolvePath", () => {

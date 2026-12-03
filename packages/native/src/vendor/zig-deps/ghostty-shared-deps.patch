@@ -6,7 +6,7 @@ diff --git a/src/build/SharedDeps.zig b/src/build/SharedDeps.zig
          .help_strings = try .init(b, cfg),
          .unicode_tables = try .init(b, uucode_tables),
 -        .framedata = try .init(b),
-+        // OpenTUI only consumes the ghostty-vt module, which does not use GUI frame data.
++        // RomaTui only consumes the ghostty-vt module, which does not use GUI frame data.
 +        .framedata = undefined,
          .uucode_tables = uucode_tables,
          .uucode_mod = uucode_mod,

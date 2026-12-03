@@ -1,17 +1,17 @@
 base 0.6.4
-+ @opentui/core: method Renderable.getAlignItems(): Align
-+ @opentui/core: method Renderable.getAlignSelf(): Align
-+ @opentui/core: method Renderable.getFlexBasis(): Value
-+ @opentui/core: method Renderable.getFlexDirection(): FlexDirection
-+ @opentui/core: method Renderable.getFlexGrow(): number
-+ @opentui/core: method Renderable.getFlexShrink(): number
-+ @opentui/core: method Renderable.getFlexWrap(): Wrap
-+ @opentui/core: method Renderable.getGap(gutter: Gutter): Value
-+ @opentui/core: method Renderable.getHeight(): Value
-+ @opentui/core: method Renderable.getJustifyContent(): Justify
-+ @opentui/core: method Renderable.getMaxHeight(): Value
-+ @opentui/core: method Renderable.getMaxWidth(): Value
-+ @opentui/core: method Renderable.getMinHeight(): Value
-+ @opentui/core: method Renderable.getMinWidth(): Value
-+ @opentui/core: method Renderable.getPadding(edge: Edge): Value
-+ @opentui/core: method Renderable.getPositionType(): PositionType
++ @romatui/core: method Renderable.getAlignItems(): Align
++ @romatui/core: method Renderable.getAlignSelf(): Align
++ @romatui/core: method Renderable.getFlexBasis(): Value
++ @romatui/core: method Renderable.getFlexDirection(): FlexDirection
++ @romatui/core: method Renderable.getFlexGrow(): number
++ @romatui/core: method Renderable.getFlexShrink(): number
++ @romatui/core: method Renderable.getFlexWrap(): Wrap
++ @romatui/core: method Renderable.getGap(gutter: Gutter): Value
++ @romatui/core: method Renderable.getHeight(): Value
++ @romatui/core: method Renderable.getJustifyContent(): Justify
++ @romatui/core: method Renderable.getMaxHeight(): Value
++ @romatui/core: method Renderable.getMaxWidth(): Value
++ @romatui/core: method Renderable.getMinHeight(): Value
++ @romatui/core: method Renderable.getMinWidth(): Value
++ @romatui/core: method Renderable.getPadding(edge: Edge): Value
++ @romatui/core: method Renderable.getPositionType(): PositionType

@@ -69,7 +69,7 @@ The `options` argument to `attach()` is currently ignored. Configure an existing
 ## Low-level example
 
 ```typescript
-import { NativeSpanFeed } from "@opentui/core"
+import { NativeSpanFeed } from "@romatui/core"
 
 const feed = NativeSpanFeed.create({
   chunkSize: 64 * 1024,
@@ -162,7 +162,7 @@ closes.
 
 ## Handler errors
 
-A synchronous handler exception does not skip the remaining handlers for that span. OpenTUI records the first
+A synchronous handler exception does not skip the remaining handlers for that span. RomaTui records the first
 exception and releases the chunk reference.
 
 In Bun, the wrapper can throw that exception from the native callback. In Node.js, an exception cannot cross the FFI
@@ -216,7 +216,7 @@ Read [Lifecycle and cleanup](/docs/core-concepts/lifecycle) for renderer shutdow
 
 ## Stats type
 
-`@opentui/core` exports the native data shape:
+`@romatui/core` exports the native data shape:
 
 ```typescript
 interface NativeSpanFeedStats {

@@ -1,4 +1,4 @@
-import { getTimelineEngine, Timeline, type TimelineOptions } from "@opentui/core"
+import { getTimelineEngine, Timeline, type TimelineOptions } from "@romatui/core"
 import { useEffect, useState } from "react"
 import { useRenderer } from "./use-renderer.js"
 

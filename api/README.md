@@ -1,7 +1,7 @@
 # API history
 
-Each `<version>.txt` file records how the API of the published `@opentui/*` packages and of the C ABI in
-`packages/native/include/opentui.h` changed in that release. The documentation site reads these files to show when
+Each `<version>.txt` file records how the API of the published `@romatui/*` packages and of the C ABI in
+`packages/native/include/romatui.h` changed in that release. The documentation site reads these files to show when
 each feature was added, changed, deprecated, or removed.
 
 A file exists for every stable release from the oldest file on. A release without API changes has a file with only
@@ -11,10 +11,10 @@ the header.
 
 ```
 base 0.5.14
-- @opentui/core: method DiffRenderable.destroyRecursively(): void
-+ @opentui/core: protected method DiffRenderable.destroySelf(): void
-- @opentui/solid: method SlotRenderable.getSlotChild(parent: BaseRenderable): TextSlotRenderable | LayoutSlotRenderable
-+ @opentui/solid: method SlotRenderable.getSlotChild(parent: BaseRenderable): LayoutSlotRenderable | TextSlotRenderable
+- @romatui/core: method DiffRenderable.destroyRecursively(): void
++ @romatui/core: protected method DiffRenderable.destroySelf(): void
+- @romatui/solid: method SlotRenderable.getSlotChild(parent: BaseRenderable): TextSlotRenderable | LayoutSlotRenderable
++ @romatui/solid: method SlotRenderable.getSlotChild(parent: BaseRenderable): LayoutSlotRenderable | TextSlotRenderable
 ```
 
 The first line names the release that the file is relative to: `base <version>`. Usually the base is the previous
@@ -32,9 +32,9 @@ Lines are sorted by key, then `-` before `+`, then by text. A key is `<module>: 
 <module>: [<modifier> ...]<kind> <name><signature>
 ```
 
-- `<module>` is the npm specifier of an entry point, such as `@opentui/core` or `@opentui/core/testing`. Each subpath
+- `<module>` is the npm specifier of an entry point, such as `@romatui/core` or `@romatui/core/testing`. Each subpath
   of a package's `exports` map with a `types` target is an entry point. A feature exported by two entry points has a
-  line for each. The module of the C ABI is `opentui.h`.
+  line for each. The module of the C ABI is `romatui.h`.
 - `<modifier>` is `deprecated` (JSDoc `@deprecated`), `static`, `protected`, `abstract`, or `readonly`, in that order.
 - `<kind>` is `class`, `interface`, `type`, `function`, `const`, `let`, `enum`, `enum-member`, `namespace`,
   `constructor`, `method`, `property`, `call`, `construct`, `index`, or `reexport`. The C ABI also uses `struct` and
@@ -56,16 +56,16 @@ another package records only the export: `namespace THREE from "three"`, `reexpo
 ## The C ABI
 
 ```
-opentui.h: function ot_scene_move_node(ot_context *, const ot_handle *node, const ot_handle *parent, uint32_t index): ot_status
-opentui.h: type ot_status = int32_t
-opentui.h: type ot_scene_measure_callback = void (*)(uint64_t context_id, uint32_t slot, …, float *out_size)
-opentui.h: type ot_context = struct ot_context
-opentui.h: struct ot_handle
-opentui.h: field ot_handle.slot: uint32_t, offset 8
-opentui.h: const OT_INVALID_ARGUMENT = -1
+romatui.h: function ot_scene_move_node(ot_context *, const ot_handle *node, const ot_handle *parent, uint32_t index): ot_status
+romatui.h: type ot_status = int32_t
+romatui.h: type ot_scene_measure_callback = void (*)(uint64_t context_id, uint32_t slot, …, float *out_size)
+romatui.h: type ot_context = struct ot_context
+romatui.h: struct ot_handle
+romatui.h: field ot_handle.slot: uint32_t, offset 8
+romatui.h: const OT_INVALID_ARGUMENT = -1
 ```
 
-The lines of `opentui.h` record each declaration whose name starts with `ot_` or `OT_`:
+The lines of `romatui.h` record each declaration whose name starts with `ot_` or `OT_`:
 
 - A function is `function`, with its parameters as the header declares them and its return type after a colon.
 - A typedef of a function pointer, an integer, or an incomplete struct is `type`, with the C type after `=`.

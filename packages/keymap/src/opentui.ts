@@ -1,6 +1,6 @@
-import { CliRenderEvents, KeyEvent, RenderableEvents, type CliRenderer, type Renderable } from "@opentui/core"
-import { Keymap, type HostMetadata, type HostPlatform, type KeymapHost } from "@opentui/keymap"
-import { registerDefaultKeys, registerEnabledFields, registerMetadataFields } from "@opentui/keymap/addons"
+import { CliRenderEvents, KeyEvent, RenderableEvents, type CliRenderer, type Renderable } from "@romatui/core"
+import { Keymap, type HostMetadata, type HostPlatform, type KeymapHost } from "@romatui/keymap"
+import { registerDefaultKeys, registerEnabledFields, registerMetadataFields } from "@romatui/keymap/addons"
 
 function createSyntheticCommandEvent(): KeyEvent {
   return new KeyEvent({

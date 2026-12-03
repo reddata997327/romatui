@@ -361,8 +361,8 @@ const recordsComposed = async (
   const onError = ({ error }: { error: Error }) => errors.push(error.message)
   renderer.on(CliRenderEvents.RENDER_ERROR, onError)
   const content = Array.from({ length: 12 }, (_, i) => `${i}`.repeat(40)).join("\n")
-  const symbols = (resolveRenderLib() as unknown as { opentui: { symbols: Record<string, (...args: any[]) => any> } })
-    .opentui.symbols
+  const symbols = (resolveRenderLib() as unknown as { romatui: { symbols: Record<string, (...args: any[]) => any> } })
+    .romatui.symbols
   const originals = { ...symbols }
   let draws = 0
   let measures = 0

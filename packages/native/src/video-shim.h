@@ -1,5 +1,5 @@
-#ifndef OPENTUI_VIDEO_SHIM_H
-#define OPENTUI_VIDEO_SHIM_H
+#ifndef ROMATUI_VIDEO_SHIM_H
+#define ROMATUI_VIDEO_SHIM_H
 
 #include <stddef.h>
 #include <stdint.h>

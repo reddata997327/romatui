@@ -1,4 +1,4 @@
-import { ResourceContext } from "@opentui/core"
+import { ResourceContext } from "@romatui/core"
 
 let resourceContext: ResourceContext
 beforeEach(() => {
@@ -8,7 +8,7 @@ afterEach(() => resourceContext.destroy())
 
 import { describe, test, expect, beforeEach, afterEach } from "bun:test"
 import { testRender } from "../index.js"
-import { SyntaxStyle, RGBA } from "@opentui/core"
+import { SyntaxStyle, RGBA } from "@romatui/core"
 import { createSignal, Show } from "solid-js"
 
 let testSetup: Awaited<ReturnType<typeof testRender>>

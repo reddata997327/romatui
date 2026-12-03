@@ -8,7 +8,7 @@ import {
   type CliRenderer,
   type KeyEvent,
   type KittyImageTransport,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "../lib/standalone-keys.js"
 import { createArena } from "./arena.js"
 import { createPixelRenderer } from "./pixel-renderer.js"

@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test"
-import { BoxRenderable, TextRenderable, type Renderable } from "@opentui/core"
-import { ManualClock } from "@opentui/core/testing"
+import { BoxRenderable, TextRenderable, type Renderable } from "@romatui/core"
+import { ManualClock } from "@romatui/core/testing"
 import {
   act,
   createContext,

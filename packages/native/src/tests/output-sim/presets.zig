@@ -1,4 +1,4 @@
-//! Output simulation environments: a link, faults, writers outside OpenTUI, and an event mix.
+//! Output simulation environments: a link, faults, writers outside RomaTui, and an event mix.
 //! A run's seed jitters its preset (see `jitter`), so one preset covers many interleavings.
 const std = @import("std");
 

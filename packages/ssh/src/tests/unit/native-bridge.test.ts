@@ -1,5 +1,5 @@
 import { afterEach, expect, spyOn, test } from "bun:test"
-import { CliRenderEvents, TextRenderable } from "@opentui/core"
+import { CliRenderEvents, TextRenderable } from "@romatui/core"
 import type { ServerChannel } from "ssh2"
 import { createSessionBridge, DEFAULT_PTY, type PtyInfo, type SessionBridge } from "../../bridge.js"
 import { DenyError, OutputPressureError } from "../../errors.js"

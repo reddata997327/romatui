@@ -1,6 +1,6 @@
 {
   "format": [
-    "Shared text corpus, read by packages/native/src/tests/text-corpus_test.zig, packages/core/src/tests/text-corpus.test.ts and packages/rust/crates/opentui/tests/text_corpus.rs. Rows use only the keys in keys.",
+    "Shared text corpus, read by packages/native/src/tests/text-corpus_test.zig, packages/core/src/tests/text-corpus.test.ts and packages/rust/crates/romatui/tests/text_corpus.rs. Rows use only the keys in keys.",
     "A row loads exactly one of text (one chunk), parts (each appended as its own chunk), or ops (EditBuffer edits: [\"set\", s], [\"cursor\", row, col in cells], [\"insert\", s], [\"delete\"], [\"backspace\"], [\"right\"], [\"undo_all\"] until no history is left, [\"repeat\", op] until the text stops changing, at most the starting length + 1 times).",
     "It runs once per width method in methods (wcwidth, unicode, no_zwj, unicode_wide; all four when omitted). tab is the tab width (default 4), control is hidden or notation. TypeScript skips no_zwj and control rows, which no public API can set, and counts each skip; Rust skips control and offset rows. Rust runs no draw, draw_at, draw_text, encode, or overdraw check (a text view draws only inside a frame) and reads select and range through the editor.",
     "wrap (none, char, word), cols, and offset (first-line offset) set up the view. Any expected value may be an object keyed by width method; a method it does not name is not checked.",
@@ -324,7 +324,7 @@
     {"id": "width/hair-style-variations-4", "text": "👨\u200d🦲", "methods": ["unicode"], "width": 2},
     {"id": "width/code-with-emoji-comments", "text": "const x = 42; // ✅ works", "methods": ["unicode"], "width": 25},
     {"id": "width/emoji-sentence", "text": "I ❤\ufe0f 🍕 and 🍣!", "methods": ["unicode"], "width": 15},
-    {"id": "width/social-media-style-text", "text": "#OpenTUI 🚀 is #awesome 💯!", "methods": ["unicode"], "width": 27},
+    {"id": "width/social-media-style-text", "text": "#RomaTui 🚀 is #awesome 💯!", "methods": ["unicode"], "width": 27},
     {"id": "width/surrogate-pair-edge-cases", "text": "𝕳𝖊𝖑𝖑𝖔", "methods": ["unicode"], "width": 5},
     {"id": "width/all-emoji-skin-tones-in-sequence", "text": "👋\ud83c\udffb👋\ud83c\udffc👋\ud83c\udffd👋\ud83c\udffe👋\ud83c\udfff", "methods": ["unicode"], "width": 10},
     {"id": "width/emoji-zodiac-signs", "text": "♈♉♊♋♌♍♎♏♐♑♒♓", "methods": ["unicode"], "width": 24},

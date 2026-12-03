@@ -1,15 +1,15 @@
-# @opentui/qrcode
+# @romatui/qrcode
 
-QR code encoder and renderable for OpenTUI.
+QR code encoder and renderable for RomaTui.
 
 ```ts
-import { createCliRenderer } from "@opentui/core"
-import { QRCodeRenderable } from "@opentui/qrcode"
+import { createCliRenderer } from "@romatui/core"
+import { QRCodeRenderable } from "@romatui/qrcode"
 
 const renderer = await createCliRenderer()
 renderer.root.add(
   new QRCodeRenderable(renderer, {
-    content: "https://opentui.com",
+    content: "https://romatui.com",
     quietZone: 4,
     scale: 2,
   }),
@@ -19,7 +19,7 @@ renderer.root.add(
 React JSX support is registered explicitly:
 
 ```tsx
-import { registerQRCode } from "@opentui/qrcode/react"
+import { registerQRCode } from "@romatui/qrcode/react"
 
 registerQRCode()
 ```
@@ -27,7 +27,7 @@ registerQRCode()
 Solid JSX support is registered explicitly:
 
 ```tsx
-import { registerQRCode } from "@opentui/qrcode/solid"
+import { registerQRCode } from "@romatui/qrcode/solid"
 
 registerQRCode()
 ```

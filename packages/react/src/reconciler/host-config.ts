@@ -1,4 +1,4 @@
-import { ImageRenderable, TextNodeRenderable, TextRenderable, type Renderable } from "@opentui/core"
+import { ImageRenderable, TextNodeRenderable, TextRenderable, type Renderable } from "@romatui/core"
 import pkgJson from "../../package.json" with { type: "json" }
 import { createContext } from "react"
 import type { HostConfig, ReactContext } from "react-reconciler"
@@ -49,7 +49,7 @@ export const hostConfig: HostConfig<
   supportsMicrotasks: true,
   scheduleMicrotask: queueMicrotask,
 
-  // Create instances of opentui components
+  // Create instances of romatui components
   createInstance(type: Type, props: Props, rootContainerInstance: Container, hostContext: HostContext) {
     if (textNodeKeys.includes(type as TextNodeKey) && !hostContext.isInsideText) {
       throw new Error(`Component of type "${type}" must be created inside of a text node`)
@@ -300,6 +300,6 @@ export const hostConfig: HostConfig<
     return null
   },
 
-  rendererPackageName: "@opentui/react",
+  rendererPackageName: "@romatui/react",
   rendererVersion: pkgJson.version,
 }

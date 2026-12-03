@@ -124,7 +124,7 @@ See [Frames and output](/docs/native/frames#commit-the-draft-then-complete-outpu
 
 An image placement always has a block-cell fallback. Automatic protocol choice checks a configured override, Kitty support, Sixel support, then blocks.
 
-Automatic Sixel also needs terminal pixel geometry. OpenTUI uses blocks until valid geometry arrives.
+Automatic Sixel also needs terminal pixel geometry. RomaTui uses blocks until valid geometry arrives.
 
 Capability replies arrive after renderer creation. An early frame can use blocks, then a later capability response can request a repaint with another protocol.
 
@@ -143,7 +143,7 @@ An active buffer lease, such as a running `withBuffers()` callback, keeps the ol
 
 Computed positions and sizes can change. Buffered renderables resize their frame buffers, then run resize hooks and listeners.
 
-Image pixel geometry becomes unknown during resize. OpenTUI queries it again, so automatic Sixel can temporarily use blocks.
+Image pixel geometry becomes unknown during resize. RomaTui queries it again, so automatic Sixel can temporarily use blocks.
 
 ## Inspect frames
 

@@ -1,4 +1,4 @@
-import type { AnimationTickCallback, AnimationTickOptions } from "@opentui/core"
+import type { AnimationTickCallback, AnimationTickOptions } from "@romatui/core"
 import { useEffect } from "react"
 import { flushSync } from "../reconciler/renderer.js"
 import { useEffectEvent } from "./use-event.js"

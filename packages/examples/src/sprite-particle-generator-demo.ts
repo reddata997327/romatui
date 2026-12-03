@@ -9,13 +9,13 @@ import {
   TextRenderable,
   FrameBufferRenderable,
   type KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import * as THREE from "three"
-import { SpriteAnimator, type TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@opentui/three"
-import { SpriteResourceManager, type ResourceConfig } from "@opentui/three"
-import { SpriteParticleGenerator, type ParticleEffectParameters } from "@opentui/three"
-import { ThreeCliRenderer } from "@opentui/three"
+import { SpriteAnimator, type TiledSprite, type SpriteDefinition, type AnimationDefinition } from "@romatui/three"
+import { SpriteResourceManager, type ResourceConfig } from "@romatui/three"
+import { SpriteParticleGenerator, type ParticleEffectParameters } from "@romatui/three"
+import { ThreeCliRenderer } from "@romatui/three"
 
 // @ts-ignore
 import heartPath from "./assets/heart.png" with { type: "image/png" }

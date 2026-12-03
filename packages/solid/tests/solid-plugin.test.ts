@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test"
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { runtimeModuleIdForSpecifier } from "@opentui/core/runtime-plugin"
+import { runtimeModuleIdForSpecifier } from "@romatui/core/runtime-plugin"
 import { createSolidTransformPlugin, resetSolidTransformPluginState } from "../scripts/solid-plugin.js"
 
 type ResolveCallback = (args: { path: string; importer: string }) => unknown | Promise<unknown>
@@ -89,7 +89,7 @@ describe("solid transform plugin", () => {
     expect(modules.size).toBe(0)
   })
 
-  it("uses @opentui/solid as the default JSX runtime module", async () => {
+  it("uses @romatui/solid as the default JSX runtime module", async () => {
     const tempFile = createTempTsxFile(
       ['import { value } from "fixture-sync"', "const node = <text>{value}</text>", "export { node }"].join("\n"),
     )
@@ -107,7 +107,7 @@ describe("solid transform plugin", () => {
       }
 
       expect(transformed.loader).toBe("js")
-      expect(transformed.contents).toContain("@opentui/solid")
+      expect(transformed.contents).toContain("@romatui/solid")
       expect(transformed.contents).toContain("fixture-sync")
       expect(transformed.contents).not.toContain("react/jsx-runtime")
     } finally {
@@ -116,13 +116,13 @@ describe("solid transform plugin", () => {
   })
 
   it("applies custom module resolver rewrites when configured", async () => {
-    const runtimeSolidModule = runtimeModuleIdForSpecifier("@opentui/solid")
-    const runtimeCoreModule = runtimeModuleIdForSpecifier("@opentui/core")
+    const runtimeSolidModule = runtimeModuleIdForSpecifier("@romatui/solid")
+    const runtimeCoreModule = runtimeModuleIdForSpecifier("@romatui/core")
     const runtimeFixtureModule = runtimeModuleIdForSpecifier("fixture-sync")
 
     const tempFile = createTempTsxFile(
       [
-        'import { engine } from "@opentui/core"',
+        'import { engine } from "@romatui/core"',
         'import { value } from "fixture-sync"',
         "const node = <text>{engine ? value : value}</text>",
         "export { node }",
@@ -135,7 +135,7 @@ describe("solid transform plugin", () => {
       createSolidTransformPlugin({
         moduleName: runtimeSolidModule,
         resolvePath(specifier) {
-          if (specifier === "@opentui/core") {
+          if (specifier === "@romatui/core") {
             return runtimeCoreModule
           }
 
@@ -158,7 +158,7 @@ describe("solid transform plugin", () => {
       expect(transformed.contents).toContain(runtimeSolidModule)
       expect(transformed.contents).toContain(runtimeCoreModule)
       expect(transformed.contents).toContain(runtimeFixtureModule)
-      expect(transformed.contents).not.toContain('from "@opentui/core"')
+      expect(transformed.contents).not.toContain('from "@romatui/core"')
       expect(transformed.contents).not.toContain('from "fixture-sync"')
     } finally {
       tempFile.dispose()
@@ -181,7 +181,7 @@ describe("solid transform plugin", () => {
       }
 
       expect(transformed.loader).toBe("js")
-      expect(transformed.contents).toContain("@opentui/solid")
+      expect(transformed.contents).toContain("@romatui/solid")
     } finally {
       tempFile.dispose()
     }
@@ -224,7 +224,7 @@ describe("solid transform plugin", () => {
       expect(transformed).toBeDefined()
       if (!transformed) throw new Error("Expected transformed output")
       expect(transformed.loader).toBe("js")
-      expect(transformed.contents).toContain("@opentui/solid")
+      expect(transformed.contents).toContain("@romatui/solid")
     } finally {
       process.chdir(prev)
       rmSync(hostile, { recursive: true, force: true })

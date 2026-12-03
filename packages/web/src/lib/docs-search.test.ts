@@ -36,7 +36,7 @@ The root always tracks the render width.
 
 ## Choose a screen mode
 
-\`screenMode\` controls which terminal area OpenTUI owns. \`split-footer\` uses a footer.
+\`screenMode\` controls which terminal area RomaTui owns. \`split-footer\` uses a footer.
 `.trim()
 
 describe("documentation search index", () => {

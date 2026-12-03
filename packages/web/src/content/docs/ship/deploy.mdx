@@ -1,14 +1,14 @@
 ---
-title: Deploy an OpenTUI application
-description: Choose and prepare a Bun, Node.js, standalone, or SSH deployment for an OpenTUI application
+title: Deploy an RomaTui application
+description: Choose and prepare a Bun, Node.js, standalone, or SSH deployment for an RomaTui application
 skill:
   entry: true
   intents: [deploy, bundle, bun-executable, nodejs-esm, node-sea, ssh-deployment]
 ---
 
-# Deploy an OpenTUI application
+# Deploy an RomaTui application
 
-An OpenTUI application can run from source, a JavaScript bundle, or a native executable host.
+An RomaTui application can run from source, a JavaScript bundle, or a native executable host.
 
 Choose the deployment form before you build release artifacts. The choice determines which runtime and asset files
 must reach the target machine.
@@ -34,15 +34,15 @@ Read [Runtime and platform support](/docs/getting-started/runtime-support) befor
 
 The default native library includes FFmpeg under LGPL-2.1-or-later, even if your app never plays video. If you ship that library, including inside a `bun build --compile` executable, include the platform package's `LICENSE-FFMPEG` and `FFMPEG-SOURCE.md` (or their contents) with your release. The latter identifies the matching source and how to rebuild the library.
 
-Users can load a compatible replacement by setting `OPENTUI_LIB_PATH` to the shared library's path before starting the app. This works with compiled Bun executables too. It changes which library runs, not which library the executable contains.
+Users can load a compatible replacement by setting `ROMATUI_LIB_PATH` to the shared library's path before starting the app. This works with compiled Bun executables too. It changes which library runs, not which library the executable contains.
 
-To ship OpenTUI without FFmpeg, open the [native package directory](https://github.com/anomalyco/opentui/tree/main/packages/native) in the matching OpenTUI checkout. Run `sh scripts/prepare-zig-deps.sh` and `zig build -Dvideo=false -Doptimize=ReleaseFast`. Ship the resulting shared library from `lib/<target>` and load it with `OPENTUI_LIB_PATH` or call `setRenderLibPath(path)` before creating a renderer. For a Bun executable that ships the library separately, add `--external '@opentui/core-*'` to the compile command so it doesn't also embed the default platform libraries.
+To ship RomaTui without FFmpeg, open the [native package directory](https://github.com/anomalyco/romatui/tree/main/packages/native) in the matching RomaTui checkout. Run `sh scripts/prepare-zig-deps.sh` and `zig build -Dvideo=false -Doptimize=ReleaseFast`. Ship the resulting shared library from `lib/<target>` and load it with `ROMATUI_LIB_PATH` or call `setRenderLibPath(path)` before creating a renderer. For a Bun executable that ships the library separately, add `--external '@romatui/core-*'` to the compile command so it doesn't also embed the default platform libraries.
 
 ## Build Bun executables
 
 Build a separate executable for each release target. Linux glibc and Linux musl are different targets.
 
-The matching optional Core native package must exist on the build machine. Set `process.env.OPENTUI_LIBC` as a Bun
+The matching optional Core native package must exist on the build machine. Set `process.env.ROMATUI_LIBC` as a Bun
 build-time definition so the compiler retains the correct native-package branch. An unset build-time value can retain
 both Linux branches and require both native packages for that architecture.
 
@@ -57,7 +57,7 @@ Use [Standalone executables](/docs/reference/standalone-executables#bun) for the
 The accepted Node.js SEA workflow has these constraints:
 
 - Use Node.js 26.4.0 or later and an ESM application bundle.
-- Do not use `@opentui/three` or runtime-plugin support. Those entry points are Bun-only.
+- Do not use `@romatui/three` or runtime-plugin support. Those entry points are Bun-only.
 - Call `getNodeAssets()` at build time only.
 - Select the target platform, architecture, and Linux libc when you create the manifest.
 - Add every returned `{ key, source }` pair to the SEA assets map without changing the key.
@@ -86,7 +86,7 @@ Use [Standalone executables](/docs/reference/standalone-executables#nodejs-sea) 
 
 ## Expose an SSH service
 
-Configure authentication before you bind a public address. `@opentui/ssh` defaults to open authentication and listens
+Configure authentication before you bind a public address. `@romatui/ssh` defaults to open authentication and listens
 on `127.0.0.1`. Binding a non-loopback address without authentication only logs a warning. The server still accepts
 connections.
 

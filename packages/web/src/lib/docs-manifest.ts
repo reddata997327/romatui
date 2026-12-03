@@ -144,7 +144,7 @@ function page(
     pageType,
     status: "Supported",
     primaryNav: true,
-    packages: ["@opentui/core"],
+    packages: ["@romatui/core"],
     availability: CORE_API,
     runtimes: ["Bun", "Node.js"],
     searchSymbols: [],
@@ -163,7 +163,7 @@ function rust(
 ): DocManifestEntry {
   return page("bindings", navOrder + 2, navTitle, pageType, {
     group: "Rust",
-    packages: ["opentui"],
+    packages: ["romatui"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     ...options,
@@ -172,7 +172,7 @@ function rust(
 
 export const DOC_MANIFEST = {
   "getting-started": page("start", 1, "Introduction", "orientation", {
-    packages: ["@opentui/core", "@opentui/react", "@opentui/solid"],
+    packages: ["@romatui/core", "@romatui/react", "@romatui/solid"],
     availability: FRAMEWORKS,
     searchSymbols: ["createCliRenderer"],
     related: ["getting-started/quickstart", "bindings/react", "bindings/solid"],
@@ -184,13 +184,13 @@ export const DOC_MANIFEST = {
   }),
   "getting-started/runtime-support": page("start", 3, "Runtime support", "decision-guide", {
     packages: [
-      "@opentui/core",
-      "@opentui/react",
-      "@opentui/solid",
-      "@opentui/keymap",
-      "@opentui/qrcode",
-      "@opentui/ssh",
-      "@opentui/three",
+      "@romatui/core",
+      "@romatui/react",
+      "@romatui/solid",
+      "@romatui/keymap",
+      "@romatui/qrcode",
+      "@romatui/ssh",
+      "@romatui/three",
     ],
     availability: FRAMEWORKS,
     searchSymbols: ["Bun", "Node.js", "FFI", "glibc", "musl"],
@@ -198,13 +198,13 @@ export const DOC_MANIFEST = {
   }),
 
   "bindings/react": page("bindings", 1, "React", "framework-guide", {
-    packages: ["@opentui/react"],
+    packages: ["@romatui/react"],
     availability: { core: "Use the Core API", react: "Built in", solid: "Use the Solid bindings" },
     searchSymbols: ["createRoot", "useRenderer", "useKeyboard", "usePaste", "useTimeline"],
     related: ["bindings/solid", "components/text", "keymap/react", "plugins/react"],
   }),
   "bindings/solid": page("bindings", 2, "Solid", "framework-guide", {
-    packages: ["@opentui/solid"],
+    packages: ["@romatui/solid"],
     availability: { core: "Use the Core API", react: "Use the React bindings", solid: "Built in" },
     searchSymbols: ["render", "useRenderer", "useKeyboard", "useTimeline"],
     related: ["bindings/react", "components/text", "keymap/solid", "plugins/solid"],
@@ -212,11 +212,11 @@ export const DOC_MANIFEST = {
 
   "bindings/rust/overview": rust(1, "Overview", "framework-guide", {
     slug: "bindings/rust",
-    searchSymbols: ["Rust", "Cargo", "opentui-sys", "opentui-ssh", "App", "AppOptions"],
+    searchSymbols: ["Rust", "Cargo", "romatui-sys", "romatui-ssh", "App", "AppOptions"],
     related: ["bindings/rust/install", "bindings/rust/widgets", "native/overview"],
   }),
   "bindings/rust/install": rust(2, "Install and ship", "task-guide", {
-    searchSymbols: ["OPENTUI_LIB_DIR", "OPENTUI_LIB_HINT", "opentui-native", "static", "tokio", "tree-sitter"],
+    searchSymbols: ["ROMATUI_LIB_DIR", "ROMATUI_LIB_HINT", "romatui-native", "static", "tokio", "tree-sitter"],
     related: ["bindings/rust/overview", "native/c", "ship/deploy"],
   }),
   "bindings/rust/widgets": rust(3, "Widgets", "framework-guide", {
@@ -228,7 +228,7 @@ export const DOC_MANIFEST = {
     related: ["bindings/rust/keymap", "bindings/rust/widgets", "core-concepts/interaction"],
   }),
   "bindings/rust/keymap": rust(5, "Keymap", "framework-guide", {
-    searchSymbols: ["opentui::keymap", "Layer", "Binding", "Command", "Disposer"],
+    searchSymbols: ["romatui::keymap", "Layer", "Binding", "Command", "Disposer"],
     related: ["keymap/overview", "bindings/rust/input"],
   }),
   "bindings/rust/text": rust(6, "Code and Markdown", "framework-guide", {
@@ -581,11 +581,11 @@ export const DOC_MANIFEST = {
   }),
   "components/qr-code": page("components", 20, "QR code", "component-reference", {
     group: "Graphics and media",
-    packages: ["@opentui/qrcode"],
+    packages: ["@romatui/qrcode"],
     availability: {
-      core: "Built in from @opentui/qrcode",
-      react: "Register @opentui/qrcode/react",
-      solid: "Register @opentui/qrcode/solid",
+      core: "Built in from @romatui/qrcode",
+      react: "Register @romatui/qrcode/react",
+      solid: "Register @romatui/qrcode/solid",
     },
     status: "Separately registered",
     component: {
@@ -651,11 +651,11 @@ export const DOC_MANIFEST = {
   }),
 
   "core-concepts/testing": page("test-debug", 1, "Testing", "task-guide", {
-    packages: ["@opentui/core", "@opentui/react", "@opentui/solid", "@opentui/keymap"],
+    packages: ["@romatui/core", "@romatui/react", "@romatui/solid", "@romatui/keymap"],
     availability: {
-      core: "Built in from @opentui/core/testing",
-      react: "Built in from @opentui/react/test-utils",
-      solid: "Built in from @opentui/solid",
+      core: "Built in from @romatui/core/testing",
+      react: "Built in from @romatui/react/test-utils",
+      solid: "Built in from @romatui/solid",
     },
     searchSymbols: ["TestRenderer", "createTestRenderer", "testRender", "createTestKeymap"],
     related: ["bindings/react", "bindings/solid", "keymap/overview"],
@@ -687,13 +687,13 @@ export const DOC_MANIFEST = {
   }),
   "test-and-debug/troubleshooting": page("test-debug", 5, "Troubleshooting", "task-guide", {
     packages: [
-      "@opentui/core",
-      "@opentui/react",
-      "@opentui/solid",
-      "@opentui/keymap",
-      "@opentui/qrcode",
-      "@opentui/ssh",
-      "@opentui/three",
+      "@romatui/core",
+      "@romatui/react",
+      "@romatui/solid",
+      "@romatui/keymap",
+      "@romatui/qrcode",
+      "@romatui/ssh",
+      "@romatui/three",
     ],
     availability: FRAMEWORKS,
     searchSymbols: ["FFI", "Tree-sitter", "Kitty", "Sixel", "OSC 52"],
@@ -709,20 +709,20 @@ export const DOC_MANIFEST = {
     related: ["plugins/slots", "core-concepts/renderables"],
   }),
   "plugins/react": page("plugin-slots", 3, "React", "extension-subsystem", {
-    packages: ["@opentui/react"],
+    packages: ["@romatui/react"],
     availability: { core: "Use Core plugin slots", react: "Built in", solid: "Use Solid plugin slots" },
     searchSymbols: ["PluginSlot"],
     related: ["plugins/slots", "bindings/react"],
   }),
   "plugins/solid": page("plugin-slots", 4, "Solid", "extension-subsystem", {
-    packages: ["@opentui/solid"],
+    packages: ["@romatui/solid"],
     availability: { core: "Use Core plugin slots", react: "Use React plugin slots", solid: "Built in" },
     searchSymbols: ["PluginSlot"],
     related: ["plugins/slots", "bindings/solid"],
   }),
   "extend/runtime-plugins": page("plugin-slots", 5, "Load at runtime", "task-guide", {
     canonicalSection: "Extend / Runtime extensions",
-    packages: ["@opentui/core", "@opentui/react", "@opentui/solid"],
+    packages: ["@romatui/core", "@romatui/react", "@romatui/solid"],
     availability: FRAMEWORKS,
     runtimes: ["Bun"],
     searchSymbols: ["RuntimePlugin", "installRuntimePluginSupport", "Bun.plugin"],
@@ -730,71 +730,71 @@ export const DOC_MANIFEST = {
   }),
 
   "keymap/overview": page("keymap", 1, "Overview", "extension-subsystem", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: FRAMEWORKS,
     runtimes: ["Bun", "Node.js", "Browser"],
     searchSymbols: ["createKeymap", "Keymap", "KeyBinding", "KeyCommand"],
     related: ["core-concepts/keyboard", "keymap/hosts", "keymap/core"],
   }),
   "keymap/hosts": page("keymap", 2, "Hosts", "extension-subsystem", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: FRAMEWORKS,
     runtimes: ["Bun", "Node.js", "Browser"],
-    searchSymbols: ["KeymapHost", "createOpenTUIKeymapHost", "createHTMLKeymapHost"],
+    searchSymbols: ["KeymapHost", "createRomaTuiKeymapHost", "createHTMLKeymapHost"],
     related: ["keymap/overview", "keymap/core"],
   }),
   "keymap/core": page("keymap", 3, "Core engine", "reference", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: FRAMEWORKS,
     runtimes: ["Bun", "Node.js", "Browser"],
     searchSymbols: ["Keymap", "KeymapEngine", "parseKeyBinding"],
     related: ["keymap/overview", "keymap/hosts", "keymap/custom-addons"],
   }),
   "keymap/react": page("keymap", 4, "React", "framework-guide", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: { core: "Use the Core engine", react: "Built in", solid: "Use the Solid integration" },
     searchSymbols: ["KeymapProvider", "useKeymap", "useKeymapState"],
     related: ["bindings/react", "keymap/overview"],
   }),
   "keymap/solid": page("keymap", 5, "Solid", "framework-guide", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: { core: "Use the Core engine", react: "Use the React integration", solid: "Built in" },
     searchSymbols: ["KeymapProvider", "useKeymap", "useKeymapState"],
     related: ["bindings/solid", "keymap/overview"],
   }),
   "keymap/addons": page("keymap", 6, "Built-in addons", "reference", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: FRAMEWORKS,
     searchSymbols: ["vim", "emacs", "tmux"],
     related: ["keymap/overview", "keymap/custom-addons"],
   }),
   "keymap/custom-addons": page("keymap", 7, "Custom addons", "extension-subsystem", {
-    packages: ["@opentui/keymap"],
+    packages: ["@romatui/keymap"],
     availability: FRAMEWORKS,
     searchSymbols: ["KeymapAddon", "ExtensionCallback"],
     related: ["keymap/core", "keymap/addons"],
   }),
 
   "reference/tree-sitter": page("integrations", 1, "Tree-sitter", "integration", {
-    packages: ["@opentui/core", "web-tree-sitter"],
+    packages: ["@romatui/core", "web-tree-sitter"],
     searchSymbols: ["getTreeSitterClient", "SyntaxStyle"],
     related: ["components/code", "components/markdown"],
   }),
   "reference/ssh": page("integrations", 2, "SSH", "integration", {
-    packages: ["@opentui/ssh"],
+    packages: ["@romatui/ssh"],
     availability: FRAMEWORKS,
-    searchSymbols: ["createSSHServer", "OpenTUISSHSession"],
+    searchSymbols: ["createSSHServer", "RomaTuiSSHSession"],
     related: ["core-concepts/clipboard", "reference/standalone-executables"],
   }),
   "reference/three": page("integrations", 3, "Three.js WebGPU", "integration", {
-    packages: ["@opentui/three", "three"],
+    packages: ["@romatui/three", "three"],
     availability: { core: "Built in", react: "Available through Core", solid: "Available through Core" },
     runtimes: ["Bun"],
     searchSymbols: ["ThreeCliRenderer", "WebGPURenderer"],
     related: ["components/frame-buffer", "reference/color-matrix"],
   }),
   "reference/qr-encoder": page("integrations", 4, "QR encoder", "integration", {
-    packages: ["@opentui/qrcode"],
+    packages: ["@romatui/qrcode"],
     availability: FRAMEWORKS,
     searchSymbols: ["createQRCode", "renderQRCode", "renderQRCodeSvg"],
     related: ["components/qr-code"],
@@ -802,7 +802,7 @@ export const DOC_MANIFEST = {
 
   "native/overview": page("native", 1, "Overview", "concept", {
     status: "Experimental native ABI",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     searchSymbols: ["retained scene", "native rendering"],
@@ -810,7 +810,7 @@ export const DOC_MANIFEST = {
   }),
   "native/resources": page("native", 2, "Resources and ownership", "low-level-api", {
     status: "Experimental native ABI",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     searchSymbols: ["ot_handle", "ot_context_destroy", "ot_buffer_create", "ot_styled_text_chunk", "storage lease"],
@@ -818,7 +818,7 @@ export const DOC_MANIFEST = {
   }),
   "native/frames": page("native", 3, "Frames and output", "low-level-api", {
     status: "Experimental native ABI",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     searchSymbols: [
@@ -835,7 +835,7 @@ export const DOC_MANIFEST = {
   }),
   "native/host-io-time": page("native", 4, "Host I/O and time", "low-level-api", {
     status: "Experimental native ABI",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     searchSymbols: ["ot_session_poll_kitty_image_transport", "ot_session_pump_exit", "Context I/O", "Session clock"],
@@ -853,15 +853,15 @@ export const DOC_MANIFEST = {
   }),
   "native/c": page("native", 6, "C", "integration", {
     status: "Experimental native ABI",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
-    searchSymbols: ["ot_context_create", "ot_scene_create_node", "opentui.h", "C ABI"],
+    searchSymbols: ["ot_context_create", "ot_scene_create_node", "romatui.h", "C ABI"],
     related: ["native/resources", "native/frames", "native/host-io-time", "native/zig", "bindings/rust/install"],
   }),
   "native/zig": page("native", 7, "Zig", "integration", {
     status: "Experimental native module",
-    packages: ["@opentui/native"],
+    packages: ["@romatui/native"],
     availability: NOT_APPLICABLE,
     runtimes: ["Native"],
     searchSymbols: ["Zig", "Context.init", "Context.raw", "sceneCreateNode", "scenePaint", "commitSceneFrame"],
@@ -869,20 +869,20 @@ export const DOC_MANIFEST = {
   }),
 
   "reference/standalone-executables": page("ship", 2, "Standalone executables", "task-guide", {
-    packages: ["@opentui/core", "@opentui/react", "@opentui/solid"],
+    packages: ["@romatui/core", "@romatui/react", "@romatui/solid"],
     availability: FRAMEWORKS,
     searchSymbols: ["bun build --compile", "node:sea"],
     related: ["reference/env-vars", "reference/ssh"],
   }),
   "ship/deploy": page("ship", 1, "Deploy", "task-guide", {
     packages: [
-      "@opentui/core",
-      "@opentui/react",
-      "@opentui/solid",
-      "@opentui/keymap",
-      "@opentui/qrcode",
-      "@opentui/ssh",
-      "@opentui/three",
+      "@romatui/core",
+      "@romatui/react",
+      "@romatui/solid",
+      "@romatui/keymap",
+      "@romatui/qrcode",
+      "@romatui/ssh",
+      "@romatui/three",
     ],
     availability: FRAMEWORKS,
     searchSymbols: ["bun build --compile", "Node.js SEA", "SSH"],
@@ -891,13 +891,13 @@ export const DOC_MANIFEST = {
 
   "reference/api-index": page("reference", 1, "API and symbol index", "reference", {
     packages: [
-      "@opentui/core",
-      "@opentui/react",
-      "@opentui/solid",
-      "@opentui/keymap",
-      "@opentui/qrcode",
-      "@opentui/ssh",
-      "@opentui/three",
+      "@romatui/core",
+      "@romatui/react",
+      "@romatui/solid",
+      "@romatui/keymap",
+      "@romatui/qrcode",
+      "@romatui/ssh",
+      "@romatui/three",
     ],
     availability: NOT_APPLICABLE,
     runtimes: ["Bun", "Node.js", "Browser", "Build time"],
@@ -906,13 +906,13 @@ export const DOC_MANIFEST = {
   }),
   "reference/package-entrypoints": page("reference", 2, "Package entry points", "reference", {
     packages: [
-      "@opentui/core",
-      "@opentui/react",
-      "@opentui/solid",
-      "@opentui/keymap",
-      "@opentui/qrcode",
-      "@opentui/ssh",
-      "@opentui/three",
+      "@romatui/core",
+      "@romatui/react",
+      "@romatui/solid",
+      "@romatui/keymap",
+      "@romatui/qrcode",
+      "@romatui/ssh",
+      "@romatui/three",
     ],
     availability: NOT_APPLICABLE,
     runtimes: ["Bun", "Node.js", "Browser", "Build time"],
@@ -920,7 +920,7 @@ export const DOC_MANIFEST = {
     related: ["reference/env-vars", "getting-started/quickstart"],
   }),
   "reference/env-vars": page("reference", 3, "Environment variables", "reference", {
-    packages: ["@opentui/core", "@opentui/react", "@opentui/solid", "@opentui/three"],
+    packages: ["@romatui/core", "@romatui/react", "@romatui/solid", "@romatui/three"],
     availability: NOT_APPLICABLE,
     searchSymbols: ["OTUI_DEBUG", "OTUI_USE_CONSOLE", "OTUI_TREE_SITTER_WORKER_PATH"],
     related: ["core-concepts/renderer", "core-concepts/console", "reference/standalone-executables"],
@@ -985,7 +985,7 @@ export const DOC_MANIFEST = {
     canonicalSection: "Reference / Native interfaces",
     primaryNav: false,
     status: "Advanced; ExperimentalFeature is experimental",
-    searchSymbols: ["Yoga", "YGNode", "@opentui/core/yoga"],
+    searchSymbols: ["Yoga", "YGNode", "@romatui/core/yoga"],
     related: ["core-concepts/layout", "reference/package-entrypoints"],
   }),
 } satisfies Record<string, DocManifestEntry>

@@ -12,7 +12,7 @@ import { destroyTreeSitterClient, getTreeSitterClient } from "./index.js"
 import { getParsers } from "./default-parsers.js"
 
 // Windows/Node intermittently exits this test process at different points without an assertion failure.
-// https://github.com/anomalyco/opentui/actions/runs/36671762488/job/109748266861
+// https://github.com/anomalyco/romatui/actions/runs/36671762488/job/109748266861
 const describeClient = process.platform === "win32" && !process.versions.bun ? describe.skip : describe
 
 describeClient("TreeSitterClient", () => {
@@ -1163,22 +1163,22 @@ const x: string = "hello";
     try {
       await client.initialize()
 
-      const markdownCode = `# OpenTUI Documentation
+      const markdownCode = `# RomaTui Documentation
 
 ## Getting Started
 
-OpenTUI is a modern terminal UI framework built on **tree-sitter** and WebGPU.
+RomaTui is a modern terminal UI framework built on **tree-sitter** and WebGPU.
 
 ### Installation
 
 \`\`\`bash
-bun install opentui
+bun install romatui
 \`\`\`
 
 ### Quick Example
 
 \`\`\`typescript
-import { createCliRenderer, BoxRenderable } from 'opentui';
+import { createCliRenderer, BoxRenderable } from 'romatui';
 
 const renderer = await createCliRenderer();
 const box = new BoxRenderable(renderer, {
@@ -1681,7 +1681,7 @@ describeClient("TreeSitterClient Edge Cases", () => {
 
     process.env.XDG_DATA_HOME = reactiveDataPathRoot
     clearEnvCache()
-    destroySingleton("data-paths-opentui")
+    destroySingleton("data-paths-romatui")
     await destroyTreeSitterClient()
 
     const dataPathsManager = getDataPaths()
@@ -1709,7 +1709,7 @@ describeClient("TreeSitterClient Edge Cases", () => {
       expect(hasParser).toBe(true)
     } finally {
       await destroyTreeSitterClient()
-      destroySingleton("data-paths-opentui")
+      destroySingleton("data-paths-romatui")
 
       if (originalXdgDataHome === undefined) {
         delete process.env.XDG_DATA_HOME
@@ -1722,7 +1722,7 @@ describeClient("TreeSitterClient Edge Cases", () => {
 
   test("should remove the reactive data path listener when the singleton client is destroyed", async () => {
     await destroyTreeSitterClient()
-    destroySingleton("data-paths-opentui")
+    destroySingleton("data-paths-romatui")
 
     const dataPathsManager = getDataPaths()
 
@@ -1734,6 +1734,6 @@ describeClient("TreeSitterClient Edge Cases", () => {
     await destroyTreeSitterClient()
     expect(dataPathsManager.listenerCount("paths:changed")).toBe(0)
 
-    destroySingleton("data-paths-opentui")
+    destroySingleton("data-paths-romatui")
   })
 })

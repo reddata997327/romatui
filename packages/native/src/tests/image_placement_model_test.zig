@@ -1,5 +1,5 @@
 //! Terminal image placement through the C ABI alone, so the same model can later check another
-//! library that exports opentui.h. A seeded script moves, resizes, crops, clips, restacks and
+//! library that exports romatui.h. A seeded script moves, resizes, crops, clips, restacks and
 //! removes image nodes, scrolls a scroll view that holds images, resizes the terminal, switches
 //! between the main screen, the alternate screen and a split footer, suspends and resumes, clears
 //! the terminal and presents frames, with every image on Kitty graphics or on Sixel.
@@ -21,7 +21,7 @@ const c = @import("context_abi_c");
 const model = @import("model.zig");
 const vt = @import("../ghostty-vt.zig").vt;
 
-/// The library under test. Every call goes through this namespace, the functions of opentui.h
+/// The library under test. Every call goes through this namespace, the functions of romatui.h
 /// the model needs. This binary links them to its own exports; a test binary for another library
 /// that exports the header replaces the namespace with extern declarations.
 const ot = struct {

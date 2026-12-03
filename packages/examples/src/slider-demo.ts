@@ -1,5 +1,5 @@
-import { type CliRenderer, createCliRenderer, t, fg, bold, BoxRenderable, TextRenderable } from "@opentui/core"
-import { SliderRenderable, CliRenderEvents } from "@opentui/core"
+import { type CliRenderer, createCliRenderer, t, fg, bold, BoxRenderable, TextRenderable } from "@romatui/core"
+import { SliderRenderable, CliRenderEvents } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let horizontalSlider1: SliderRenderable | null = null

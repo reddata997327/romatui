@@ -344,7 +344,7 @@ test "graphics identity - environment name alone is not authoritative" {
 test "graphics identity - explicit graphics disable blocks identity and queries" {
     var env = std.process.Environ.Map.init(testing.allocator);
     defer env.deinit();
-    try env.put("OPENTUI_GRAPHICS", "0");
+    try env.put("ROMATUI_GRAPHICS", "0");
 
     var kitty = Terminal.init(.{ .env_map = &env });
     kitty.processCapabilityResponse("\x1bP>|kitty(0.47.2)\x1b\\");
@@ -367,7 +367,7 @@ test "image protocol override - parses every forced protocol" {
     for (cases) |case| {
         var env = std.process.Environ.Map.init(testing.allocator);
         defer env.deinit();
-        try env.put("OPENTUI_IMAGE_PROTOCOL", case.value);
+        try env.put("ROMATUI_IMAGE_PROTOCOL", case.value);
         const term = Terminal.init(.{ .env_map = &env });
         try testing.expectEqual(case.expected, term.image_protocol);
     }
@@ -376,7 +376,7 @@ test "image protocol override - parses every forced protocol" {
 test "image protocol override - ignores invalid value" {
     var env = std.process.Environ.Map.init(testing.allocator);
     defer env.deinit();
-    try env.put("OPENTUI_IMAGE_PROTOCOL", "invalid");
+    try env.put("ROMATUI_IMAGE_PROTOCOL", "invalid");
     const term = Terminal.init(.{ .env_map = &env });
     try testing.expectEqual(Terminal.ImageProtocol.auto, term.image_protocol);
 }
@@ -422,7 +422,7 @@ test "parseXtversion - full ghostty response" {
 test "notifications - OSC99 query response enables OSC99 protocol" {
     var term = Terminal.init(.{});
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always:u=0,1,2\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always:u=0,1,2\x1b\\");
 
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
@@ -532,7 +532,7 @@ test "notifications - Zellij env suppresses inherited host notification heuristi
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
 }
@@ -556,7 +556,7 @@ test "notifications - Zellij XTVERSION overrides inherited tmux and clears heuri
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.osc99, term.notification_protocol);
 }
@@ -566,7 +566,7 @@ test "notifications - explicit protocol override works in tmux" {
     defer env.deinit();
     try env.put("TMUX", "/tmp/tmux-1000/default,12345,0");
     try env.put("TERM", "screen-256color");
-    try env.put("OPENTUI_NOTIFICATION_PROTOCOL", "osc9");
+    try env.put("ROMATUI_NOTIFICATION_PROTOCOL", "osc9");
 
     const term = Terminal.init(.{ .env_map = &env });
 
@@ -578,13 +578,13 @@ test "notifications - explicit protocol override works in tmux" {
 test "notifications - explicit disable blocks later queries" {
     var env = std.process.Environ.Map.init(testing.allocator);
     defer env.deinit();
-    try env.put("OPENTUI_NOTIFICATION_PROTOCOL", "none");
+    try env.put("ROMATUI_NOTIFICATION_PROTOCOL", "none");
 
     var term = Terminal.init(.{ .env_map = &env });
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always\x1b\\");
     try testing.expect(!term.caps.notifications);
     try testing.expectEqual(Terminal.NotificationProtocol.none, term.notification_protocol);
 }
@@ -649,7 +649,7 @@ test "remote detection - TERM and COLORTERM set color depth in every remote mode
             try env.put("SSH_CONNECTION", "192.0.2.1 54231 192.0.2.2 22");
             try env.put("TERM", case.term);
             if (case.colorterm) |colorterm| try env.put("COLORTERM", colorterm);
-            if (case.force) |force| try env.put("OPENTUI_FORCE_TRUECOLOR", force);
+            if (case.force) |force| try env.put("ROMATUI_FORCE_TRUECOLOR", force);
             if (case.tmux) try env.put("TMUX", "/tmp/tmux-1000/default,1,0");
 
             var term = Terminal.init(.{ .remote_mode = mode, .env_map = if (forwarded) null else &env });
@@ -840,10 +840,10 @@ test "setHostEnvVar applies env overrides in shared library mode" {
     try testing.expect(term.caps.unicode == .wcwidth);
     try testing.expect(term.caps.explicit_cursor_positioning);
 
-    try term.setHostEnvVar(testing.allocator, "OPENTUI_FORCE_UNICODE", "1");
+    try term.setHostEnvVar(testing.allocator, "ROMATUI_FORCE_UNICODE", "1");
     try testing.expect(term.caps.unicode == .unicode);
 
-    try term.setHostEnvVar(testing.allocator, "OPENTUI_GRAPHICS", "0");
+    try term.setHostEnvVar(testing.allocator, "ROMATUI_GRAPHICS", "0");
     try testing.expect(term.skip_graphics_query);
 }
 
@@ -861,7 +861,7 @@ test "environment overrides - WT_SESSION enables hyperlinks and rgb for Windows 
         .{ .env = "WT_SESSION=1 TERM=screen", .mode = .remote, .hyperlinks = false, .rgb = false },
         .{ .env = "WT_SESSION=1 TERM=xterm-256color STY=1.pts-0.host", .hyperlinks = false, .rgb = false },
         .{ .env = "WT_SESSION=1 TERM=xterm-256color STY=1.pts-0.host TMUX=/tmp/tmux-1000/default,1,0", .hyperlinks = false, .rgb = false },
-        .{ .env = "WT_SESSION=1 TERM=screen-256color STY=1.pts-0.host OPENTUI_FORCE_TRUECOLOR=1", .hyperlinks = false, .rgb = true },
+        .{ .env = "WT_SESSION=1 TERM=screen-256color STY=1.pts-0.host ROMATUI_FORCE_TRUECOLOR=1", .hyperlinks = false, .rgb = true },
         .{ .env = "WT_SESSION=1 TERM=xterm-256color WSL_DISTRO_NAME=Ubuntu ZELLIJ=0", .hyperlinks = false, .rgb = true },
         .{ .env = "WT_SESSION=1 TERM=xterm-256color VTE_VERSION=5000", .hyperlinks = false, .rgb = true },
         .{ .env = "WT_SESSION=1 TERM=xterm-256color SSH_CONNECTION=1", .mode = .auto, .hyperlinks = false, .rgb = false },
@@ -929,7 +929,7 @@ test "environment overrides - rgb does not imply hyperlinks after recheck for un
     try testing.expect(term.caps.rgb);
     try testing.expect(!term.caps.hyperlinks);
 
-    try term.setHostEnvVar(testing.allocator, "OPENTUI_FORCE_UNICODE", "1");
+    try term.setHostEnvVar(testing.allocator, "ROMATUI_FORCE_UNICODE", "1");
 
     try testing.expect(term.caps.rgb);
     try testing.expect(!term.caps.hyperlinks);
@@ -1161,7 +1161,7 @@ test "queryTerminalSend - keeps response-generating queries inside tmux" {
 
 test "queryTerminalSend - one DA1 follows DECRQM 2026, and sentinel mode leaves it to the end of the setup" {
     // Without a graphics query too: the DA1 reply settles the 2026 decision when no width probe runs.
-    for ([_][]const u8{ "", "TMUX=/tmp/tmux-1000/default,12345,0", "STY=1234.session", "OPENTUI_GRAPHICS=0" }) |vars| {
+    for ([_][]const u8{ "", "TMUX=/tmp/tmux-1000/default,12345,0", "STY=1234.session", "ROMATUI_GRAPHICS=0" }) |vars| {
         var env = std.process.Environ.Map.init(testing.allocator);
         defer env.deinit();
         try putEnv(&env, vars);
@@ -1528,8 +1528,8 @@ test "writeNotification - text cannot end or redirect its OSC" {
     // with a digit gets a space first, so no OSC 9 parser reads it as a ConEmu subcommand. Invalid UTF-8 writes
     // nothing and consumes no ID. Null expects a rejection.
     for ([_]struct { Terminal.NotificationProtocol, []const u8, ?[]const u8, ?[]const u8 }{
-        .{ .osc99, "Body", "Title", "\x1b]99;i=opentui-1:p=title:e=1:d=0;VGl0bGU=\x1b\\\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
-        .{ .osc99, "Body", "", "\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
+        .{ .osc99, "Body", "Title", "\x1b]99;i=romatui-1:p=title:e=1:d=0;VGl0bGU=\x1b\\\x1b]99;i=romatui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
+        .{ .osc99, "Body", "", "\x1b]99;i=romatui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\" },
         .{ .osc777, "Bo;dy\n", "Ti;tle", "\x1b]777;notify;Ti tle;Bo dy \x1b\\" },
         .{ .osc777, "a\x00b\x1bc\x1fd\x7fe", null, "\x1b]777;notify;a b c d e;\x1b\\" },
         .{ .osc777, "Body", "", "\x1b]777;notify;;Body\x1b\\" },
@@ -1568,7 +1568,7 @@ test "writeNotification - writes raw OSC99 in Zellij" {
 
     var term = Terminal.init(.{ .env_map = &env });
     term.processCapabilityResponse("\x1bP>|Zellij(0.44.1)\x1b\\");
-    term.processCapabilityResponse("\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\");
+    term.processCapabilityResponse("\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always\x1b\\");
 
     var writer = TestWriter.init(testing.allocator);
     defer writer.deinit();
@@ -1577,7 +1577,7 @@ test "writeNotification - writes raw OSC99 in Zellij" {
 
     try testing.expect(ok);
     try testing.expect(!std.mem.startsWith(u8, writer.getWritten(), "\x1bPtmux;"));
-    try testing.expectEqualStrings("\x1b]99;i=opentui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\", writer.getWritten());
+    try testing.expectEqualStrings("\x1b]99;i=romatui-1:p=body:e=1:d=1;Qm9keQ==\x1b\\", writer.getWritten());
 }
 
 test "writeClipboard - supports different targets" {
@@ -1861,7 +1861,7 @@ test "multiplexer sets clipboard framing, OSC 52, widths and the graphics query,
         // as '4'; a C locale ends its DCS at the 9C in U+00DC), so there non-ASCII text becomes spaces.
         term.caps.notifications = true;
         for ([_]struct { Terminal.NotificationProtocol, []const u8, []const u8, ?[]const u8 }{
-            .{ .osc99, "test", "99;i=opentui-1:p=body:e=1:d=1;dGVzdA==", null },
+            .{ .osc99, "test", "99;i=romatui-1:p=body:e=1:d=1;dGVzdA==", null },
             .{ .osc777, "dGVzdA==", "777;notify;dGVzdA==;", null },
             .{ .osc9, "42 tests", "9; 42 tests", null },
             .{ .osc9, "万丛]52;c;UFdORUQ=万", "9;万丛]52;c;UFdORUQ=万", "9;  ]52;c;UFdORUQ= " },
@@ -1889,7 +1889,7 @@ test "multiplexer sets clipboard framing, OSC 52, widths and the graphics query,
         const title: [162]u8 = @splat('x');
         try testing.expect(try term.writeNotification(testing.allocator, &writer, "test", &title));
         try testing.expect(std.mem.find(u8, writer.getWritten(), "\x1b\x1b\\") == null);
-        try testing.expect(std.mem.endsWith(u8, try forwardScreenDcs(writer.getWritten(), &forwarded), "\x07\x1b]99;i=opentui-10:p=body:e=1:d=1;dGVzdA==\x07"));
+        try testing.expect(std.mem.endsWith(u8, try forwardScreenDcs(writer.getWritten(), &forwarded), "\x07\x1b]99;i=romatui-10:p=body:e=1:d=1;dGVzdA==\x07"));
     }
 }
 
@@ -1928,7 +1928,7 @@ fn forwardScreenDcs(input: []const u8, output: []u8) ![]const u8 {
     return output[0..output_offset];
 }
 
-test "queryExplicitWidth - OPENTUI_FORCE_EXPLICIT_WIDTH skips the probes or sets the capability" {
+test "queryExplicitWidth - ROMATUI_FORCE_EXPLICIT_WIDTH skips the probes or sets the capability" {
     if (builtin.os.tag == .windows) return error.SkipZigTest;
 
     // Rows: environment value ("" unset), probes sent, explicit width before any reply.
@@ -1936,7 +1936,7 @@ test "queryExplicitWidth - OPENTUI_FORCE_EXPLICIT_WIDTH skips the probes or sets
     inline for (rows) |row| {
         var env = std.process.Environ.Map.init(testing.allocator);
         defer env.deinit();
-        if (row[0].len != 0) try env.put("OPENTUI_FORCE_EXPLICIT_WIDTH", row[0]);
+        if (row[0].len != 0) try env.put("ROMATUI_FORCE_EXPLICIT_WIDTH", row[0]);
         var term = Terminal.init(.{ .env_map = &env });
         var writer = TestWriter.init(testing.allocator);
         defer writer.deinit();
@@ -1955,7 +1955,7 @@ test "queryExplicitWidth - OPENTUI_FORCE_EXPLICIT_WIDTH skips the probes or sets
 }
 
 test "XTVERSION kitty 0.40 and foot 1.21 or later report text sizing without a probe" {
-    // Rows: XTVERSION reply, OPENTUI_FORCE_EXPLICIT_WIDTH ("" unset), explicit width, scaled text (foot: width only).
+    // Rows: XTVERSION reply, ROMATUI_FORCE_EXPLICIT_WIDTH ("" unset), explicit width, scaled text (foot: width only).
     const rows = .{
         .{ "kitty(0.49.2)", "", true, true },   .{ "kitty(0.40.0)", "", true, true },  .{ "kitty(0.39.1)", "", false, false },
         .{ "kitty(1.0.0)", "", true, true },    .{ "kitty(0.9.0)", "", false, false }, .{ "kitty(0.49.2)", "0", false, false },
@@ -1965,7 +1965,7 @@ test "XTVERSION kitty 0.40 and foot 1.21 or later report text sizing without a p
     inline for (rows) |row| {
         var env = std.process.Environ.Map.init(testing.allocator);
         defer env.deinit();
-        if (row[1].len != 0) try env.put("OPENTUI_FORCE_EXPLICIT_WIDTH", row[1]);
+        if (row[1].len != 0) try env.put("ROMATUI_FORCE_EXPLICIT_WIDTH", row[1]);
         var term = Terminal.init(.{ .env_map = &env });
         var writer = TestWriter.init(testing.allocator);
         defer writer.deinit();
@@ -2053,21 +2053,21 @@ test "width method follows the environment, then the DECRPM 2027 reply and XTVER
         .{ ghostty, .{ "\x1b[?2027;0$y", "\x1bP>|kitty(0.48.2)\x1b\\" }, .unicode },
         .{ ghostty, .{"\x1b[?2027;2$y\x1bP>|WezTerm 20240203-110809-5046fc22\x1b\\"}, .unicode },
         .{ ghostty, .{"\x1b[?2027;2$y\x1bP>|ghostty 1.3.1\x1b\\"}, .unicode_wide },
-        .{ ghostty ++ .{.{ "OPENTUI_FORCE_WCWIDTH", "1" }}, .{"\x1b[?2027;2$y\x1bP>|ghostty 1.3.1\x1b\\"}, .wcwidth },
+        .{ ghostty ++ .{.{ "ROMATUI_FORCE_WCWIDTH", "1" }}, .{"\x1b[?2027;2$y\x1bP>|ghostty 1.3.1\x1b\\"}, .wcwidth },
         .{ .{.{ "SSH_CONNECTION", "192.0.2.1 54231 192.0.2.2 22" }}, .{"\x1b[?2027;1$y\x1bP>|ghostty 1.3.1\x1b\\"}, .unicode_wide },
         .{ .{}, .{"\x1b[?2027;1$y\x1bP>|ghostty 1.1.3\x1b\\"}, .unicode },
         .{ .{}, .{"\x1b[?2027;2$y\x1bP>|libghostty\x1b\\"}, .unicode_wide },
         .{ .{.{ "TERM_PROGRAM", "iTerm.app" }}, .{"\x1b[?2027;4$y\x1bP>|iTerm2 3.7.6\x1b\\"}, .unicode },
         .{ .{.{ "TERM_PROGRAM", "WezTerm" }}, .{"\x1b[?2027;3$y\x1bP>|WezTerm 20260716-195552-76b606ec\x1b\\"}, .unicode },
         .{ .{.{ "WT_SESSION", "fixture" }}, .{"\x1b[?2027;3$y"}, .unicode },
-        .{ .{.{ "OPENTUI_FORCE_WCWIDTH", "1" }}, .{"\x1bP>|kitty(0.48.2)\x1b\\"}, .wcwidth },
-        .{ .{.{ "OPENTUI_FORCE_UNICODE", "1" }}, .{"\x1b[?2027;0$y"}, .unicode },
-        .{ .{ .{ "OPENTUI_FORCE_UNICODE", "1" }, .{ "OPENTUI_FORCE_WCWIDTH", "1" } }, .{}, .unicode },
-        .{ .{ tmux, .{ "OPENTUI_FORCE_NOZWJ", "1" } }, .{"\x1bP>|tmux 3.7c\x1b\\"}, .no_zwj },
-        .{ tmux38 ++ .{ ssh, .{ "OPENTUI_FORCE_WCWIDTH", "1" } }, .{ "\x1bP>|tmux 3.8\x1b\\", "\x1b[?2027;0$y" }, .wcwidth },
-        .{ ghostty ++ .{ ssh, .{ "OPENTUI_FORCE_WCWIDTH", "1" } }, .{"\x1b[?2027;1$y\x1bP>|ghostty 1.3.1\x1b\\"}, .wcwidth },
-        .{ .{ ssh, .{ "TERM", "alacritty" }, .{ "OPENTUI_FORCE_UNICODE", "1" } }, .{"\x1b[?2027;0$y"}, .unicode },
-        .{ .{ ssh, .{ "OPENTUI_FORCE_NOZWJ", "1" } }, .{"\x1b[?2027;0$y"}, .no_zwj },
+        .{ .{.{ "ROMATUI_FORCE_WCWIDTH", "1" }}, .{"\x1bP>|kitty(0.48.2)\x1b\\"}, .wcwidth },
+        .{ .{.{ "ROMATUI_FORCE_UNICODE", "1" }}, .{"\x1b[?2027;0$y"}, .unicode },
+        .{ .{ .{ "ROMATUI_FORCE_UNICODE", "1" }, .{ "ROMATUI_FORCE_WCWIDTH", "1" } }, .{}, .unicode },
+        .{ .{ tmux, .{ "ROMATUI_FORCE_NOZWJ", "1" } }, .{"\x1bP>|tmux 3.7c\x1b\\"}, .no_zwj },
+        .{ tmux38 ++ .{ ssh, .{ "ROMATUI_FORCE_WCWIDTH", "1" } }, .{ "\x1bP>|tmux 3.8\x1b\\", "\x1b[?2027;0$y" }, .wcwidth },
+        .{ ghostty ++ .{ ssh, .{ "ROMATUI_FORCE_WCWIDTH", "1" } }, .{"\x1b[?2027;1$y\x1bP>|ghostty 1.3.1\x1b\\"}, .wcwidth },
+        .{ .{ ssh, .{ "TERM", "alacritty" }, .{ "ROMATUI_FORCE_UNICODE", "1" } }, .{"\x1b[?2027;0$y"}, .unicode },
+        .{ .{ ssh, .{ "ROMATUI_FORCE_NOZWJ", "1" } }, .{"\x1b[?2027;0$y"}, .no_zwj },
         // Inside tmux 3.8 (inherited TMUX and TERM_PROGRAM=tmux): tmux itself, screen (answers only DA1),
         // Zellij, Alacritty and urxvt (2027;0$y, no XTVERSION); and tmux inside screen or Zellij.
         .{ tmux38, .{ "\x1bP>|tmux 3.8\x1b\\", "\x1b[?2027;0$y" }, .unicode },

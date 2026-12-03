@@ -94,7 +94,7 @@ buildNodeScenario()
 const attempts: Attempt[] = []
 const manifest = {
   schemaVersion: 1,
-  diagnostic: "opentui-node-ffi-teardown-stress",
+  diagnostic: "romatui-node-ffi-teardown-stress",
   startedAt: new Date().toISOString(),
   completedAt: null as string | null,
   label,
@@ -276,7 +276,7 @@ function buildNodeScenario(): void {
       childSource,
       "--target=node",
       `--outdir=${buildDir}`,
-      "--external=@opentui/core-*",
+      "--external=@romatui/core-*",
       "--external=web-tree-sitter",
     ],
     { cwd: packageRoot, encoding: "utf8" },

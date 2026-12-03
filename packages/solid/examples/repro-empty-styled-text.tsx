@@ -1,6 +1,6 @@
 import { createSignal, Show } from "solid-js"
-import { render, useKeyboard, useRenderer } from "@opentui/solid"
-import { t } from "@opentui/core"
+import { render, useKeyboard, useRenderer } from "@romatui/solid"
+import { t } from "@romatui/core"
 
 process.env.DEBUG = "true"
 

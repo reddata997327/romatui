@@ -1,5 +1,5 @@
 import { Readable } from "node:stream"
-import { CliRenderEvents, NativeSession, createCliRenderer, type CliRenderer } from "@opentui/core"
+import { CliRenderEvents, NativeSession, createCliRenderer, type CliRenderer } from "@romatui/core"
 import type { ServerChannel } from "ssh2"
 import { DenyError, OutputPressureError } from "./errors.js"
 import { ignoreErrors, type SafeInvoke } from "./safe.js"
@@ -113,7 +113,7 @@ export interface SessionBridgeOptions {
 }
 
 /**
- * Turn an ssh2 shell channel into a wired-up OpenTUI session.
+ * Turn an ssh2 shell channel into a wired-up RomaTui session.
  *
  * The session starts without a renderer; `enterApp()` creates it only after the
  * middleware chain reaches the handler. The throwing getter catches JS callers and
@@ -162,7 +162,7 @@ export function createSessionBridge(channel: ServerChannel, options: SessionBrid
     get renderer() {
       if (!renderer) {
         throw new Error(
-          "@opentui/ssh: session.renderer is unavailable until the handler runs — a middleware must call next() before using it",
+          "@romatui/ssh: session.renderer is unavailable until the handler runs — a middleware must call next() before using it",
         )
       }
       return renderer
@@ -199,7 +199,7 @@ export function createSessionBridge(channel: ServerChannel, options: SessionBrid
         data.length > nativeSession.maxAtomicWriteBytes ||
         Buffer.byteLength(data) > nativeSession.maxAtomicWriteBytes
       ) {
-        throw new RangeError("@opentui/ssh: raw write exceeds the native session output limit")
+        throw new RangeError("@romatui/ssh: raw write exceeds the native session output limit")
       }
       if (!nativeSession.write(typeof data === "string" ? Buffer.from(data) : data)) throw new OutputPressureError()
     },
@@ -210,7 +210,7 @@ export function createSessionBridge(channel: ServerChannel, options: SessionBrid
       try {
         if (reason && !closed) {
           if (reason.length > nativeSession.maxAtomicWriteBytes) {
-            throw new RangeError("@opentui/ssh: deny reason exceeds the native session output limit")
+            throw new RangeError("@romatui/ssh: deny reason exceeds the native session output limit")
           }
           session.write(/\r?\n$/.test(reason) ? reason : `${reason}\r\n`)
         }

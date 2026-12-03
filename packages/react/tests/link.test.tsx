@@ -25,7 +25,7 @@ describe("Link Rendering Tests", () => {
     await act(async () => {
       testSetup = await testRender(
         <text>
-          Visit <a href="https://opentui.com">opentui.com</a> for more info
+          Visit <a href="https://romatui.com">romatui.com</a> for more info
         </text>,
         {
           width: 50,
@@ -37,7 +37,7 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("Visit opentui.com for more info")
+    expect(frame).toContain("Visit romatui.com for more info")
   })
 
   test("should render styled link with underline", async () => {
@@ -45,8 +45,8 @@ describe("Link Rendering Tests", () => {
       testSetup = await testRender(
         <text>
           <u>
-            <a href="https://opentui.com" fg="blue">
-              opentui.com
+            <a href="https://romatui.com" fg="blue">
+              romatui.com
             </a>
           </u>
         </text>,
@@ -60,15 +60,15 @@ describe("Link Rendering Tests", () => {
     await testSetup.renderOnce()
     const frame = testSetup.captureCharFrame()
 
-    expect(frame).toContain("opentui.com")
+    expect(frame).toContain("romatui.com")
   })
 
   test("should render link inside text with other elements", async () => {
     await act(async () => {
       testSetup = await testRender(
         <text>
-          Check out <a href="https://github.com/anomalyco/opentui">GitHub</a> and{" "}
-          <a href="https://opentui.com">our website</a>
+          Check out <a href="https://github.com/anomalyco/romatui">GitHub</a> and{" "}
+          <a href="https://romatui.com">our website</a>
         </text>,
         {
           width: 60,

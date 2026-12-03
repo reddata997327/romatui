@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test"
-import { BoxRenderable, InputRenderable, TextareaRenderable } from "@opentui/core"
-import { ManualClock } from "@opentui/core/testing"
+import { BoxRenderable, InputRenderable, TextareaRenderable } from "@romatui/core"
+import { ManualClock } from "@romatui/core/testing"
 import { act, createRef, useState } from "react"
 import { testRender } from "../src/test-utils.js"
 

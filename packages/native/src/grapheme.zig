@@ -10,7 +10,7 @@ pub const GraphemePoolError = error{
     RefcountOverflow,
 };
 
-// Encoding flags for char buffer entries (u32), as opentui.h's OT_CELL_CHAR_* define them.
+// Encoding flags for char buffer entries (u32), as romatui.h's OT_CELL_CHAR_* define them.
 // Bits 31-30: encoding type
 //   00xxxxxxxx: direct unicode scalar value (30 bits, as-is)
 //   01xxxxxxxx: image cell with reservation ID and fallback quadrant

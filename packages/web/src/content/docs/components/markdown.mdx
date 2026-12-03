@@ -5,13 +5,13 @@ description: Render markdown with syntax-aware styling
 
 # Markdown
 
-`Markdown` renders CommonMark with the GitHub tables, strikethrough, task lists and autolinks. OpenTUI's native Markdown engine parses it as it streams in and writes paragraphs and headings itself; fenced code blocks can use Tree-sitter highlighting. Use [Code](/docs/components/code) when the full content is source code.
+`Markdown` renders CommonMark with the GitHub tables, strikethrough, task lists and autolinks. RomaTui's native Markdown engine parses it as it streams in and writes paragraphs and headings itself; fenced code blocks can use Tree-sitter highlighting. Use [Code](/docs/components/code) when the full content is source code.
 
 ## Availability
 
 | Field           | Availability             |
 | --------------- | ------------------------ |
-| Package         | `@opentui/core`          |
+| Package         | `@romatui/core`          |
 | Core renderable | `MarkdownRenderable`     |
 | React           | `<markdown>` (automatic) |
 | Solid           | `<markdown>` (automatic) |
@@ -22,7 +22,7 @@ description: Render markdown with syntax-aware styling
 ### Renderable API
 
 ````typescript
-import { MarkdownRenderable, SyntaxStyle, RGBA, createCliRenderer } from "@opentui/core"
+import { MarkdownRenderable, SyntaxStyle, RGBA, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -58,7 +58,7 @@ Markdown normalizes each code fence info string to a file type before Tree-sitte
 Markdown uses `infoStringToFiletype()` for this step. To add or change mappings at runtime, edit the maps that it reads:
 
 ```typescript
-import { extensionToFiletype, basenameToFiletype } from "@opentui/core"
+import { extensionToFiletype, basenameToFiletype } from "@romatui/core"
 
 extensionToFiletype.set("templ", "html")
 basenameToFiletype.set("mytoolrc", "yaml")
@@ -223,7 +223,7 @@ import {
   createMarkdownCodeBlockRenderer,
   type CliRenderer,
   type MarkdownCodeBlockRenderer,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const syntaxStyle = SyntaxStyle.fromStyles({ default: {} }, renderer.nativeScene)
 
@@ -305,7 +305,7 @@ Markdown applies `content`, `streaming`, `conceal`, `taskMarkers`, `syntaxStyle`
 - `targetAt` answers from the next frame after a rename or other text change; until then it answers nothing.
 - A `markup.strikethrough` style strikes its text through unless the style sets `strikethrough: false`.
 
-OpenTUI bundles a limited parser set. See the [Tree-sitter reference](/docs/reference/tree-sitter) before you highlight other fenced-code languages.
+RomaTui bundles a limited parser set. See the [Tree-sitter reference](/docs/reference/tree-sitter) before you highlight other fenced-code languages.
 
 ## Related components
 

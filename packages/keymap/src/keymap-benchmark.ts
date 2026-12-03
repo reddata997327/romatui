@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-import { BoxRenderable, type KeyEvent, type Renderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
+import { BoxRenderable, type KeyEvent, type Renderable } from "@romatui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@romatui/core/testing"
 import * as addons from "./addons/index.js"
 import {
   createBindingLookup,
@@ -12,7 +12,7 @@ import {
   type SequenceBindingLike,
 } from "./extras/index.js"
 import { type BindingParser, type Keymap, type ReactiveMatcher } from "./index.js"
-import { createDefaultOpenTuiKeymap as getKeymap } from "./opentui.js"
+import { createDefaultOpenTuiKeymap as getKeymap } from "./romatui.js"
 
 // Defaults favor stable baseline comparisons over quick local smoke runs.
 // Override these from the CLI when iterating on benchmark code.

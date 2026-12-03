@@ -793,7 +793,7 @@ describe("ExtmarksController", () => {
         textarea.cursorOffset = 0
         // The query's record buffer grows once, to the largest list read.
         extmarks.getAll()
-        const symbols = (currentRenderer.nativeScene.driver.renderLib as any).opentui.symbols
+        const symbols = (currentRenderer.nativeScene.driver.renderLib as any).romatui.symbols
         const originals = { ...symbols }
         let made = 0
         let ruled = 0

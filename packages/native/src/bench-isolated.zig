@@ -1,4 +1,4 @@
-// Benches compiled as their own unit and linked into `opentui-bench`, which calls them through the
+// Benches compiled as their own unit and linked into `romatui-bench`, which calls them through the
 // exports below. Inlining and code placement in a unit depend on all of its code, so in the shared
 // unit a change to another bench could move these rows by about 15%. The exports are page-aligned,
 // so the unit's code keeps its offsets within a page when the code before it grows.

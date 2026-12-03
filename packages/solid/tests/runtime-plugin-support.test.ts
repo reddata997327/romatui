@@ -38,7 +38,7 @@ describe("solid runtime plugin support", () => {
     expect(stdout).toContain("first=true")
     expect(stdout).toContain("second=false")
     expect(stdout).toContain(
-      "mismatch=OpenTUI Solid runtime plugin support is already installed with different preserve options.",
+      "mismatch=RomaTui Solid runtime plugin support is already installed with different preserve options.",
     )
     expect(stdout).toContain("keymap=true")
     expect(stdout).toContain("keymapAddons=true")
@@ -61,7 +61,7 @@ describe("solid runtime plugin support", () => {
     const stdout = result.stdout.toString().trim()
 
     expect(result.exitCode).toBe(0)
-    expect(stdout).toContain("OpenTUI Solid runtime plugin support is already installed without @opentui/keymap")
-    expect(stdout).toContain("@opentui/solid/runtime-plugin-support/configure")
+    expect(stdout).toContain("RomaTui Solid runtime plugin support is already installed without @romatui/keymap")
+    expect(stdout).toContain("@romatui/solid/runtime-plugin-support/configure")
   })
 })

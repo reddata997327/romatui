@@ -1,7 +1,7 @@
 import { describe, expect, it, spyOn } from "bun:test"
-import type { BoxRenderable } from "@opentui/core"
+import type { BoxRenderable } from "@romatui/core"
 import React, { useEffect, useRef, useState } from "react"
-import { createTestRenderer } from "@opentui/core/testing"
+import { createTestRenderer } from "@romatui/core/testing"
 import { createRoot } from "../src/reconciler/renderer.js"
 
 /**
@@ -70,7 +70,7 @@ describe("Renderer Destroy Crash with Pending React Updates", () => {
 
       return (
         <box ref={ref} flexDirection="column" border borderStyle="single">
-          <text bold>OpenTUI Crash Repro</text>
+          <text bold>RomaTui Crash Repro</text>
           {lines.slice(-10).map((line, i) => (
             <text key={`line-${i}-${line}`}>{line}</text>
           ))}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
-import { BoxRenderable, TextRenderable } from "@opentui/core"
-import { createServer, logging, ConfigError, OutputPressureError } from "@opentui/ssh"
+import { BoxRenderable, TextRenderable } from "@romatui/core"
+import { createServer, logging, ConfigError, OutputPressureError } from "@romatui/ssh"
 import ssh2 from "ssh2"
 
 assert.equal(typeof logging, "function")

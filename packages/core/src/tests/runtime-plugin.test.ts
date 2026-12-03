@@ -68,13 +68,13 @@ describe("runtime plugin", () => {
     const { build, resolveHandlers, modules } = createMockBuild()
     createRuntimePlugin().setup(build as any)
 
-    const coreResolution = await resolveSpecifier(resolveHandlers, "@opentui/core")
-    const threeResolution = await resolveSpecifier(resolveHandlers, "@opentui/three")
-    const coreTestingResolution = await resolveSpecifier(resolveHandlers, "@opentui/core/testing")
+    const coreResolution = await resolveSpecifier(resolveHandlers, "@romatui/core")
+    const threeResolution = await resolveSpecifier(resolveHandlers, "@romatui/three")
+    const coreTestingResolution = await resolveSpecifier(resolveHandlers, "@romatui/core/testing")
 
-    expect(coreResolution).toEqual({ path: runtimeModuleIdForSpecifier("@opentui/core") })
+    expect(coreResolution).toEqual({ path: runtimeModuleIdForSpecifier("@romatui/core") })
     expect(threeResolution).toBeUndefined()
-    expect(coreTestingResolution).toEqual({ path: runtimeModuleIdForSpecifier("@opentui/core/testing") })
+    expect(coreTestingResolution).toEqual({ path: runtimeModuleIdForSpecifier("@romatui/core/testing") })
 
     if (!coreResolution || !coreTestingResolution) {
       throw new Error("Expected core runtime module resolutions")
@@ -104,21 +104,21 @@ describe("runtime plugin", () => {
     expect(typeof coreTestingModule.exports.createTestRenderer).toBe("function")
   })
 
-  it("registers @opentui/three only when added explicitly", async () => {
+  it("registers @romatui/three only when added explicitly", async () => {
     const { build, resolveHandlers, modules } = createMockBuild()
 
     createRuntimePlugin({
       additional: {
-        "@opentui/three": { ThreeRenderable: "three-value" },
+        "@romatui/three": { ThreeRenderable: "three-value" },
       },
     }).setup(build as any)
 
-    const threeResolution = await resolveSpecifier(resolveHandlers, "@opentui/three")
+    const threeResolution = await resolveSpecifier(resolveHandlers, "@romatui/three")
 
-    expect(threeResolution).toEqual({ path: runtimeModuleIdForSpecifier("@opentui/three") })
+    expect(threeResolution).toEqual({ path: runtimeModuleIdForSpecifier("@romatui/three") })
 
     if (!threeResolution) {
-      throw new Error("Expected @opentui/three runtime module resolution")
+      throw new Error("Expected @romatui/three runtime module resolution")
     }
 
     const threeModuleFactory = modules.get(threeResolution.path)
@@ -126,7 +126,7 @@ describe("runtime plugin", () => {
     expect(threeModuleFactory).toBeDefined()
 
     if (!threeModuleFactory) {
-      throw new Error("Expected @opentui/three runtime module factory")
+      throw new Error("Expected @romatui/three runtime module factory")
     }
 
     expect(await threeModuleFactory()).toEqual({
@@ -148,7 +148,7 @@ describe("runtime plugin", () => {
     }).setup(build as any)
 
     for (const [specifier, exports] of [
-      ["@opentui/core", { marker: "core" }],
+      ["@romatui/core", { marker: "core" }],
       ["fixture-sync", { value: "sync-value" }],
       ["@fixture/async-module", { value: "async-value" }],
       ["./local.ts", { value: "local" }],
@@ -177,8 +177,8 @@ describe("runtime plugin", () => {
   })
 
   it("encodes runtime module IDs deterministically", () => {
-    expect(runtimeModuleIdForSpecifier("@opentui/core/testing")).toBe(
-      "opentui:runtime-module:%40opentui%2Fcore%2Ftesting",
+    expect(runtimeModuleIdForSpecifier("@romatui/core/testing")).toBe(
+      "romatui:runtime-module:%40romatui%2Fcore%2Ftesting",
     )
   })
 
@@ -369,9 +369,9 @@ describe("runtime plugin", () => {
       writeFileSync(join(nodeModulesDir, name, "index.js"), source)
     }
 
-    // Scanning either on-disk copy would install a rewrite loader for its @opentui/core import.
-    writePackage("host-runtime", 'import { marker } from "@opentui/core"\nexport const value = marker\n')
-    writePackage("host-preserved", 'import { marker } from "@opentui/core"\nexport const value = marker\n')
+    // Scanning either on-disk copy would install a rewrite loader for its @romatui/core import.
+    writePackage("host-runtime", 'import { marker } from "@romatui/core"\nexport const value = marker\n')
+    writePackage("host-preserved", 'import { marker } from "@romatui/core"\nexport const value = marker\n')
     writePackage(
       "consumer",
       'import { value } from "host-runtime"\nimport { value as preserved } from "host-preserved"\nexport const out = [value, preserved]\n',

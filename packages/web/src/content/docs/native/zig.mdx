@@ -5,7 +5,7 @@ description: Import the public Zig module, render a native scene, and own drawin
 
 # Zig
 
-The public `opentui` module gives a Zig program access to native resources, scenes, and output.
+The public `romatui` module gives a Zig program access to native resources, scenes, and output.
 You supply an allocator and an I/O implementation, then use `Context` methods to create and operate on native objects.
 No JavaScript runtime is involved.
 
@@ -35,9 +35,9 @@ cp packages/native/examples/hello/build.zig.zon native-zig-demo/
 cp packages/native/examples/hello/src/*.zig native-zig-demo/src/
 ```
 
-In the copied `build.zig.zon`, change the `opentui` dependency's path from `../..` to `../packages/native`.
+In the copied `build.zig.zon`, change the `romatui` dependency's path from `../..` to `../packages/native`.
 If your project is in a different location, use the relative path from your project directory to the native workspace.
-The copied build adds `opentui.module("opentui")` to your imports and builds an executable named `opentui-hello`.
+The copied build adds `romatui.module("romatui")` to your imports and builds an executable named `romatui-hello`.
 It compiles the module from source, so you do not build a shared library first.
 
 ## Create the scene and render two frames
@@ -47,13 +47,13 @@ The package file also has one more `errdefer` line in `write_frame`. If `sceneFr
 
 ```zig example=scene
 const std = @import("std");
-const opentui = @import("opentui");
+const romatui = @import("romatui");
 
 var io_threaded: std.Io.Threaded = .init_single_threaded;
 pub const io = io_threaded.io();
 
 pub fn main(init: std.process.Init) !void {
-    const context = try opentui.Context.init(init.gpa, io, .{
+    const context = try romatui.Context.init(init.gpa, io, .{
         .object_capacity = 8,
         .render_cells_max = 36,
     });
@@ -84,7 +84,7 @@ pub fn main(init: std.process.Init) !void {
     try context.beginSessionClose(session);
 }
 
-fn write_frame(context: *opentui.Context, session: opentui.context.Handle, path: []const u8) !void {
+fn write_frame(context: *romatui.Context, session: romatui.context.Handle, path: []const u8) !void {
     const file = try std.Io.Dir.cwd().createFile(io, path, .{});
     defer file.close(io);
 
@@ -148,17 +148,17 @@ Save it as `src/acceptance_test.zig`, which is the test root of the copied build
 
 ```zig example=buffer
 const std = @import("std");
-const opentui = @import("opentui");
+const romatui = @import("romatui");
 
 test "draw and inspect an owned buffer" {
-    const context = try opentui.Context.init(std.testing.allocator, std.testing.io, .{
+    const context = try romatui.Context.init(std.testing.allocator, std.testing.io, .{
         .object_capacity = 2,
         .render_cells_max = 5,
     });
     defer context.deinit() catch unreachable;
 
     const buffer = try context.createBuffer(5, 1, .{});
-    try context.drawBufferText(buffer, "Hello", 0, 0, opentui.rgbColor(255, 255, 255, 255), null, 0);
+    try context.drawBufferText(buffer, "Hello", 0, 0, romatui.rgbColor(255, 255, 255, 255), null, 0);
 
     {
         const lease = try context.acquireOwnedBufferLease(buffer);

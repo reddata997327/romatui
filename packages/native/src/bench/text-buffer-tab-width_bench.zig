@@ -12,7 +12,7 @@ pub const benchName = "TextBuffer Tab Width";
 
 const change_count = 40;
 const sample_count = 8;
-const unit = "OpenTUI text metrics: 世界🙂 ";
+const unit = "RomaTui text metrics: 世界🙂 ";
 const repeat_count = 32768;
 
 fn makeInput(allocator: std.mem.Allocator) ![]u8 {

@@ -15,7 +15,7 @@ import {
   type PasteEvent,
   TextareaRenderable,
   TextRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 
 const COLORS = {
   background: "#071018",
@@ -27,8 +27,8 @@ const COLORS = {
 } as const
 
 const READ_MAX_BYTES = 2 * 1024 * 1024
-const UNICODE_PAYLOAD = "OpenTUI clipboard round-trip\nUnicode: \u4e16\u754c cafe \ud83d\ude80\nLine endings: LF\nEnd"
-const LARGE_PAYLOAD = `OpenTUI large clipboard payload\n${"0123456789abcdef".repeat(1024)}`
+const UNICODE_PAYLOAD = "RomaTui clipboard round-trip\nUnicode: \u4e16\u754c cafe \ud83d\ude80\nLine endings: LF\nEnd"
+const LARGE_PAYLOAD = `RomaTui large clipboard payload\n${"0123456789abcdef".repeat(1024)}`
 const INHERITED_WAYLAND_ONLY =
   process.platform === "linux" &&
   Boolean(process.env.WAYLAND_SOCKET) &&

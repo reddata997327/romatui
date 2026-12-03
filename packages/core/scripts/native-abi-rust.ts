@@ -1,10 +1,10 @@
-// Turns the checked ABI into packages/rust/crates/opentui-sys/src/generated.rs: repr(C) records, extern declarations,
+// Turns the checked ABI into packages/rust/crates/romatui-sys/src/generated.rs: repr(C) records, extern declarations,
 // callback types, typed constants, and compile-time layout assertions. native-abi.ts writes and checks it.
 import type { HeaderABI } from "./native-abi.js"
 
 type Signature = HeaderABI["symbols"][string]
 
-// The header hash that opentui-sys's build checks. Must match fnv1a64 in packages/rust/crates/opentui-sys/build.rs.
+// The header hash that romatui-sys's build checks. Must match fnv1a64 in packages/rust/crates/romatui-sys/build.rs.
 export function fnv1a64(bytes: Uint8Array): string {
   let hash = 0xcbf29ce484222325n
   for (const byte of bytes) hash = ((hash ^ BigInt(byte)) * 0x100000001b3n) & 0xffffffffffffffffn
@@ -117,14 +117,14 @@ export function generateRustABI(abi: HeaderABI, headerBytes: Uint8Array): string
 
   const lines: string[] = []
   lines.push(
-    "// @generated from packages/native/include/opentui.h by packages/core/scripts/native-abi-rust.ts. Do not edit.",
+    "// @generated from packages/native/include/romatui.h by packages/core/scripts/native-abi-rust.ts. Do not edit.",
     "// Regenerate with `bun run generate:abi` in packages/core.",
     "",
     "use core::ffi::c_void;",
     "",
-    "/// FNV-1a 64-bit hash of the `opentui.h` these declarations were generated from.",
+    "/// FNV-1a 64-bit hash of the `romatui.h` these declarations were generated from.",
     "/// The build script rejects native artifacts whose header has a different hash.",
-    `pub const OPENTUI_HEADER_FNV1A64: u64 = ${fnv1a64(headerBytes)};`,
+    `pub const ROMATUI_HEADER_FNV1A64: u64 = ${fnv1a64(headerBytes)};`,
     "",
     "pub type ot_status = i32;",
     "",

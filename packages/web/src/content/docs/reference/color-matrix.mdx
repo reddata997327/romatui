@@ -14,7 +14,7 @@ and terminal palette behavior.
 ## Methods
 
 ```typescript
-import { TargetChannel } from "@opentui/core"
+import { TargetChannel } from "@romatui/core"
 
 frameBuffer.colorMatrix(
   matrix: Float32Array,
@@ -50,7 +50,7 @@ The matrix is row-major. Each row computes one output channel:
 [m30, m31, m32, m33]  alpha output
 ```
 
-For normalized input `C = [r, g, b, a]`, OpenTUI calculates:
+For normalized input `C = [r, g, b, a]`, RomaTui calculates:
 
 ```text
 transformed = M * C
@@ -122,7 +122,7 @@ call. In a paint hook, the recording keeps a copy of them.
 
 ## Exported matrices
 
-`@opentui/core` exports these `Float32Array` values. Each keeps alpha unchanged.
+`@romatui/core` exports these `Float32Array` values. Each keeps alpha unchanged.
 
 | Export                     | Transform                                  |
 | -------------------------- | ------------------------------------------ |
@@ -146,7 +146,7 @@ These constants encode calculations. Their names do not promise accessibility ou
 ## Apply a uniform matrix
 
 ```typescript
-import { INVERT_MATRIX, TargetChannel } from "@opentui/core"
+import { INVERT_MATRIX, TargetChannel } from "@romatui/core"
 
 frameBuffer.colorMatrixUniform(INVERT_MATRIX, 1, TargetChannel.Both)
 ```
@@ -154,7 +154,7 @@ frameBuffer.colorMatrixUniform(INVERT_MATRIX, 1, TargetChannel.Both)
 ## Apply a cell mask
 
 ```typescript
-import { SEPIA_MATRIX, TargetChannel } from "@opentui/core"
+import { SEPIA_MATRIX, TargetChannel } from "@romatui/core"
 
 const cells = new Float32Array([5, 2, 1, 6, 2, 0.5, 7, 2, 0.25])
 

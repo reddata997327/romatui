@@ -20,7 +20,7 @@ runtimes listed in [Runtime and platform support](/docs/getting-started/runtime-
 ## Load and dispose an image
 
 ```typescript
-import { NativeImage } from "@opentui/core"
+import { NativeImage } from "@romatui/core"
 
 const image = await NativeImage.load("./image.webp")
 
@@ -123,7 +123,7 @@ The last release destroys it. You control the lifetime of an explicit `ResourceC
 This example releases the raw lease before destroying its Context:
 
 ```typescript example=image-owner
-import { NativeImage, ResourceContext } from "@opentui/core"
+import { NativeImage, ResourceContext } from "@romatui/core"
 
 const owner = new ResourceContext({ objectCapacity: 4, renderCellsMax: 1 })
 try {
@@ -180,10 +180,10 @@ feature.
 | `hasAlpha`                    | Whether decoded pixels contain transparency                          |
 
 `explicit-srgb` means the source supplied supported color metadata or the image came from explicit RGBA pixels.
-`assumed-srgb` means OpenTUI treated untagged source values as sRGB.
+`assumed-srgb` means RomaTui treated untagged source values as sRGB.
 
 For PNG, supported sRGB cICP takes precedence. Otherwise, `iCCP` takes precedence over `sRGB`, `gAMA`, and `cHRM`.
-Unsupported cICP falls through to lower-priority metadata. OpenTUI converts supported RGB or grayscale ICC monitor
+Unsupported cICP falls through to lower-priority metadata. RomaTui converts supported RGB or grayscale ICC monitor
 profiles to sRGB with Little CMS.
 
 ## Pixel access
@@ -251,7 +251,7 @@ A destination buffer that retains a clone does not pin the original pixels.
 Each successful publication copies the pixels into a free slot and returns an immutable `NativeImage`.
 
 ```typescript
-import { ImageRenderable, NativeImagePool } from "@opentui/core"
+import { ImageRenderable, NativeImagePool } from "@romatui/core"
 
 // The renderer's Context lets the view bind each frame without a copy.
 const pool = new NativeImagePool({ width: 640, height: 480, capacity: 3, owner: renderer.nativeScene.resourceContext })
@@ -386,7 +386,7 @@ These errors are separate from the image codec's `ImageError` codes.
 | RGBA storage per image   | 100 MiB         |
 | Decompressed ICC profile | 8,000,000 bytes |
 
-OpenTUI keeps the eight most recently used validated ICC profiles and sRGB transforms. The cache key includes complete
+RomaTui keeps the eight most recently used validated ICC profiles and sRGB transforms. The cache key includes complete
 decompressed profile bytes and RGB or grayscale mode. The native library clears the cache when its final client
 releases it.
 

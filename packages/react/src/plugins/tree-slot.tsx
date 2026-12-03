@@ -1,5 +1,5 @@
 // A React slot over core's hierarchical slot tree (`SlotTree`). The registry-based `Slot` in `slot.tsx` is separate.
-import type { ResolvedSlotClaim, SlotPlaced, SlotTree, SlotTreeErrorEvent } from "@opentui/core"
+import type { ResolvedSlotClaim, SlotPlaced, SlotTree, SlotTreeErrorEvent } from "@romatui/core"
 import React, { createContext, Fragment, useContext, useLayoutEffect, useState } from "react"
 import type { ReactNode } from "react"
 

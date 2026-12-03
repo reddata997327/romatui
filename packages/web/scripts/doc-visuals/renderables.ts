@@ -1,5 +1,5 @@
-import { BoxRenderable, RGBA, TextRenderable } from "@opentui/core"
-import type { TestRendererSetup } from "@opentui/core/testing"
+import { BoxRenderable, RGBA, TextRenderable } from "@romatui/core"
+import type { TestRendererSetup } from "@romatui/core/testing"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

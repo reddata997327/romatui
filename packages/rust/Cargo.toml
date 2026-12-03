@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/opentui-sys", "crates/opentui", "crates/opentui-ssh"]
+members = ["crates/romatui-sys", "crates/romatui", "crates/romatui-ssh"]
 resolver = "3"
 
 [workspace.package]
@@ -8,15 +8,15 @@ edition = "2024"
 # Let chains.
 rust-version = "1.88"
 license = "MIT"
-repository = "https://github.com/anomalyco/opentui"
-homepage = "https://opentui.com"
+repository = "https://github.com/anomalyco/romatui"
+homepage = "https://romatui.com"
 # The tests read Core's fixtures and conformance vectors, which a package does not hold.
 exclude = ["tests/"]
 
 # The exact versions keep the crates and their generated declarations from one release.
 [workspace.dependencies]
-opentui = { path = "crates/opentui", version = "=0.9.13", default-features = false }
-opentui-sys = { path = "crates/opentui-sys", version = "=0.9.13", default-features = false }
+romatui = { path = "crates/romatui", version = "=0.9.13", default-features = false }
+romatui-sys = { path = "crates/romatui-sys", version = "=0.9.13", default-features = false }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"

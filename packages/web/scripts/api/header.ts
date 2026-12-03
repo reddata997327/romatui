@@ -4,11 +4,11 @@ import { join } from "node:path"
 import ts from "typescript"
 import { C_MODULE } from "../../src/lib/api-history"
 
-// Extracts the API features of the C ABI: the declarations of opentui.h as written, so the features keep its
+// Extracts the API features of the C ABI: the declarations of romatui.h as written, so the features keep its
 // typedef names and parameter names, with the field offsets and macro values of native-abi.generated.ts, which
 // `bun run check:abi` in packages/core derives from the header with the C compiler.
 
-export const HEADER_FILE = "packages/native/include/opentui.h"
+export const HEADER_FILE = "packages/native/include/romatui.h"
 export const GENERATED_ABI_FILE = "packages/core/src/native-abi.generated.ts"
 
 /** The parts of native-abi.generated.ts that the features use. */

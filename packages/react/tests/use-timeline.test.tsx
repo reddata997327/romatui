@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from "bun:test"
-import { createTimeline, type Timeline } from "@opentui/core"
+import { createTimeline, type Timeline } from "@romatui/core"
 import { act, useState } from "react"
-import { ManualClock } from "@opentui/core/testing"
+import { ManualClock } from "@romatui/core/testing"
 
 import { useAnimationTick } from "../src/hooks/use-animation-tick.js"
 import { useTimeline } from "../src/hooks/use-timeline.js"

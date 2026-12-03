@@ -1,4 +1,4 @@
-import { ResourceContext } from "@opentui/core"
+import { ResourceContext } from "@romatui/core"
 
 let resourceContext: ResourceContext
 beforeEach(() => {
@@ -11,7 +11,7 @@ import { testRender } from "../index.js"
 import { createSignal, createMemo, createEffect, For } from "solid-js"
 import type { ScrollBoxRenderable } from "../../core/src/renderables/index.js"
 import { SyntaxStyle } from "../../core/src/syntax-style.js"
-import { MockTreeSitterClient } from "@opentui/core/testing"
+import { MockTreeSitterClient } from "@romatui/core/testing"
 
 let testSetup: Awaited<ReturnType<typeof testRender>>
 let mockTreeSitterClient: MockTreeSitterClient

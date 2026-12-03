@@ -7,10 +7,10 @@ import {
   TextRenderable,
   KeyEvent,
   type ExtmarksController,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { SyntaxStyle } from "@opentui/core"
-import { RGBA } from "@opentui/core"
+import { SyntaxStyle } from "@romatui/core"
+import { RGBA } from "@romatui/core"
 
 const initialContent = `Welcome to the Extmarks Demo!
 

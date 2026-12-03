@@ -2,7 +2,7 @@ import { resolveRenderLib } from "../zig.js"
 
 type NativeSymbol = (...args: any[]) => any
 
-export const nativeSymbols = (resolveRenderLib() as any).opentui.symbols as Record<string, NativeSymbol>
+export const nativeSymbols = (resolveRenderLib() as any).romatui.symbols as Record<string, NativeSymbol>
 
 /** Replaces native symbols while `fn` runs and records each call's arguments by symbol name. */
 export function withStubbedSymbols(

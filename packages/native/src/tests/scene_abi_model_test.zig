@@ -1,5 +1,5 @@
 //! The scene contract through the C ABI alone, so it can check any library that exports
-//! opentui.h. A seeded script of scene commands runs on a candidate Session and on a reference
+//! romatui.h. A seeded script of scene commands runs on a candidate Session and on a reference
 //! Session forced to the full path (OT_SCENE_DEBUG_FULL_FRAME). After every frame they agree
 //! on status, cells, hits, bytes and layouts. While no scroll node shows (its offset and bars
 //! depend on history), a fresh Session built from the model's log agrees on cells, hits and
@@ -8,7 +8,7 @@
 const std = @import("std");
 const c = @import("context_abi_c");
 const model = @import("model.zig");
-/// The library under test. Every call goes through this namespace, the 31 functions of opentui.h
+/// The library under test. Every call goes through this namespace, the 31 functions of romatui.h
 /// the twin needs; another library that exports the header replaces it with extern declarations.
 const ot = struct {
     const abi = @import("../context-abi.zig");

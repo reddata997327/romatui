@@ -1,5 +1,5 @@
 /**
- * Example: serve a static imperative OpenTUI screen over SSH.
+ * Example: serve a static imperative RomaTui screen over SSH.
  *
  *   bun run packages/ssh/examples/imperative.ts
  *
@@ -7,10 +7,10 @@
  *
  *   ssh -p 2222 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null guest@localhost
  *
- * You get a bordered box rendered by @opentui/core, wired to the SSH channel.
+ * You get a bordered box rendered by @romatui/core, wired to the SSH channel.
  * Resize your terminal — the box tracks it live. Press q or Ctrl-C to close the session.
  */
-import { BoxRenderable, TextRenderable } from "@opentui/core"
+import { BoxRenderable, TextRenderable } from "@romatui/core"
 import { createServer } from "../src/index.js"
 
 const PORT = Number(process.env.PORT ?? 2222)
@@ -29,7 +29,7 @@ const server = createServer({
     border: true,
     borderStyle: "rounded",
     borderColor: "#8b5cf6",
-    title: " @opentui/ssh ",
+    title: " @romatui/ssh ",
     titleAlignment: "center",
     flexDirection: "column",
     alignItems: "center",
@@ -56,7 +56,7 @@ const server = createServer({
 })
 
 const { host, port, fingerprints } = await server.listen(PORT)
-console.log(`@opentui/ssh  ▸  ssh://${host === "0.0.0.0" ? "localhost" : host}:${port}`)
+console.log(`@romatui/ssh  ▸  ssh://${host === "0.0.0.0" ? "localhost" : host}:${port}`)
 console.log(`host keys     ${fingerprints.join(" ")}`)
 console.log("waiting for connections… (Ctrl-C to stop)")
 

@@ -13,8 +13,8 @@ import {
   link,
   BoxRenderable,
   type KeyEvent,
-} from "@opentui/core"
-import { TextRenderable } from "@opentui/core"
+} from "@romatui/core"
+import { TextRenderable } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let parentContainer: BoxRenderable | null = null
@@ -212,7 +212,7 @@ ${underline("Features demonstrated:")}
 • Custom hex colors like ${fg("#FF6B6B")("this red")}
 • Dynamic updates with ${green("controllable frequency")}
 • Complex templates with ${red("many variables")}
-• Hyperlinks: ${underline(blue(link("https://opentui.com")("opentui")))}`
+• Hyperlinks: ${underline(blue(link("https://romatui.com")("romatui")))}`
 
   const instructionsDisplay = new TextRenderable(renderer, {
     id: "instructions",

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, spyOn, test } from "bun:test"
-import { createTestRenderer, ManualClock } from "@opentui/core/testing"
+import { createTestRenderer, ManualClock } from "@romatui/core/testing"
 import { act, memo, useEffect, useState } from "react"
 import { useKeyboard } from "../src/hooks/use-keyboard.js"
 import { createRoot, flushSync, type Root } from "../src/reconciler/renderer.js"

@@ -12,7 +12,7 @@ const INTENT_INDEXED = nativeConstants.OT_COLOR_INDEXED
 const INTENT_DEFAULT = nativeConstants.OT_COLOR_DEFAULT
 const ZERO_RGBA_BUFFER = new Uint16Array(4)
 
-// The palette snapshots opentui.h defines: OT_COLOR_ANSI_n is 0xRRGGBB.
+// The palette snapshots romatui.h defines: OT_COLOR_ANSI_n is 0xRRGGBB.
 const ANSI16_RGB: readonly RGBTriplet[] = Array.from({ length: 16 }, (_, slot) => {
   const rgb = nativeConstants[`OT_COLOR_ANSI_${slot}` as keyof typeof nativeConstants]
   return [rgb >>> 16, (rgb >>> 8) & 0xff, rgb & 0xff] as const

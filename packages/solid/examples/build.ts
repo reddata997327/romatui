@@ -63,43 +63,43 @@ const targets = buildAll ? ALL_TARGETS : [getHostTarget()]
 const workspaceAliasPlugin: BunPlugin = {
   name: "workspace-alias",
   setup(build) {
-    build.onResolve({ filter: /^@opentui\/solid$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/solid$/ }, () => {
       return {
         path: join(packageRoot, "index.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/core$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "index.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/core\/testing$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/core\/testing$/ }, () => {
       return {
         path: join(packageRoot, "..", "core", "src", "testing.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/three$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/three$/ }, () => {
       return {
         path: join(packageRoot, "..", "three", "src", "index.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/three\/runtime-modules$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/three\/runtime-modules$/ }, () => {
       return {
         path: join(packageRoot, "..", "three", "src", "runtime-modules.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/solid\/runtime-plugin-support$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/solid\/runtime-plugin-support$/ }, () => {
       return {
         path: join(packageRoot, "scripts", "runtime-plugin-support.ts"),
       }
     })
 
-    build.onResolve({ filter: /^@opentui\/solid\/runtime-plugin-support\/configure$/ }, () => {
+    build.onResolve({ filter: /^@romatui\/solid\/runtime-plugin-support\/configure$/ }, () => {
       return {
         path: join(packageRoot, "scripts", "runtime-plugin-support-configure.ts"),
       }
@@ -127,7 +127,7 @@ let successCount = 0
 let failCount = 0
 
 for (const { platform, arch } of targets) {
-  const exeName = platform === "windows" ? "opentui-solid-examples.exe" : "opentui-solid-examples"
+  const exeName = platform === "windows" ? "romatui-solid-examples.exe" : "romatui-solid-examples"
   const nullConfigPath = platform === "windows" ? "NUL" : "/dev/null"
   const outfile = join(distDir, `${platform}-${arch}`, exeName)
 
@@ -145,7 +145,7 @@ for (const { platform, arch } of targets) {
         target: `bun-${platform}-${arch}` as any,
         outfile,
         execArgv: [
-          `--user-agent=opentui-solid-examples/${version}`,
+          `--user-agent=romatui-solid-examples/${version}`,
           `--config=${nullConfigPath}`,
           `--env-file=""`,
           `--`,

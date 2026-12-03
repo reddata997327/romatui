@@ -227,7 +227,7 @@ async function currentFeatures(options: Options): Promise<string[]> {
     }
     const header = headerFeaturesIn(root)
     for (const line of header) features.add(line)
-    console.error(`opentui.h: ${header.length} features`)
+    console.error(`romatui.h: ${header.length} features`)
     console.error(`source API extracted in ${((performance.now() - start) / 1000).toFixed(1)}s`)
     return [...features].sort(compareText)
   } finally {
@@ -338,9 +338,9 @@ async function index(options: Options): Promise<void> {
   const text = await readFile(file, "utf8")
   const indexed = new Set(documentedSymbols(text).map((s) => `${s.module} ${s.name}`))
   for (const [, module, name, from] of text.matchAll(
-    /^\| `(@opentui\/([^/`]+)\/[^`]+)` +\| Every (?:root export|export from `(@opentui\/[^`]+)`)/gm,
+    /^\| `(@romatui\/([^/`]+)\/[^`]+)` +\| Every (?:root export|export from `(@romatui\/[^`]+)`)/gm,
   )) {
-    const source = `${from ?? `@opentui/${name}`} `
+    const source = `${from ?? `@romatui/${name}`} `
     for (const key of exported) if (key.startsWith(source)) indexed.add(`${module} ${key.slice(source.length)}`)
   }
   const problems = [

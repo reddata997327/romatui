@@ -5,7 +5,7 @@ import { join, resolve } from "node:path"
 import { requireNode26 } from "../../../scripts/node26.mjs"
 
 const root = resolve(import.meta.dir, "..")
-const temp = mkdtempSync(join(tmpdir(), "opentui-ssh-dist-"))
+const temp = mkdtempSync(join(tmpdir(), "romatui-ssh-dist-"))
 const nodePath = requireNode26()
 const skipBuild = process.argv.includes("--skip-build")
 
@@ -25,10 +25,10 @@ function pack(directory: string): string {
 try {
   if (!skipBuild) run("bun", ["run", "build"], root)
   const distPackage = JSON.parse(readFileSync(join(root, "dist/package.json"), "utf8")) as {
-    peerDependencies: { "@opentui/core": string }
+    peerDependencies: { "@romatui/core": string }
   }
   const core = resolve(root, "../core")
-  const nativeName = `@opentui/core-${process.platform}-${process.arch}`
+  const nativeName = `@romatui/core-${process.platform}-${process.arch}`
   const native = join(core, "node_modules", nativeName)
   if (!existsSync(join(core, "dist/package.json")) || !existsSync(native)) {
     throw new Error("Matching Core/native artifacts are required. Run bun run build from the repository root first.")
@@ -36,7 +36,7 @@ try {
   const corePackage = JSON.parse(readFileSync(join(core, "dist/package.json"), "utf8")) as { version: string }
   const nativePackage = JSON.parse(readFileSync(join(native, "package.json"), "utf8")) as { version: string }
   if (
-    corePackage.version !== distPackage.peerDependencies["@opentui/core"] ||
+    corePackage.version !== distPackage.peerDependencies["@romatui/core"] ||
     nativePackage.version !== corePackage.version
   ) {
     throw new Error("SSH, Core, and native packed artifacts must have matching versions")
@@ -48,8 +48,8 @@ try {
       private: true,
       type: "module",
       dependencies: {
-        "@opentui/core": pack(join(core, "dist")),
-        "@opentui/ssh": pack(join(root, "dist")),
+        "@romatui/core": pack(join(core, "dist")),
+        "@romatui/ssh": pack(join(root, "dist")),
         [nativeName]: nativeTarball,
         "@types/node": "^24.0.0",
         ssh2: "^1.16.0",
@@ -61,7 +61,7 @@ try {
   copyFileSync(join(root, "scripts/dist-consumer.mjs"), join(temp, "consumer.mjs"))
   writeFileSync(
     join(temp, "consumer.ts"),
-    'import { createServer, OutputPressureError, type ListenInfo } from "@opentui/ssh"; const server = createServer().serve(() => {}); const listen: Promise<ListenInfo> = server.listen(0); void listen; new OutputPressureError()\n',
+    'import { createServer, OutputPressureError, type ListenInfo } from "@romatui/ssh"; const server = createServer().serve(() => {}); const listen: Promise<ListenInfo> = server.listen(0); void listen; new OutputPressureError()\n',
   )
   run("bun", ["install", "--ignore-scripts"], temp)
   run(nodePath, ["--experimental-ffi", "--no-warnings", "consumer.mjs"], temp)

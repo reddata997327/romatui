@@ -1,4 +1,4 @@
-import { type CliRenderer, TextRenderable, createCliRenderer } from "@opentui/core"
+import { type CliRenderer, TextRenderable, createCliRenderer } from "@romatui/core"
 
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
@@ -41,7 +41,7 @@ export function run(renderer: CliRenderer): void {
   })
   renderer.root.add(text)
 
-  setDemoTitle(renderer, "OpenTUI Test")
+  setDemoTitle(renderer, "RomaTui Test")
   titleTimers.push(setTimeout(() => setDemoTitle(renderer, "Terminal Title Demo"), 2000))
   titleTimers.push(setTimeout(() => setDemoTitle(renderer, "Success!"), 4000))
 }

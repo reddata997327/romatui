@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
-import { registerNeovimDisambiguation } from "@opentui/keymap/addons"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@romatui/core/testing"
+import { registerNeovimDisambiguation } from "@romatui/keymap/addons"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import { stringifyKeySequence } from "../../../index.js"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 

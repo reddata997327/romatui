@@ -203,7 +203,7 @@ async function fetchResponse(
   githubToken?: string,
 ): Promise<Response> {
   const github = new URL(url).hostname === "api.github.com"
-  const headers: Record<string, string> = { "User-Agent": "opentui-package-facts" }
+  const headers: Record<string, string> = { "User-Agent": "romatui-package-facts" }
   if (github) {
     headers.Accept = "application/vnd.github+json"
     headers["X-GitHub-Api-Version"] = "2022-11-28"

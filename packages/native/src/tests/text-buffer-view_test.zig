@@ -172,7 +172,7 @@ test "TextBufferView width reuse does not leave metadata in old buffer roots" {
         const mem_id = try tb.registerMemBuffer("", false);
         for (0..20) |edit| {
             const text = if (edit % 2 == 0)
-                utils.repeat(u8, "OpenTUI text metrics: \u{754c} e\u{301} abcdefghijklmnop \n", 100)
+                utils.repeat(u8, "RomaTui text metrics: \u{754c} e\u{301} abcdefghijklmnop \n", 100)
             else
                 utils.repeat(u8, "Changed text metrics: \u{754c} e\u{301} abcdefghijklmnop \n", 100);
             try tb.replaceMemBuffer(mem_id, text, false);
@@ -406,7 +406,7 @@ test "TextBufferView rewrap reuses virtual line allocation without retaining cle
         defer tb.deinit();
         const view = try TextBufferView.init(tracking.allocator(), tb);
         defer view.deinit();
-        try tb.setText(utils.repeat(u8, "OpenTUI text metrics: \u{754c} e\u{301} abcdefghijklmnop ", 100));
+        try tb.setText(utils.repeat(u8, "RomaTui text metrics: \u{754c} e\u{301} abcdefghijklmnop ", 100));
         view.setWrapMode(mode);
         for ([_]u32{ 80, 79, 80 }) |width| {
             view.setWrapWidth(width);

@@ -1,28 +1,28 @@
 ---
-id: opentui-keymap
-name: OpenTUI Keymap
+id: romatui-keymap
+name: RomaTui Keymap
 summary: Key binding and command routing library for terminal and browser applications.
 kind: library
 official: true
 source:
-  url: https://github.com/anomalyco/opentui
+  url: https://github.com/anomalyco/romatui
   directory: packages/keymap
 surfaces:
   - name: TypeScript
     language: typescript
-    import: "@opentui/keymap"
+    import: "@romatui/keymap"
     docs: /docs/keymap/overview
 distributions:
   - type: npm
-    identifier: "@opentui/keymap"
-    install: bun add @opentui/keymap
+    identifier: "@romatui/keymap"
+    install: bun add @romatui/keymap
 links:
   docs: /docs/keymap/overview
 categories:
   - input
 ---
 
-`@opentui/keymap` is an independent, host-agnostic package for layered key bindings and commands.
+`@romatui/keymap` is an independent, host-agnostic package for layered key bindings and commands.
 
 Applications register commands and bindings, dispatch host events, and query the active commands or next keys.
 

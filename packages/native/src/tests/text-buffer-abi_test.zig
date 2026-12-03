@@ -2,7 +2,7 @@
 //! view, and an edit buffer and its editor view, look exactly like fresh ones built from the
 //! model's text with the same options. The text, line count and widths, the wrapped rows, the
 //! measured sizes, the selection and the text it copies all match. Every call goes through `ot`,
-//! the opentui.h prototypes, which this test binary binds to this library's own exports. Checking
+//! the romatui.h prototypes, which this test binary binds to this library's own exports. Checking
 //! another library means building the test against that library's exports instead.
 const std = @import("std");
 const model = @import("model.zig");

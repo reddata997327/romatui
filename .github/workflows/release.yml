@@ -214,7 +214,7 @@ jobs:
           done
 
           # prepare-release gives the Rust crates the same version.
-          RUST_VERSIONS=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/rust/Cargo.toml; grep -A1 -E '^name = "opentui(-sys|-ssh)?"$' packages/rust/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+          RUST_VERSIONS=$(sed -n 's/^version = "\(.*\)"$/\1/p' packages/rust/Cargo.toml; grep -A1 -E '^name = "romatui(-sys|-ssh)?"$' packages/rust/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
           if [ "$(echo $RUST_VERSIONS)" != "$TAG_VERSION $TAG_VERSION $TAG_VERSION $TAG_VERSION" ]; then
             echo "❌ packages/rust versions ($(echo $RUST_VERSIONS)) do not match tag version ($TAG_VERSION)"
             FAILED=true
@@ -388,7 +388,7 @@ jobs:
       - name: Extract the Linux x64 library
         run: |
           unzip -q artifacts/native/native-linux-x64.zip -d "$RUNNER_TEMP"
-          echo "OPENTUI_LIB_DIR=$RUNNER_TEMP/native-linux-x64" >> "$GITHUB_ENV"
+          echo "ROMATUI_LIB_DIR=$RUNNER_TEMP/native-linux-x64" >> "$GITHUB_ENV"
 
       # Packages and builds each crate from its .crate before the token exists, so the publish below starts warm.
       - name: Verify the crates
@@ -410,8 +410,8 @@ jobs:
         run: |
           set -euo pipefail
           exclude=()
-          for crate in opentui-sys opentui opentui-ssh; do
-            status=$(curl -sS -o /dev/null -w '%{http_code}' -A 'opentui-release (github.com/anomalyco/opentui)' \
+          for crate in romatui-sys romatui romatui-ssh; do
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -A 'romatui-release (github.com/anomalyco/romatui)' \
               "https://crates.io/api/v1/crates/$crate/$VERSION")
             case "$status" in
               200)
@@ -502,8 +502,8 @@ jobs:
           signing-account-name: ${{ env.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           certificate-profile-name: ${{ env.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE }}
           files: |
-            ${{ github.workspace }}\signed-native\native-windows-x64\opentui.dll
-            ${{ github.workspace }}\signed-native\native-windows-arm64\opentui.dll
+            ${{ github.workspace }}\signed-native\native-windows-x64\romatui.dll
+            ${{ github.workspace }}\signed-native\native-windows-arm64\romatui.dll
           file-digest: SHA256
           timestamp-rfc3161: http://timestamp.acs.microsoft.com
           timestamp-digest: SHA256
@@ -523,8 +523,8 @@ jobs:
         shell: pwsh
         run: |
           $files = @(
-            "${{ github.workspace }}\signed-native\native-windows-x64\opentui.dll",
-            "${{ github.workspace }}\signed-native\native-windows-arm64\opentui.dll"
+            "${{ github.workspace }}\signed-native\native-windows-x64\romatui.dll",
+            "${{ github.workspace }}\signed-native\native-windows-arm64\romatui.dll"
           )
 
           foreach ($file in $files) {
@@ -540,12 +540,12 @@ jobs:
         run: |
           $pairs = @(
             @{
-              Source = "${{ github.workspace }}\signed-native\native-windows-x64\opentui.dll"
-              Destination = "${{ github.workspace }}\signed-npm-packages\npm-packages\core-native-packages\core-win32-x64\opentui.dll"
+              Source = "${{ github.workspace }}\signed-native\native-windows-x64\romatui.dll"
+              Destination = "${{ github.workspace }}\signed-npm-packages\npm-packages\core-native-packages\core-win32-x64\romatui.dll"
             },
             @{
-              Source = "${{ github.workspace }}\signed-native\native-windows-arm64\opentui.dll"
-              Destination = "${{ github.workspace }}\signed-npm-packages\npm-packages\core-native-packages\core-win32-arm64\opentui.dll"
+              Source = "${{ github.workspace }}\signed-native\native-windows-arm64\romatui.dll"
+              Destination = "${{ github.workspace }}\signed-npm-packages\npm-packages\core-native-packages\core-win32-arm64\romatui.dll"
             }
           )
 
@@ -637,7 +637,7 @@ jobs:
       isDryRun: false
 
   # Waits until npm serves every package that npm-publish published. npm can take many minutes after
-  # `npm publish` succeeds: 25 for @opentui/three@0.5.15. The GitHub release does not wait for it. A step
+  # `npm publish` succeeds: 25 for @romatui/three@0.5.15. The GitHub release does not wait for it. A step
   # that installs the release, such as an opencode bump, has to start after it.
   npm-served:
     name: Wait for npm
@@ -767,12 +767,12 @@ jobs:
               dir_name=$(echo "$zip_file" | sed 's/.zip//')
               if [ -d "$dir_name" ]; then
                 cd "$dir_name"
-                zip -r "$WORK_DIR/release-assets/opentui-native-v${FULL_TAG}-${platform}.zip" .
+                zip -r "$WORK_DIR/release-assets/romatui-native-v${FULL_TAG}-${platform}.zip" .
                 cd ..
                 
                 # Verify the output
-                test -f "$WORK_DIR/release-assets/opentui-native-v${FULL_TAG}-${platform}.zip" || (echo "❌ Failed to create native $platform release asset!" && exit 1)
-                echo "  ✅ opentui-native-v${FULL_TAG}-${platform}.zip created"
+                test -f "$WORK_DIR/release-assets/romatui-native-v${FULL_TAG}-${platform}.zip" || (echo "❌ Failed to create native $platform release asset!" && exit 1)
+                echo "  ✅ romatui-native-v${FULL_TAG}-${platform}.zip created"
               else
                 echo "❌ Directory $dir_name not found after unzip!" && exit 1
               fi
@@ -795,12 +795,12 @@ jobs:
               dir_name=$(echo "$zip_file" | sed 's/.zip//')
               if [ -d "$dir_name" ]; then
                 cd "$dir_name"
-                zip -r "$WORK_DIR/release-assets/opentui-examples-v${FULL_TAG}-${platform}.zip" .
+                zip -r "$WORK_DIR/release-assets/romatui-examples-v${FULL_TAG}-${platform}.zip" .
                 cd ..
                 
                 # Verify the output
-                test -f "$WORK_DIR/release-assets/opentui-examples-v${FULL_TAG}-${platform}.zip" || (echo "❌ Failed to create examples $platform release asset!" && exit 1)
-                echo "  ✅ opentui-examples-v${FULL_TAG}-${platform}.zip created"
+                test -f "$WORK_DIR/release-assets/romatui-examples-v${FULL_TAG}-${platform}.zip" || (echo "❌ Failed to create examples $platform release asset!" && exit 1)
+                echo "  ✅ romatui-examples-v${FULL_TAG}-${platform}.zip created"
               else
                 echo "❌ Directory $dir_name not found after unzip!" && exit 1
               fi
@@ -815,7 +815,7 @@ jobs:
           for target in darwin-x64 darwin-arm64 linux-x64 linux-arm64 linux-x64-musl linux-arm64-musl win32-x64 win32-arm64; do
             source="artifacts/native-symbols-$FULL_TAG/native-symbols-$target.zip"
             test -s "$source"
-            cp "$source" "release-assets/opentui-symbols-v${FULL_TAG}-${target}.zip"
+            cp "$source" "release-assets/romatui-symbols-v${FULL_TAG}-${target}.zip"
           done
           echo ""
           echo "Verifying all release assets..."

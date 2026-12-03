@@ -14,7 +14,7 @@ afterEach(() => {
 
 test.each(["", "."])("stress output %p does not remove its package directory", (output) => {
   // The long path: Windows' TEMP is an 8.3 short path, and the script compares cwd with its own long path.
-  const root = realpathSync.native(mkdtempSync(join(tmpdir(), "opentui-ffi-stress-test-")))
+  const root = realpathSync.native(mkdtempSync(join(tmpdir(), "romatui-ffi-stress-test-")))
   temporaryDirectories.push(root)
   const packageRoot = join(root, "packages/core")
   const benchmarkDir = join(packageRoot, "src/benchmark")
@@ -37,7 +37,7 @@ test.each(["", "."])("stress output %p does not remove its package directory", (
 })
 
 test("stress output cannot be nested under its runtime build directory", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-stress-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-stress-test-"))
   temporaryDirectories.push(root)
   const packageRoot = join(root, "packages/core")
   const benchmarkDir = join(packageRoot, "src/benchmark")
@@ -59,7 +59,7 @@ test("stress output cannot be nested under its runtime build directory", () => {
 })
 
 test("paired comparison rejects a baseline alias of the candidate worktree", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-paired-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-paired-test-"))
   temporaryDirectories.push(root)
   const candidateRoot = resolve(import.meta.dir, "../../../..")
   const baselineRoot = join(root, "baseline")
@@ -83,7 +83,7 @@ test("paired comparison rejects a baseline alias of the candidate worktree", () 
 })
 
 test("comparison rejects repeated report files as independent rounds", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-compare-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-compare-test-"))
   temporaryDirectories.push(root)
   const baseline = join(root, "baseline.json")
   const candidate = join(root, "candidate.json")
@@ -103,7 +103,7 @@ test("comparison rejects repeated report files as independent rounds", () => {
 })
 
 test("comparison rejects repeated run identities as independent rounds", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-compare-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-compare-test-"))
   temporaryDirectories.push(root)
   const baselines = [join(root, "baseline-1.json"), join(root, "baseline-2.json")]
   const candidates = [join(root, "candidate-1.json"), join(root, "candidate-2.json")]
@@ -121,7 +121,7 @@ test("comparison rejects repeated run identities as independent rounds", () => {
 })
 
 test("comparison exits unsuccessfully when its acceptance gate fails", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-compare-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-compare-test-"))
   temporaryDirectories.push(root)
   const baseline = join(root, "baseline.json")
   const candidate = join(root, "candidate.json")
@@ -138,7 +138,7 @@ test("comparison exits unsuccessfully when its acceptance gate fails", () => {
 })
 
 test("comparison accepts exact inclusive performance boundaries", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-ffi-compare-test-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-ffi-compare-test-"))
   temporaryDirectories.push(root)
   const baseline = join(root, "baseline.json")
   const candidate = join(root, "candidate.json")
@@ -160,7 +160,7 @@ function writeReport(path: string, bunNsPerOp: number, nodeNsPerOp: number, roun
     path,
     JSON.stringify({
       schemaVersion: 1,
-      benchmark: "opentui-ffi-fast-path",
+      benchmark: "romatui-ffi-fast-path",
       runId,
       suite: "default",
       environment: {

@@ -163,7 +163,7 @@ describe("remote detection", () => {
     const caps = await getCapabilitiesFromChild(
       {
         remote: true,
-        forwardEnvKeys: ["TERM", "OPENTUI_FORCE_WCWIDTH", "COLORTERM"],
+        forwardEnvKeys: ["TERM", "ROMATUI_FORCE_WCWIDTH", "COLORTERM"],
         environment: { COLORTERM: "truecolor", TERM: "xterm-kitty" },
       },
       {
@@ -171,7 +171,7 @@ describe("remote detection", () => {
         HOME: process.env.HOME ?? "",
         TMPDIR: process.env.TMPDIR ?? "/tmp",
         TERM: "xterm-256color",
-        OPENTUI_FORCE_WCWIDTH: "1",
+        ROMATUI_FORCE_WCWIDTH: "1",
         COLORTERM: "",
       },
     )
@@ -219,7 +219,7 @@ describe("remote detection", () => {
         TERM: "screen-256color",
         TERM_PROGRAM: "ghostty",
         TERM_PROGRAM_VERSION: "1.3.1",
-        OPENTUI_FORCE_TRUECOLOR: "1",
+        ROMATUI_FORCE_TRUECOLOR: "1",
       },
       "direct-process-memory",
     )

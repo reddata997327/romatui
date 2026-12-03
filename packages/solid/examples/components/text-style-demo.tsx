@@ -1,4 +1,4 @@
-import { TextAttributes } from "@opentui/core"
+import { TextAttributes } from "@romatui/core"
 import { createSignal, onCleanup, onMount, Show } from "solid-js"
 
 export default function TextStyleScene() {
@@ -42,8 +42,8 @@ export default function TextStyleScene() {
       <text>
         Hyperlinks:{" "}
         <u>
-          <a href="https://opentui.com" style={{ fg: "blue" }}>
-            opentui.com
+          <a href="https://romatui.com" style={{ fg: "blue" }}>
+            romatui.com
           </a>
         </u>{" "}
         - Click if your terminal supports OSC 8

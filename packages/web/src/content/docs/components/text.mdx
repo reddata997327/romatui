@@ -14,7 +14,7 @@ skill:
 
 | Field           | Availability         |
 | --------------- | -------------------- |
-| Package         | `@opentui/core`      |
+| Package         | `@romatui/core`      |
 | Core renderable | `TextRenderable`     |
 | React           | `<text>` (automatic) |
 | Solid           | `<text>` (automatic) |
@@ -25,13 +25,13 @@ skill:
 ### Renderable API
 
 ```typescript
-import { TextRenderable, createCliRenderer } from "@opentui/core"
+import { TextRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
 const text = new TextRenderable(renderer, {
   id: "greeting",
-  content: "Hello, OpenTUI!",
+  content: "Hello, RomaTui!",
   fg: "#00FF00",
 })
 
@@ -43,7 +43,7 @@ renderer.root.add(text)
 Combine text attributes with bitwise OR:
 
 ```typescript
-import { TextRenderable, TextAttributes } from "@opentui/core"
+import { TextRenderable, TextAttributes } from "@romatui/core"
 
 const styledText = new TextRenderable(renderer, {
   id: "styled",
@@ -79,7 +79,7 @@ underline  Documentation
 Use the `t` template tag to style parts of one text element:
 
 ```typescript
-import { TextRenderable, t, bold, underline, fg, bg, italic } from "@opentui/core"
+import { TextRenderable, t, bold, underline, fg, bg, italic } from "@romatui/core"
 
 const richText = new TextRenderable(renderer, {
   id: "rich",
@@ -90,7 +90,7 @@ const richText = new TextRenderable(renderer, {
 ### Available style functions
 
 ```typescript
-import { t, bold, dim, italic, underline, blink, reverse, strikethrough, fg, bg } from "@opentui/core"
+import { t, bold, dim, italic, underline, blink, reverse, strikethrough, fg, bg } from "@romatui/core"
 
 // Basic attributes
 t`${bold("bold text")}`
@@ -187,7 +187,7 @@ const nonSelectable = new TextRenderable(renderer, {
 ## Example: status bar
 
 ```typescript
-import { TextRenderable, BoxRenderable, t, bold, fg } from "@opentui/core"
+import { TextRenderable, BoxRenderable, t, bold, fg } from "@romatui/core"
 
 const statusBar = new BoxRenderable(renderer, {
   position: "absolute",

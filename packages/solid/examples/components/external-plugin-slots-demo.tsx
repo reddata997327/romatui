@@ -3,14 +3,14 @@ import { dirname, join } from "node:path"
 import process from "node:process"
 import { pathToFileURL } from "node:url"
 import "./external-plugin-runtime"
-import { createSlotRegistry } from "@opentui/core"
-import { Slot, type SlotMode, type SolidPlugin, useKeyboard, useRenderer } from "@opentui/solid"
+import { createSlotRegistry } from "@romatui/core"
+import { Slot, type SlotMode, type SolidPlugin, useKeyboard, useRenderer } from "@romatui/solid"
 import { createEffect, createMemo, createSignal, on, onCleanup, onMount, Show, type JSX } from "solid-js"
 import { resolveExternalPluginCandidates } from "./external-plugin-path.js"
 
 const STATUSBAR_LABEL = "host-status"
 const SIDEBAR_SECTION = "external-plugins"
-const EXTERNAL_PLUGIN_PATH_ENV = "OPENTUI_SOLID_EXTERNAL_PLUGIN_PATH"
+const EXTERNAL_PLUGIN_PATH_ENV = "ROMATUI_SOLID_EXTERNAL_PLUGIN_PATH"
 const EXTERNAL_PLUGIN_PACKAGE_JSON = "package.json"
 const MAX_INSTALL_OUTPUT_LENGTH = 1200
 const BUN_INSTALL_COMMAND = ["install", "--no-save"]

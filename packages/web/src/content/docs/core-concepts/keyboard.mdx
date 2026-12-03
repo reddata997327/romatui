@@ -8,7 +8,7 @@ skill:
 
 # Keyboard input
 
-Use direct renderer `KeyEvent` listeners for simple app-wide input. Use component key bindings for local behavior. Use [`@opentui/keymap`](/docs/keymap/overview) for layers, commands, discovery, and key sequences.
+Use direct renderer `KeyEvent` listeners for simple app-wide input. Use component key bindings for local behavior. Use [`@romatui/keymap`](/docs/keymap/overview) for layers, commands, discovery, and key sequences.
 
 These levels can coexist, but they have different ownership and cleanup rules.
 
@@ -17,7 +17,7 @@ These levels can coexist, but they have different ownership and cleanup rules.
 `renderer.keyInput` emits parsed `keypress`, `keyrelease`, and `paste` events.
 
 ```typescript
-import { type KeyEvent, createCliRenderer } from "@opentui/core"
+import { type KeyEvent, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -83,7 +83,7 @@ See [Interaction, focus, and selection](/docs/core-concepts/interaction) for foc
 Input, Textarea, Select, and TabSelect expose `keyBindings` for local actions. These four components also accept `keyAliasMap`.
 
 ```typescript
-import { TextareaRenderable, createCliRenderer } from "@opentui/core"
+import { TextareaRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const editor = new TextareaRenderable(renderer, {
@@ -111,7 +111,7 @@ Read [Input](/docs/components/input) and [Textarea](/docs/components/textarea) f
 
 Direct listeners become difficult to manage when shortcuts depend on focus, mode, priority, or a sequence prefix.
 
-`@opentui/keymap` adds scoped layers, named commands, multi-stroke sequences, active-key queries, and command metadata. Its OpenTUI host reads the renderer's focused renderable.
+`@romatui/keymap` adds scoped layers, named commands, multi-stroke sequences, active-key queries, and command metadata. Its RomaTui host reads the renderer's focused renderable.
 
 Keymap can consume a matched event before the focused component receives it. Read the [Keymap guide](/docs/keymap/overview) for dispatch and disposal.
 
@@ -120,7 +120,7 @@ Keymap can consume a matched event before the focused component receives it. Rea
 Paste is terminal input. It is not a read from the host clipboard.
 
 ```typescript
-import { type PasteEvent, createCliRenderer } from "@opentui/core"
+import { type PasteEvent, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const decoder = new TextDecoder()

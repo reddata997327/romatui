@@ -1,5 +1,5 @@
-import { BoxRenderable, KeyEvent, type Renderable } from "@opentui/core"
-import { createOpenTuiKeymap, createDefaultOpenTuiKeymap, createOpenTuiKeymapHost } from "../opentui.js"
+import { BoxRenderable, KeyEvent, type Renderable } from "@romatui/core"
+import { createOpenTuiKeymap, createDefaultOpenTuiKeymap, createOpenTuiKeymapHost } from "../romatui.js"
 import * as addons from "../addons/index.js"
 import {
   type ActiveKey,
@@ -12,7 +12,7 @@ import {
   type ReactiveMatcher,
   type WarningEvent,
 } from "../index.js"
-import { type TestRenderer } from "@opentui/core/testing"
+import { type TestRenderer } from "@romatui/core/testing"
 import { type DiagnosticHarness } from "./diagnostic-harness.js"
 
 export type OpenTuiKeymap = Keymap<Renderable, KeyEvent>

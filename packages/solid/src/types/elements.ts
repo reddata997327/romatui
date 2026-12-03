@@ -30,7 +30,7 @@ import type {
   TextRenderable,
   VideoRenderable,
   VideoRenderableOptions,
-} from "@opentui/core"
+} from "@romatui/core"
 import type { Ref } from "solid-js"
 import type { JSX } from "../../jsx-runtime.js"
 
@@ -204,7 +204,7 @@ export type ExtendedIntrinsicElements<TComponentCatalogue extends Record<string,
  * Global augmentation interface for extended components
  * This will be augmented by user code using module augmentation
  */
-export interface OpenTUIComponents {
+export interface RomaTuiComponents {
   [componentName: string]: RenderableConstructor
 }
 

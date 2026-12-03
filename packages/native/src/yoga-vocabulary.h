@@ -1,7 +1,7 @@
-#ifndef OPENTUI_YOGA_VOCABULARY_H
-#define OPENTUI_YOGA_VOCABULARY_H
+#ifndef ROMATUI_YOGA_VOCABULARY_H
+#define ROMATUI_YOGA_VOCABULARY_H
 
-#include "../include/opentui.h"
+#include "../include/romatui.h"
 #include <yoga/YGEnums.h>
 
 /* Keep the checked vocabulary tied to the Yoga values passed across the bridge. */

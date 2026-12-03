@@ -395,7 +395,7 @@ fn attachWithAllocationFailures(allocator: std.mem.Allocator) !void {
     try testing.expectEqualStrings("sa", &bytes);
     const queued = value.getStats();
     const result = owner.attachSessionRenderer(id, 4, 2, .{ .forwarded_env = &.{
-        .{ .key = "OPENTUI_FORCE_WCWIDTH", .value = "1" },
+        .{ .key = "ROMATUI_FORCE_WCWIDTH", .value = "1" },
         .{ .key = "COLORTERM", .value = "truecolor" },
     } });
     try testing.expect(value == try owner.raw().getSession(id));

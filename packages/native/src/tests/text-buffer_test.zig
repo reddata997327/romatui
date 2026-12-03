@@ -176,7 +176,7 @@ test "TextBuffer tab width changes preserve large tab-free Unicode and update on
     var tb = try TextBuffer.init(std.testing.allocator, &pools.graphemes, &pools.links, .unicode);
     defer tb.deinit();
 
-    const unit = "OpenTUI text: 世界🙂 ";
+    const unit = "RomaTui text: 世界🙂 ";
     const repeat_count = 4096;
     const tab_free = try std.testing.allocator.alloc(u8, unit.len * repeat_count);
     defer std.testing.allocator.free(tab_free);

@@ -5,18 +5,18 @@ description: Resolve native crash addresses with matching release symbols
 
 # Native crash debugging
 
-Download `opentui-symbols-v<VERSION>-<platform>-<arch>[-musl].zip` from the matching
-[GitHub Release](https://github.com/anomalyco/opentui/releases). Use the exact version, architecture, and Linux libc.
+Download `romatui-symbols-v<VERSION>-<platform>-<arch>[-musl].zip` from the matching
+[GitHub Release](https://github.com/anomalyco/romatui/releases). Use the exact version, architecture, and Linux libc.
 Older releases may not have symbol archives. A separately compiled Debug build has different code and cannot substitute.
 
 ## Load the symbols
 
-- **Linux:** place `libopentui.so.debug` beside the matching library or in its `.debug` subdirectory.
+- **Linux:** place `libromatui.so.debug` beside the matching library or in its `.debug` subdirectory.
   GDB finds it through `.gnu_debuglink`; the ELF build IDs also match.
   Use `gdb /path/to/executable /path/to/core` for a core dump.
-- **macOS:** load `libopentui.dylib.dSYM` with LLDB's `target symbols add /path/to/libopentui.dylib.dSYM`.
+- **macOS:** load `libromatui.dylib.dSYM` with LLDB's `target symbols add /path/to/libromatui.dylib.dSYM`.
   Check matching UUIDs with `dwarfdump --uuid`.
-- **Windows:** add the directory containing `opentui.pdb` to the debugger's symbol path and reload symbols.
+- **Windows:** add the directory containing `romatui.pdb` to the debugger's symbol path and reload symbols.
   Its GUID and age must match the DLL's CodeView record.
 
 Each archive's `manifest.json` records the version, target/ABI, source commit, binary identity, and symbol checksums.
@@ -24,7 +24,7 @@ The binary checksum is **before signing**; Windows signing changes that checksum
 
 ## Report a crash
 
-Include the OpenTUI and runtime versions, OS/architecture/libc, reproduction steps, and a native trace or core/minidump.
+Include the RomaTui and runtime versions, OS/architecture/libc, reproduction steps, and a native trace or core/minidump.
 Raw addresses need module identities and load addresses to account for ASLR. Symbols do not capture crashes or recover
 optimized-out variables. Inspect dumps before sharing: they can contain application data and secrets.
 

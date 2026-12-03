@@ -1,4 +1,4 @@
-export const WORKER_UNAVAILABLE = "OpenTUI tree-sitter workers are not available for this runtime yet."
+export const WORKER_UNAVAILABLE = "RomaTui tree-sitter workers are not available for this runtime yet."
 
 export interface WorkerMessageEvent<T = unknown> {
   readonly data: T
@@ -67,7 +67,7 @@ interface WorkerRuntimeBridge {
 
 type GlobalWithWorker = typeof globalThis & {
   Worker?: PlatformWorkerConstructor
-  __opentuiWorkerMessageBridge?: true
+  __romatuiWorkerMessageBridge?: true
   close?: () => void
   postMessage?: (value: unknown) => void
 }
@@ -258,7 +258,7 @@ function createWorkerBootstrapSource(specifier: string): string {
 
     globalThis.self ??= globalThis
     globalThis.postMessage ??= (value) => parentPort?.postMessage(value)
-    globalThis.__opentuiWorkerMessageBridge = true
+    globalThis.__romatuiWorkerMessageBridge = true
     Object.defineProperty(globalThis, "onmessage", {
       configurable: true,
       get: () => messageHandler,
@@ -319,7 +319,7 @@ function isRuntimeSpecifier(specifier: string): boolean {
 
 function loadWorkerRuntime(node: NodeWorkerThreadsModule | undefined): WorkerRuntimeBridge | undefined {
   if (node?.parentPort && node.isMainThread === false) {
-    if (globalWithWorker.__opentuiWorkerMessageBridge) {
+    if (globalWithWorker.__romatuiWorkerMessageBridge) {
       return createGlobalWorkerRuntimeBridge()
     }
 

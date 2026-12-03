@@ -55,10 +55,10 @@ This spec describes the startup flow for `createCliRenderer()` with `testing !==
 
 - Remote callers must explicitly provide any local terminal environment they want native detection to use via `forwardEnvKeys` or equivalent forwarding. Auto-detected remote sessions do not use the remote process environment for terminal capability heuristics.
 
-- Terminals are not required to answer `XTVERSION`. If no `TMUX` env was forwarded and `XTVERSION` never arrives, OpenTUI cannot infer tmux and will use non-tmux palette query behavior.
+- Terminals are not required to answer `XTVERSION`. If no `TMUX` env was forwarded and `XTVERSION` never arrives, RomaTui cannot infer tmux and will use non-tmux palette query behavior.
 
-- Nested tmux is not modeled. OpenTUI currently treats tmux as a single layer and does not distinguish local tmux, remote tmux, or local-plus-remote nested tmux sessions.
+- Nested tmux is not modeled. RomaTui currently treats tmux as a single layer and does not distinguish local tmux, remote tmux, or local-plus-remote nested tmux sessions.
 
-- tmux can be detected from `TMUX`, `TERM` beginning with `tmux`, or `TERM_PROGRAM=tmux`. tmux version is only available from environment variables when `TERM_PROGRAM=tmux` and `TERM_PROGRAM_VERSION` are present. Otherwise, version-sensitive behavior depends on `XTVERSION`; without either, OpenTUI cannot reliably choose legacy tmux passthrough versus tmux 3.6 native OSC 4 handling.
+- tmux can be detected from `TMUX`, `TERM` beginning with `tmux`, or `TERM_PROGRAM=tmux`. tmux version is only available from environment variables when `TERM_PROGRAM=tmux` and `TERM_PROGRAM_VERSION` are present. Otherwise, version-sensitive behavior depends on `XTVERSION`; without either, RomaTui cannot reliably choose legacy tmux passthrough versus tmux 3.6 native OSC 4 handling.
 
 - The palette query strategy assumes one effective terminal path. It does not support independently reasoning about a remote server terminal, a transport, and a local outer terminal.

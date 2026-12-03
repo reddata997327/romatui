@@ -23,14 +23,14 @@ Start with [Plugin slots](/docs/plugins/slots) for the shared registry, mode, or
 plugins directly with `registry.register()`. Unlike Core, React does not need a registration wrapper or managed
 renderable ownership hooks.
 
-React hosts use `@opentui/react/runtime-plugin-support` when contributions come from Bun runtime-loaded TSX modules.
+React hosts use `@romatui/react/runtime-plugin-support` when contributions come from Bun runtime-loaded TSX modules.
 See [Load plugins and modules at runtime](/docs/extend/runtime-plugins) for setup and module maps.
 
 ## Basic usage
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createReactSlotRegistry, createRoot, Slot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createReactSlotRegistry, createRoot, Slot } from "@romatui/react"
 
 type Slots = {
   statusbar: { user: string }
@@ -137,4 +137,4 @@ node hooks.
 
 ## Example
 
-See the [React slot failure example](https://github.com/anomalyco/opentui/blob/main/packages/react/examples/plugin-slots-errors.tsx).
+See the [React slot failure example](https://github.com/anomalyco/romatui/blob/main/packages/react/examples/plugin-slots-errors.tsx).

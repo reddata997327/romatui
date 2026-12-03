@@ -104,7 +104,7 @@ test("rejects a file name that is not a version", () => {
 
 test("docsLinks lists each linked page once, without fragments or queries", () => {
   expect(
-    docsLinks("[a](/docs/x#y) [b](/docs/x?path=1) [c](/docs) [d](https://opentui.com/docs/z) [e](/docsearch)"),
+    docsLinks("[a](/docs/x#y) [b](/docs/x?path=1) [c](/docs) [d](https://romatui.com/docs/z) [e](/docsearch)"),
   ).toEqual(["/docs/x", "/docs"])
 })
 

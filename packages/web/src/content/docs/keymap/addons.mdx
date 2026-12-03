@@ -1,26 +1,26 @@
 ---
 title: Built-in keymap addons
-description: Add shipped parsers, fields, sequences, diagnostics, and OpenTUI integrations
+description: Add shipped parsers, fields, sequences, diagnostics, and RomaTui integrations
 ---
 
 # Built-in keymap addons
 
-The Keymap engine starts bare. Shipped addons install parser, field, sequence, command, diagnostic, and OpenTUI
+The Keymap engine starts bare. Shipped addons install parser, field, sequence, command, diagnostic, and RomaTui
 behavior through the public engine APIs.
 
-Import universal addons from `@opentui/keymap/addons`:
+Import universal addons from `@romatui/keymap/addons`:
 
 ```ts
-import { registerDefaultKeys, registerEnabledFields, registerMetadataFields } from "@opentui/keymap/addons"
+import { registerDefaultKeys, registerEnabledFields, registerMetadataFields } from "@romatui/keymap/addons"
 ```
 
-Import OpenTUI addons from `@opentui/keymap/addons/opentui`:
+Import RomaTui addons from `@romatui/keymap/addons/romatui`:
 
 ```ts
-import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@opentui/keymap/addons/opentui"
+import { registerBaseLayoutFallback, registerManagedTextareaLayer } from "@romatui/keymap/addons/romatui"
 ```
 
-The OpenTUI entry point re-exports every universal addon and adds its terminal integrations.
+The RomaTui entry point re-exports every universal addon and adds its terminal integrations.
 
 ## Registration and cleanup
 
@@ -35,7 +35,7 @@ Adding the first resolver can recompile an existing layer, but registering it fi
 
 When one feature uses several addons, dispose its layer first. Then dispose its addons in reverse registration order.
 
-The default OpenTUI and HTML keymap factories already install `registerDefaultKeys()`, `registerEnabledFields()`, and
+The default RomaTui and HTML keymap factories already install `registerDefaultKeys()`, `registerEnabledFields()`, and
 `registerMetadataFields()`. Do not install another copy unless another owner also holds and disposes that registration.
 
 ## Universal addons
@@ -121,7 +121,7 @@ They share one analyzer registration per keymap through reference-counted resour
 Register an ex command with a colon-prefixed name or `namespace: "excommands"`.
 
 ```ts
-import { registerExCommands } from "@opentui/keymap/addons"
+import { registerExCommands } from "@romatui/keymap/addons"
 
 registerExCommands(keymap)
 
@@ -169,9 +169,9 @@ The disposer removes the resolver, then the transformer, and then the field comp
 | `NeovimDisambiguationOptions`         | Ambiguity timeout configuration.          |
 | `TimedLeaderOptions`                  | Timed leader configuration.               |
 
-## OpenTUI addons
+## RomaTui addons
 
-`@opentui/keymap/addons/opentui` re-exports all universal values and types.
+`@romatui/keymap/addons/romatui` re-exports all universal values and types.
 It adds the values and types in this section.
 
 ### Base-layout fallback
@@ -266,7 +266,7 @@ The entry point exports `EditBufferCommandName`, `EditBufferCommandOptions`, and
 | `select-all`              | `input.select.all`              | Select all                  |
 | `submit`                  | `input.submit`                  | Submit                      |
 
-Generated key bindings come from `defaultTextareaKeyBindings` in `@opentui/core`.
+Generated key bindings come from `defaultTextareaKeyBindings` in `@romatui/core`.
 `createTextareaBindings()` places overrides before those defaults, so an override wins by key binding order.
 
 See [Textarea](/docs/components/textarea) for component behavior.
@@ -276,5 +276,5 @@ See [Textarea](/docs/components/textarea) for component behavior.
 - [Keymap](/docs/keymap/overview) explains when to use the package.
 - [Core keymap API](/docs/keymap/core) defines engine registration and ordering.
 - [Custom keymap addons](/docs/keymap/custom-addons) defines addon callbacks and lifecycle rules.
-- [Textarea](/docs/components/textarea) defines the OpenTUI component.
+- [Textarea](/docs/components/textarea) defines the RomaTui component.
 - [Testing](/docs/core-concepts/testing) covers renderer and input tests.

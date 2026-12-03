@@ -44,7 +44,7 @@ for (const kind of ["text", "textarea"] as const) {
     // Fixed expectations from the former TypeScript Yoga measurement functions.
     test.each([
       ["char", "ABCDEFGHIJKLMNOPQRST", 20, 1],
-      ["word", "Hello wonderful world from OpenTUI", 34, 1],
+      ["word", "Hello wonderful world from RomaTui", 34, 1],
       ["none", "Short\nAVeryLongLineHere\nMedium", 17, 3],
       ["char", "", 1, 1],
     ] as const)("%s wrap measures %j", async (wrapMode, content, width, height) => {

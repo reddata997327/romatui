@@ -1,4 +1,4 @@
-import { type ReactPlugin } from "@opentui/react"
+import { type ReactPlugin } from "@romatui/react"
 import { ExternalSidebarPanel, ExternalStatusCard } from "./slot-components.tsx"
 
 export type ExternalPluginSlots = {

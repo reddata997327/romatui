@@ -8,7 +8,7 @@ import { API_MODIFIERS, compareText } from "../../src/lib/api-history"
 // declaration syntax, so the output does not depend on external packages such as three or react.
 
 export interface EntryPoint {
-  /** The npm specifier, for example `@opentui/core/testing`. */
+  /** The npm specifier, for example `@romatui/core/testing`. */
   module: string
   /** The absolute path of the declaration file. */
   file: string
@@ -33,7 +33,7 @@ interface PackageManifest {
 }
 
 // The `types` target of one exports-map value. A bare string target that names a declaration file also
-// serves types (early @opentui/solid releases map `./jsx-runtime` straight to `./jsx-runtime.d.ts`).
+// serves types (early @romatui/solid releases map `./jsx-runtime` straight to `./jsx-runtime.d.ts`).
 function typesTarget(value: unknown): string | undefined {
   if (typeof value === "string") return value.endsWith(".d.ts") ? value : undefined
   if (Array.isArray(value)) {

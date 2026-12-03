@@ -1,11 +1,11 @@
 {
-  "name": "@opentui/qrcode",
+  "name": "@romatui/qrcode",
   "version": "0.9.13",
-  "description": "QR code encoder and renderable for OpenTUI",
+  "description": "QR code encoder and renderable for RomaTui",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anomalyco/opentui",
+    "url": "https://github.com/anomalyco/romatui",
     "directory": "packages/qrcode"
   },
   "module": "src/index.ts",
@@ -28,27 +28,27 @@
   },
   "scripts": {
     "build": "bun scripts/build.ts",
-    "publish": "bun ../../scripts/npm-publish.ts publish @opentui/qrcode",
+    "publish": "bun ../../scripts/npm-publish.ts publish @romatui/qrcode",
     "test": "bun test"
   },
   "dependencies": {
-    "@opentui/core": "workspace:*"
+    "@romatui/core": "workspace:*"
   },
   "peerDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*"
+    "@romatui/react": "workspace:*",
+    "@romatui/solid": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@opentui/react": {
+    "@romatui/react": {
       "optional": true
     },
-    "@opentui/solid": {
+    "@romatui/solid": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@opentui/react": "workspace:*",
-    "@opentui/solid": "workspace:*",
+    "@romatui/react": "workspace:*",
+    "@romatui/solid": "workspace:*",
     "@types/bun": "1.4.1",
     "@types/node": "^24.0.0",
     "typescript": "^5"

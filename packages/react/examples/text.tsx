@@ -1,5 +1,5 @@
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
 
 export function App() {
   return (
@@ -33,8 +33,8 @@ export function App() {
       {"\n"}
       Hyperlinks:{"\n"}
       <u>
-        <a href="https://opentui.com" fg="blue">
-          opentui.com
+        <a href="https://romatui.com" fg="blue">
+          romatui.com
         </a>
       </u>{" "}
       - Click if your terminal supports OSC 8{"\n"}

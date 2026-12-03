@@ -153,7 +153,7 @@ function prefixOf(target: Target): string {
 }
 
 function isBuilt(target: Target): boolean {
-  const marker = join(prefixOf(target), "opentui-build")
+  const marker = join(prefixOf(target), "romatui-build")
   return (
     existsSync(join(prefixOf(target), "lib", "libavcodec.a")) &&
     existsSync(marker) &&
@@ -247,10 +247,10 @@ function buildTarget(target: Target): void {
   run("make", [`-j${Math.max(1, availableParallelism())}`], build)
   run("make", ["install"], build)
   installObjects(build, prefix)
-  writeFileSync(join(prefix, "opentui-build"), BUILD_REVISION)
+  writeFileSync(join(prefix, "romatui-build"), BUILD_REVISION)
 }
 
-// Zig stores static archives inside libopentui.a as nested members that other linkers cannot read, so
+// Zig stores static archives inside libromatui.a as nested members that other linkers cannot read, so
 // build.zig links these objects instead. objects.txt lists them relative to the prefix.
 function installObjects(build: string, prefix: string): void {
   const objects: string[] = []

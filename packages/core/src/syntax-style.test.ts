@@ -69,7 +69,7 @@ describe("NativeSyntaxStyle", () => {
     const ids = new Map<string, number>()
     const definitions = new Map<string, StyleDefinition>()
     const merged = new Set<string>()
-    const symbols = (owner.renderLib as unknown as { opentui: { symbols: Record<string, () => number> } }).opentui
+    const symbols = (owner.renderLib as unknown as { romatui: { symbols: Record<string, () => number> } }).romatui
       .symbols
     const register = spyOn(symbols, "ot_syntax_style_register")
     const fields = nativeLayouts.ot_editor_style.fields

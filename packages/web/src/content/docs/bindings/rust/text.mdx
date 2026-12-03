@@ -15,7 +15,7 @@ Give a widget a filetype and it highlights its text as that language:
 let source = Code::new(&app).filetype("rust").line_numbers(true).grow(1.0);
 source.set_code(std::fs::read_to_string("src/main.rs")?);
 // Extensions, file names, and fence tags resolve too.
-source.filetype(opentui::syntax::filetype_for_path("app.tsx"));
+source.filetype(romatui::syntax::filetype_for_path("app.tsx"));
 ```
 
 `Diff` and `Textarea` take a filetype the same way.
@@ -32,7 +32,7 @@ To give many widgets one theme, build it once and pass clones of its `Arc`, so n
 
 ```rust
 use std::sync::Arc;
-use opentui::syntax::SyntaxTheme;
+use romatui::syntax::SyntaxTheme;
 
 let theme = Arc::new(SyntaxTheme::from_theme(&app.theme()).style("keyword", Style::new().fg(Color::RED)));
 let doc = Markdown::new(&app).syntax_theme(Arc::clone(&theme));
@@ -51,7 +51,7 @@ To add another language, register its grammar with `syntax::register`.
 Any `tree-sitter-*` crate provides what it needs:
 
 ```rust
-use opentui::syntax::{Grammar, register};
+use romatui::syntax::{Grammar, register};
 register(
     "python",
     Grammar::new(tree_sitter_python::LANGUAGE, tree_sitter_python::HIGHLIGHTS_QUERY),

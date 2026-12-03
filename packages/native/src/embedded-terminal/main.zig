@@ -43,7 +43,7 @@ const StreamHandler = struct {
         if (action == .set_mode or action == .reset_mode or action == .restore_mode) {
             if (value.mode == .@"132_column") return;
         }
-        // Ghostty answers and stores Kitty drag and drop commands without a drop effect; OpenTUI has none.
+        // Ghostty answers and stores Kitty drag and drop commands without a drop effect; RomaTui has none.
         if (action == .kitty_dnd) return;
         self.base.vt(action, value);
     }
@@ -249,7 +249,7 @@ pub const EmbeddedTerminal = struct {
             .padding = .{},
         };
         var options = ghostty.MouseEncodeOptions.fromTerminal(&self.terminal, size);
-        // OpenTUI receives terminal-cell coordinates, not physical pixels.
+        // RomaTui receives terminal-cell coordinates, not physical pixels.
         if (options.format == .sgr_pixels) return self.allocator.alloc(u8, 0);
         options.any_button_pressed = mouse.any_button_pressed;
         options.last_cell = &self.mouse_last_cell;

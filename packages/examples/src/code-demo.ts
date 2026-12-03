@@ -8,10 +8,10 @@ import {
   type ParsedKey,
   ScrollBoxRenderable,
   LineNumberRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { parseColor } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
+import { parseColor } from "@romatui/core"
+import { SyntaxStyle } from "@romatui/core"
 
 // Code examples to cycle through
 const examples = [
@@ -119,11 +119,11 @@ function TodoApp() {
   {
     name: "Markdown",
     filetype: "markdown" as const,
-    code: `# OpenTUI Documentation
+    code: `# RomaTui Documentation
 
 ## Getting Started
 
-OpenTUI is a modern terminal UI framework built on **tree-sitter** and WebGPU.
+RomaTui is a modern terminal UI framework built on **tree-sitter** and WebGPU.
 
 ### Features
 
@@ -135,13 +135,13 @@ OpenTUI is a modern terminal UI framework built on **tree-sitter** and WebGPU.
 ### Installation
 
 \`\`\`bash
-bun install opentui
+bun install romatui
 \`\`\`
 
 ### Quick Example
 
 \`\`\`typescript
-import { createCliRenderer, BoxRenderable } from 'opentui';
+import { createCliRenderer, BoxRenderable } from 'romatui';
 
 const renderer = await createCliRenderer();
 const box = new BoxRenderable(renderer, {
@@ -169,7 +169,7 @@ CJK: 알겠습니다. Task 에이전트에 ktlint + detekt 검사를 위임하�
 
 ---
 
-For more info, visit [github.com/opentui](https://github.com)`,
+For more info, visit [github.com/romatui](https://github.com)`,
   },
   {
     name: "Zig",

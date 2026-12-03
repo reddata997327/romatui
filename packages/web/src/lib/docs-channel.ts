@@ -5,7 +5,7 @@ import { REPO_ROOT } from "./repo-root"
 
 // The site serves documentation in two channels, like go.dev and tip.golang.org. /docs documents the latest
 // release and /docs/next documents the main branch. A page's channel follows from its URL (pageChannel). A build
-// renders the channel that OPENTUI_DOCS_CHANNEL names, or both from the working tree, as in development;
+// renders the channel that ROMATUI_DOCS_CHANNEL names, or both from the working tree, as in development;
 // scripts/build-site.ts builds each channel from its own sources and merges them. Sources and the docs index use
 // logical /docs URLs; pages map them to their channel with channelUrl().
 
@@ -39,12 +39,12 @@ const DOC_REDIRECTS: Record<string, string> = {
 
 const VERSION = /^\d+\.\d+\.\d+$/
 
-/** The channels a build renders: the one OPENTUI_DOCS_CHANNEL names, or both. */
+/** The channels a build renders: the one ROMATUI_DOCS_CHANNEL names, or both. */
 export function buildChannels(env: Record<string, string | undefined> = process.env): DocsChannel[] {
-  const id = env.OPENTUI_DOCS_CHANNEL
+  const id = env.ROMATUI_DOCS_CHANNEL
   if (!id) return [docsChannel("stable", env), docsChannel("next", env)]
   if (id !== "stable" && id !== "next") {
-    throw new Error(`OPENTUI_DOCS_CHANNEL must be "stable" or "next", not "${id}"`)
+    throw new Error(`ROMATUI_DOCS_CHANNEL must be "stable" or "next", not "${id}"`)
   }
   return [docsChannel(id, env)]
 }
@@ -63,10 +63,10 @@ export function pageChannel(path: string, env: Record<string, string | undefined
   return docsChannel(next ? "next" : "stable", env)
 }
 
-/** A channel, with the release from OPENTUI_DOCS_RELEASE or the version in this checkout. */
+/** A channel, with the release from ROMATUI_DOCS_RELEASE or the version in this checkout. */
 export function docsChannel(id: DocsChannelId, env: Record<string, string | undefined> = process.env): DocsChannel {
-  const release = env.OPENTUI_DOCS_RELEASE || coreVersion()
-  if (!VERSION.test(release)) throw new Error(`OPENTUI_DOCS_RELEASE must be a version such as 0.5.17, not "${release}"`)
+  const release = env.ROMATUI_DOCS_RELEASE || coreVersion()
+  if (!VERSION.test(release)) throw new Error(`ROMATUI_DOCS_RELEASE must be a version such as 0.5.17, not "${release}"`)
   return { id, base: DOCS_CHANNEL_BASES[id], release }
 }
 
@@ -79,14 +79,14 @@ export function channelLinks(html: string, channel: Pick<DocsChannel, "base">): 
 
 /**
  * Whether a channel has a documentation page at a logical URL. scripts/build-site.ts lists both channels' pages
- * in the file that OPENTUI_DOCS_PAGES names; without it, as in development, every page counts as present.
+ * in the file that ROMATUI_DOCS_PAGES names; without it, as in development, every page counts as present.
  */
 export function channelHasPage(
   id: DocsChannelId,
   logicalUrl: string,
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  const pages = channelPages(env.OPENTUI_DOCS_PAGES)
+  const pages = channelPages(env.ROMATUI_DOCS_PAGES)
   return pages ? pages[id].has(logicalUrl) : true
 }
 

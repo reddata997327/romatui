@@ -8,7 +8,7 @@ import {
   createCliRenderer,
   createMarkdownCodeBlockRenderer,
   type MarkdownCodeBlockRenderer,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 interface TaskFlowStep {
@@ -24,7 +24,7 @@ interface TaskFlowDocument {
 
 const markdownContent = `# Markdown Code Block Renderers
 
-This markdown document contains a fenced \`taskflow\` block. The source stays plain text, but the markdown renderer swaps that single language into a custom OpenTUI widget.
+This markdown document contains a fenced \`taskflow\` block. The source stays plain text, but the markdown renderer swaps that single language into a custom RomaTui widget.
 
 \`\`\`taskflow
 title Ship markdown plug-ins

@@ -11,7 +11,7 @@
     "width": 1920,
     "height": 1080,
     "hasAudio": true,
-    "description": "base ui + shadcn/ui, but for OpenTUI terminal interfaces"
+    "description": "base ui + shadcn/ui, but for RomaTui terminal interfaces"
   },
   {
     "slug": "editor",
@@ -25,7 +25,7 @@
     "width": 1736,
     "height": 1080,
     "hasAudio": false,
-    "description": "Druk, a terminal code editor with keyboard and mouse control, built with OpenTUI"
+    "description": "Druk, a terminal code editor with keyboard and mouse control, built with RomaTui"
   },
   {
     "slug": "3d",
@@ -39,7 +39,7 @@
     "width": 2462,
     "height": 1818,
     "hasAudio": true,
-    "description": "OpenTUI 3D rendering and recent renderer features"
+    "description": "RomaTui 3D rendering and recent renderer features"
   },
   {
     "slug": "audio",
@@ -53,7 +53,7 @@
     "width": 1998,
     "height": 1362,
     "hasAudio": true,
-    "description": "Live audio streaming in OpenTUI"
+    "description": "Live audio streaming in RomaTui"
   },
   {
     "slug": "images",
@@ -67,7 +67,7 @@
     "width": 2128,
     "height": 1592,
     "hasAudio": true,
-    "description": "OpenTUI image elements using Kitty graphics, Sixel, and block-character fallbacks"
+    "description": "RomaTui image elements using Kitty graphics, Sixel, and block-character fallbacks"
   },
   {
     "slug": "video",
@@ -81,6 +81,6 @@
     "width": 1954,
     "height": 1954,
     "hasAudio": true,
-    "description": "Video frames and audio rendered as an animated dot grid in OpenTUI"
+    "description": "Video frames and audio rendered as an animated dot grid in RomaTui"
   }
 ]

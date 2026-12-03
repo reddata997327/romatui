@@ -1,4 +1,4 @@
-// The API history of the published @opentui packages and the C ABI, read from the api/<version>.txt files at
+// The API history of the published @romatui packages and the C ABI, read from the api/<version>.txt files at
 // the repository root. Each file lists the API features that a release added (`+`) and removed (`-`)
 // relative to the release on its `base` line. See api/README.md for the format.
 
@@ -41,7 +41,7 @@ export interface ApiKeyHistory {
 export const API_MODIFIERS = ["deprecated", "static", "protected", "abstract", "readonly"] as const
 
 /** The module of the C ABI's features. */
-export const C_MODULE = "opentui.h"
+export const C_MODULE = "romatui.h"
 
 export const API_KINDS = [
   "class",
@@ -100,7 +100,7 @@ function skipGroup(text: string, start: number): number {
   throw new Error(`Unterminated name in API feature: ${text}`)
 }
 
-// The end of a dotted name such as `Yoga.Node.create`, `OpenTUIComponents."qr-code"`, or
+// The end of a dotted name such as `Yoga.Node.create`, `RomaTuiComponents."qr-code"`, or
 // `Foo.[Symbol.iterator]`. The signature starts after it.
 function nameEnd(text: string): number {
   let index = 0

@@ -5,7 +5,7 @@ description: Configure and query the host-independent Keymap engine
 
 # Core keymap API
 
-`@opentui/keymap` exports the host-independent engine, key stringifiers, and shared types.
+`@romatui/keymap` exports the host-independent engine, key stringifiers, and shared types.
 This page defines its registration, dispatch, query, event, and extension behavior.
 
 The [Keymap hosts](/docs/keymap/hosts) page owns the `KeymapHost` contract and built-in adapters.
@@ -15,7 +15,7 @@ The [Keymap hosts](/docs/keymap/hosts) page owns the `KeymapHost` contract and b
 Pass a live host to `Keymap`:
 
 ```ts
-import { Keymap, type KeymapHost } from "@opentui/keymap"
+import { Keymap, type KeymapHost } from "@romatui/keymap"
 
 function createKeymap(host: KeymapHost<object>) {
   return new Keymap(host)
@@ -142,7 +142,7 @@ Invalid entries produce an error diagnostic and do not register.
 
 ## Default key syntax
 
-The core has no fixed string syntax. `registerDefaultKeys()` from `@opentui/keymap/addons` installs the shared parser
+The core has no fixed string syntax. `registerDefaultKeys()` from `@romatui/keymap/addons` installs the shared parser
 and the canonical event matcher.
 
 The default parser accepts these forms:
@@ -446,7 +446,7 @@ The shipped `registerNeovimDisambiguation()` resolver applies a timeout.
 The root exports `stringifyKeyStroke()` and `stringifyKeySequence()`.
 
 ```ts
-import { stringifyKeySequence, stringifyKeyStroke } from "@opentui/keymap"
+import { stringifyKeySequence, stringifyKeyStroke } from "@romatui/keymap"
 ```
 
 Canonical output orders modifiers as `ctrl`, `shift`, `meta`, `super`, and `hyper`.
@@ -507,8 +507,8 @@ Do not add or remove layers, parsers, tokens, resolvers, or similar engine struc
 After host destruction, host-backed reads such as `getActiveKeys()` throw.
 Runtime data and registered command metadata remain readable.
 
-Use `@opentui/keymap/testing` for a fake host and diagnostic capture.
-See [Testing](/docs/core-concepts/testing) for the broader OpenTUI test strategy.
+Use `@romatui/keymap/testing` for a fake host and diagnostic capture.
+See [Testing](/docs/core-concepts/testing) for the broader RomaTui test strategy.
 
 ## Related pages
 

@@ -1,5 +1,5 @@
-//! Writes a copy of a Windows opentui-static.lib that Microsoft's linker links
-//! too. OpenTUI's Windows objects are built for MinGW: Yoga needs Zig's libc++,
+//! Writes a copy of a Windows romatui-static.lib that Microsoft's linker links
+//! too. RomaTui's Windows objects are built for MinGW: Yoga needs Zig's libc++,
 //! libc++abi, and libunwind, and the Zig code and FFmpeg need compiler-rt and
 //! parts of MinGW's C runtime, none of which MSVC has. So the copy also holds
 //! the members of those archives that the library needs and that the UCRT and
@@ -159,7 +159,7 @@ pub fn main(init: std.process.Init) !void {
     // The shim again, now with a pointer for each of those functions. An /alternatename directive makes the pointer
     // stand for __imp_name only when nothing else defines it, as with libucrt.lib; an import library's own pointer,
     // in a link with the UCRT DLL or MinGW's runtime, takes precedence. A linker reads directives only from members
-    // it loads, and the Zig object, which every OpenTUI program loads, loads the shim.
+    // it loads, and the Zig object, which every RomaTui program loads, loads the shim.
     var names: std.ArrayList([]const u8) = .empty;
     var it = imported.keyIterator();
     while (it.next()) |name| try names.append(arena, name.*);

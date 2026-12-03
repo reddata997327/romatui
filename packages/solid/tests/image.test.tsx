@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "bun:test"
-import { ImageRenderable } from "@opentui/core"
+import { ImageRenderable } from "@romatui/core"
 import { createSignal, Show } from "solid-js"
 import { testRender } from "../index.js"
 

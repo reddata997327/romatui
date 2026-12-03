@@ -10,8 +10,8 @@ import {
   bold,
   fg,
   type TextTableContent,
-} from "@opentui/core"
-import { MockTreeSitterClient } from "@opentui/core/testing"
+} from "@romatui/core"
+import { MockTreeSitterClient } from "@romatui/core/testing"
 import type { DocVisualFixture } from "./shared"
 
 const foreground = RGBA.defaultForeground()

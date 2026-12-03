@@ -1,6 +1,6 @@
 import { Readable } from "node:stream"
 import { expect, spyOn, test } from "bun:test"
-import { CliRenderEvents, createCliRenderer, TextRenderable } from "@opentui/core"
+import { CliRenderEvents, createCliRenderer, TextRenderable } from "@romatui/core"
 import type { ServerChannel } from "ssh2"
 import { createSessionBridge, DEFAULT_PTY, MAX_PTY, type RendererFactory } from "../../bridge.js"
 import { runSession } from "../../run-session.js"

@@ -16,7 +16,7 @@ The renderable is not a process and not a PTY. You write child output into it. Y
 
 | Field           | Availability                 |
 | --------------- | ---------------------------- |
-| Package         | `@opentui/core`              |
+| Package         | `@romatui/core`              |
 | Core renderable | `EmbeddedTerminalRenderable` |
 | React           | Unavailable                  |
 | Solid           | Unavailable                  |
@@ -59,7 +59,7 @@ Write both `onData` sources to the child's stdin. Use `source` only when you log
 ## Draw VT output
 
 ```typescript
-import { EmbeddedTerminalRenderable, createCliRenderer } from "@opentui/core"
+import { EmbeddedTerminalRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const terminal = new EmbeddedTerminalRenderable(renderer, {
@@ -91,7 +91,7 @@ $ bun test
 Give every child output chunk to `write()`. Give every `onData` payload to the child. Resize the child from `onTerminalResize`.
 
 ```typescript
-import { EmbeddedTerminalRenderable } from "@opentui/core"
+import { EmbeddedTerminalRenderable } from "@romatui/core"
 
 function attachChild(
   terminal: EmbeddedTerminalRenderable,
@@ -184,8 +184,8 @@ If framebuffer allocation fails, the renderable does not compose into the parent
 ## Test
 
 ```typescript
-import { EmbeddedTerminalRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { EmbeddedTerminalRenderable } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 
 const setup = await createTestRenderer({ width: 40, height: 8 })
 

@@ -1,4 +1,4 @@
-// The Rust crate's `bench` example, written against OpenTUI Core's headless test renderer, for comparing the two
+// The Rust crate's `bench` example, written against RomaTui Core's headless test renderer, for comparing the two
 // over the same native library.
 //
 // Run: bun scripts/core-bench.ts
@@ -8,9 +8,9 @@ const root = `${import.meta.dir}/../../..`
 const { suffix } = await import("bun:ffi")
 const os = { so: "linux", dylib: "macos", dll: "windows" }[suffix]
 const arch = process.arch === "arm64" ? "aarch64" : "x86_64"
-const lib = process.env.OPENTUI_LIB_DIR ?? `${root}/packages/native/lib/${arch}-${os}`
+const lib = process.env.ROMATUI_LIB_DIR ?? `${root}/packages/native/lib/${arch}-${os}`
 const { setRenderLibPath } = await import(`${root}/packages/core/src/zig.ts`)
-setRenderLibPath(`${lib}/${suffix === "dll" ? "" : "lib"}opentui.${suffix}`)
+setRenderLibPath(`${lib}/${suffix === "dll" ? "" : "lib"}romatui.${suffix}`)
 const { createTestRenderer } = await import(`${root}/packages/core/src/testing/test-renderer.ts`)
 const { BoxRenderable, ScrollBoxRenderable, SelectRenderable, TextareaRenderable, TextRenderable } = await import(
   `${root}/packages/core/src/renderables/index.ts`

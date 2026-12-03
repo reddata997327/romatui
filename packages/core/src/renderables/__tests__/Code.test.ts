@@ -34,7 +34,7 @@ describe("CodeRenderable", () => {
         },
       })
       await client.initialize()
-      const lines = Number(process.env.OPENTUI_STYLED_PROBE_LINES ?? 1000)
+      const lines = Number(process.env.ROMATUI_STYLED_PROBE_LINES ?? 1000)
       const content = JSON.stringify(
         Object.fromEntries(Array.from({ length: lines }, (_, row) => [`field${row}`, 123])),
         null,
@@ -84,7 +84,7 @@ describe("CodeRenderable", () => {
       setup.resize(30, 10)
       await setup.renderOnce()
       expect(setup.captureCharFrame()).toContain(`field${lines - 1}`)
-      if (process.env.OPENTUI_STYLED_PROBE_LINES) {
+      if (process.env.ROMATUI_STYLED_PROBE_LINES) {
         console.log(
           JSON.stringify({
             lines,

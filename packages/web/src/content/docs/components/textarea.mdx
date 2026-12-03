@@ -11,7 +11,7 @@ description: Edit multiple lines with cursor movement, selection, and key bindin
 
 | Field           | Availability             |
 | --------------- | ------------------------ |
-| Package         | `@opentui/core`          |
+| Package         | `@romatui/core`          |
 | Core renderable | `TextareaRenderable`     |
 | React           | `<textarea>` (automatic) |
 | Solid           | `<textarea>` (automatic) |
@@ -22,7 +22,7 @@ description: Edit multiple lines with cursor movement, selection, and key bindin
 ### Renderable API
 
 ```typescript
-import { TextareaRenderable, createCliRenderer } from "@opentui/core"
+import { TextareaRenderable, createCliRenderer } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 
@@ -60,7 +60,7 @@ Keep paragraphs readable.
 By default, Meta+Return and Meta+keypad Enter submit. To use another key, bind the `submit` action and listen for `onSubmit`:
 
 ```typescript
-import { TextareaRenderable } from "@opentui/core"
+import { TextareaRenderable } from "@romatui/core"
 
 const textarea = new TextareaRenderable(renderer, {
   width: 50,
@@ -204,7 +204,7 @@ cursor style is visual only and never changes which text you select, copy, or de
 The `traits` property tells a host UI which built-in keys the editor wants to capture. It also supplies a visual-suspension hint and an optional status label. Assigning traits with a different `capture`, `suspend`, or `status` value emits the `traits-changed` event. The listener receives the new and previous traits. A new object with the same values emits nothing.
 
 ```typescript
-import { EditBufferRenderableEvents, type EditorTraits } from "@opentui/core"
+import { EditBufferRenderableEvents, type EditorTraits } from "@romatui/core"
 
 textarea.traits = {
   capture: ["escape", "submit"], // consume these before host binds

@@ -1,4 +1,4 @@
-The gdtoa number conversion code in MinGW-w64's runtime (mingw-w64-crt/gdtoa), which OpenTUI's
+The gdtoa number conversion code in MinGW-w64's runtime (mingw-w64-crt/gdtoa), which RomaTui's
 Windows libraries contain, carries this notice:
 
 The author of this software is David M. Gay.

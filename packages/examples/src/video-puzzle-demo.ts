@@ -12,7 +12,7 @@ import {
   type CliRenderer,
   type KeyEvent,
   type TextChunk,
-} from "@opentui/core"
+} from "@romatui/core"
 import { dragonFile } from "./lib/dragon-clip.js"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 

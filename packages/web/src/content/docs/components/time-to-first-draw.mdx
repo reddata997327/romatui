@@ -15,7 +15,7 @@ Despite its name and default label, the displayed value is the first-draw timest
 
 | Field           | Availability                                                   |
 | --------------- | -------------------------------------------------------------- |
-| Package         | `@opentui/core`                                                |
+| Package         | `@romatui/core`                                                |
 | Core renderable | `TimeToFirstDrawRenderable`                                    |
 | React           | `TimeToFirstDraw` wrapper and automatic `<time-to-first-draw>` |
 | Solid           | `TimeToFirstDraw` wrapper and automatic `<time_to_first_draw>` |
@@ -24,7 +24,7 @@ Despite its name and default label, the displayed value is the first-draw timest
 ## Core API
 
 ```typescript
-import { TimeToFirstDrawRenderable } from "@opentui/core"
+import { TimeToFirstDrawRenderable } from "@romatui/core"
 
 const firstDraw = new TimeToFirstDrawRenderable(renderer, {
   label: "First draw timestamp",
@@ -46,7 +46,7 @@ firstDraw.reset()
 ## React
 
 ```tsx
-import { TimeToFirstDraw } from "@opentui/react"
+import { TimeToFirstDraw } from "@romatui/react"
 
 function App() {
   return <TimeToFirstDraw label="First draw timestamp" precision={1} fg="#94a3b8" />
@@ -58,7 +58,7 @@ The React binding exports `TimeToFirstDraw` and `TimeToFirstDrawProps`. It also 
 ## Solid
 
 ```tsx
-import { TimeToFirstDraw } from "@opentui/solid"
+import { TimeToFirstDraw } from "@romatui/solid"
 
 const App = () => <TimeToFirstDraw label="First draw timestamp" precision={1} fg="#94a3b8" />
 ```
@@ -84,7 +84,7 @@ User-supplied layout values override the width, height, shrink, and alignment de
 the prop directly after construction and bypass that normalization. Pass an integer from 0 through 100 to either wrapper.
 Negative and infinite wrapper values can throw when the component draws, and `NaN` produces zero decimal places.
 
-The rendered line is `${label}: ${runtimeMs.toFixed(precision)}ms`. OpenTUI centers it by display-cell width and truncates it at a grapheme boundary.
+The rendered line is `${label}: ${runtimeMs.toFixed(precision)}ms`. RomaTui centers it by display-cell width and truncates it at a grapheme boundary.
 
 ## Runtime properties
 

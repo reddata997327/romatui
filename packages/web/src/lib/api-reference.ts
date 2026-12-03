@@ -37,9 +37,9 @@ export interface ApiModule {
   exports: ApiExport[]
 }
 
-/** The URL path of a module under /docs/api: core/testing for @opentui/core/testing, and c for the C ABI. */
+/** The URL path of a module under /docs/api: core/testing for @romatui/core/testing, and c for the C ABI. */
 export function moduleSlug(module: string): string {
-  return module === C_MODULE ? "c" : module.replace(/^@opentui\//, "")
+  return module === C_MODULE ? "c" : module.replace(/^@romatui\//, "")
 }
 
 export async function apiModules(api: ChannelApi): Promise<ApiModule[]> {

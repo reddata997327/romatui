@@ -1,4 +1,4 @@
-// Shared CliRenderer test helpers. Internal to the repository's tests; not exported from `@opentui/core/testing`.
+// Shared CliRenderer test helpers. Internal to the repository's tests; not exported from `@romatui/core/testing`.
 import assert from "node:assert/strict"
 import type { CliRenderer } from "../renderer.js"
 import { NativeSessionRenderStatus } from "../zig.js"

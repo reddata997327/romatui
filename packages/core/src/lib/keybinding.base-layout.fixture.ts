@@ -1,5 +1,5 @@
 // Conformance vectors for the Kitty base-layout fallback, shared by Core's key-binding lookup and
-// @opentui/keymap's registerBaseLayoutFallback(): (typed key, base-layout codepoint, modifiers) -> matched
+// @romatui/keymap's registerBaseLayoutFallback(): (typed key, base-layout codepoint, modifiers) -> matched
 // bindings, in lookup order. A typed key falls back when it is one non-ASCII character or its base key is a digit.
 export const baseLayoutBindings = [..."-.0123456789=cdgqzㅎ"].map((key) => `ctrl+${key}`).concat("j", "l", "meta+a")
 

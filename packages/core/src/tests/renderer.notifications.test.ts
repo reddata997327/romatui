@@ -14,13 +14,13 @@ describe("renderer notifications", () => {
 
   test("triggerNotification writes the detected protocol without controls or OSC 9 subcommands", async () => {
     const osc99 = (type: string, done: number, text: string) =>
-      `\x1b]99;i=opentui-1:p=${type}:e=1:d=${done};${btoa(text)}\x1b\\`
+      `\x1b]99;i=romatui-1:p=${type}:e=1:d=${done};${btoa(text)}\x1b\\`
     for (const [reply, message, title, expected] of [
       [
-        "\x1b]99;i=opentui-notifications:p=?;p=title,body:o=always\x1b\\",
+        "\x1b]99;i=romatui-notifications:p=?;p=title,body:o=always\x1b\\",
         "Build",
-        "OpenTUI",
-        osc99("title", 0, "OpenTUI") + osc99("body", 1, "Build"),
+        "RomaTui",
+        osc99("title", 0, "RomaTui") + osc99("body", 1, "Build"),
       ],
       // U+009C is ST and U+009B is CSI; a leading digit would select ConEmu's progress subcommand.
       ["\x1b]1337;Capabilities=No\x1b\\", "4;1;50\u009c\u009b21t", undefined, "\x1b]9; 4;1;50  21t\x1b\\"],

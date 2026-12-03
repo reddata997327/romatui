@@ -14,7 +14,7 @@ mkdirSync(output, { recursive: true })
 for (const { platform, arch, abi } of variants) {
   const target = `${platform}-${arch}${abi ? `-${abi}` : ""}`
   const symbols = join(root, "packages/native/symbols", target)
-  const native = join(root, "packages/core/node_modules/@opentui", `core-${target}`)
+  const native = join(root, "packages/core/node_modules/@romatui", `core-${target}`)
   const manifest = JSON.parse(readFileSync(join(symbols, "manifest.json"), "utf8"))
   if (
     manifest.version !== version ||

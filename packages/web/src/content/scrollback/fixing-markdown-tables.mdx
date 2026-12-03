@@ -19,7 +19,7 @@ Here's a writeup.
 
 ## The naive approach
 
-OpenTUI uses yoga layout and has elements called Renderables. Boxes with
+RomaTui uses yoga layout and has elements called Renderables. Boxes with
 borders, plain text, code with tree-sitter backed highlighting and other
 primitives. Organised in a tree structure resembling somewhat of a DOM.
 
@@ -27,7 +27,7 @@ Approaching a table naively, given the primitives are there, one would think to
 just stack box and text elements the right way in a flex-box layout to visually
 represent a table. Boxes support borders. Problem solved.
 
-This is what an LLM would one-shot in a working state, given OpenTUI's API
+This is what an LLM would one-shot in a working state, given RomaTui's API
 surface. Ignoring the fact that just using box local borders don't handle border
 conjunctions properly.
 
@@ -38,9 +38,9 @@ becomes memory hungry, because a Text element handles more than just plain text.
 A simple 4x6 table needs a Box and Text per cell, ending up with 48 heavy nodes
 that yoga must lay out.
 
-## "But that's just OpenTUI being slow"
+## "But that's just RomaTui being slow"
 
-Yes, but no. Yoga should be integrated in the zig native binary core of OpenTUI.
+Yes, but no. Yoga should be integrated in the zig native binary core of RomaTui.
 It is on the roadmap to do so, which will speed up render passes by 2-5x.
 
 Yoga-layout has an open PR to support CSS Grids, which would greatly ease
@@ -74,7 +74,7 @@ That's only a fraction of what was needed though. The table needs options to spa
 the full available width, render different border styles, show/hide borders,
 padding, selection etc.
 
-So many iterations later OpenTUI now has a text-only, performant and relatively
+So many iterations later RomaTui now has a text-only, performant and relatively
 cheap `TextTable` that we can leverage to render Markdown tables in a
 streaming/incremental manner. Efficiently and properly.
 

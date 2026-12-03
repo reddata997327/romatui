@@ -315,8 +315,8 @@ test("CodeRenderable - coalesces streaming updates while highlighting", async ()
 
 // Pins the work of streaming today; a change that removes work updates these numbers in the same commit.
 test("content work: each streamed delta sends the whole text to the highlighter and to native text", async () => {
-  const symbols = (resolveRenderLib() as unknown as { opentui: { symbols: Record<string, (...args: any[]) => any> } })
-    .opentui.symbols
+  const symbols = (resolveRenderLib() as unknown as { romatui: { symbols: Record<string, (...args: any[]) => any> } })
+    .romatui.symbols
   const fence = Array.from({ length: 6 }, (_, i) => `  const value${i} = compute(input.items[${i}])`)
   const doc = ["The renderer replaces the whole buffer.", "", "## Findings", "", "- first", "- second", ""]
     .concat("```typescript", fence, "```", "", "Send deltas instead of snapshots.", "")

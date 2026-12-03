@@ -63,7 +63,7 @@ describe("package facts updater", () => {
 
     const calls: Array<{ url: string; init?: RequestInit }> = []
     const responses: Record<string, unknown> = {
-      "https://api.github.com/repos/anomalyco/opentui": {
+      "https://api.github.com/repos/anomalyco/romatui": {
         stargazers_count: 100,
         license: { spdx_id: "MIT" },
       },
@@ -89,7 +89,7 @@ describe("package facts updater", () => {
       githubToken: "secret-token",
     })
 
-    expect(calls.filter(({ url }) => url === "https://api.github.com/repos/anomalyco/opentui")).toHaveLength(1)
+    expect(calls.filter(({ url }) => url === "https://api.github.com/repos/anomalyco/romatui")).toHaveLength(1)
     expect(calls.filter(({ url }) => url.endsWith("/releases/latest"))).toHaveLength(1)
     expect(calls.filter(({ url }) => url === "https://registry.npmjs.org/ignored")).toHaveLength(1)
     expect(calls.find(({ url }) => url === "https://registry.npmjs.org/ignored")?.init?.method).toBe("HEAD")
@@ -99,7 +99,7 @@ describe("package facts updater", () => {
     expect(githubHeaders.get("Authorization")).toBe("Bearer secret-token")
     expect(githubHeaders.get("Accept")).toBe("application/vnd.github+json")
     expect(githubHeaders.get("X-GitHub-Api-Version")).toBe("2022-11-28")
-    expect(githubHeaders.get("User-Agent")).toBe("opentui-package-facts")
+    expect(githubHeaders.get("User-Agent")).toBe("romatui-package-facts")
     expect(facts.packages).toEqual([
       { id: "non-github-package", version: "3.0.0", license: "BSD-2-Clause" },
       { id: "npm-package", version: "1.4.0", license: "ISC", stars: 7 },
@@ -155,7 +155,7 @@ describe("package facts updater", () => {
 })
 
 async function temporaryRoot(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), "opentui-package-facts-"))
+  const directory = await mkdtemp(join(tmpdir(), "romatui-package-facts-"))
   temporaryDirectories.push(directory)
   return directory
 }
@@ -165,7 +165,7 @@ async function writeEntry(
   id: string,
   official: boolean,
   distributions: Array<{ type: string; identifier?: string }>,
-  source = official ? "https://github.com/anomalyco/opentui" : "https://github.com/example/shared",
+  source = official ? "https://github.com/anomalyco/romatui" : "https://github.com/example/shared",
 ) {
   const maintainers = official ? "" : "maintainers:\n  - example\n"
   const distributionYaml = distributions

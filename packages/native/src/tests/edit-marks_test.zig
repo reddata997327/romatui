@@ -21,7 +21,7 @@ const abi = @import("../context-abi.zig");
 const editor_abi = @import("../context-editor-abi.zig");
 const context_mod = @import("../context.zig");
 
-/// The library under test. The model calls only the `ot_*` functions that `opentui.h` declares.
+/// The library under test. The model calls only the `ot_*` functions that `romatui.h` declares.
 /// This binary links them to its own exports (`lib.zig`); a test binary built without those
 /// exports and linked against another library that exports the header runs the same model.
 const ot = @import("context_abi_c");

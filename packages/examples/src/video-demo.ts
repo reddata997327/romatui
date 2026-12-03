@@ -15,7 +15,7 @@ import {
   type ImageFit,
   type KeyEvent,
   type SelectOption,
-} from "@opentui/core"
+} from "@romatui/core"
 import { dragonFile } from "./lib/dragon-clip.js"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import { listVideoDirectory, resolveVideoDirectoryPath } from "./lib/video-file-browser.js"

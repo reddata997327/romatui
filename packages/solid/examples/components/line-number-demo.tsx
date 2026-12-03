@@ -1,5 +1,5 @@
-import { RGBA, SyntaxStyle, TextAttributes, RenderableEvents, type CodeRenderable } from "@opentui/core"
-import { useKeyboard, useRenderer } from "@opentui/solid"
+import { RGBA, SyntaxStyle, TextAttributes, RenderableEvents, type CodeRenderable } from "@romatui/core"
+import { useKeyboard, useRenderer } from "@romatui/solid"
 import { createSignal, onCleanup, onMount } from "solid-js"
 
 export default function LineNumberDemo() {

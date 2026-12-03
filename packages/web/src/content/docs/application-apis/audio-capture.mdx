@@ -8,7 +8,7 @@ skill:
 
 # Audio capture and recording
 
-OpenTUI captures microphone or input-device audio through the native miniaudio engine. Applications can consume Float32 PCM or record PCM16 WAV files.
+RomaTui captures microphone or input-device audio through the native miniaudio engine. Applications can consume Float32 PCM or record PCM16 WAV files.
 
 Capture is independent from playback. It does not start output or the mixer, and playback lifecycle methods do not change capture state.
 
@@ -17,7 +17,7 @@ Capture is independent from playback. It does not start output or the mixer, and
 Create capture through `audio.openCapture(options?)`. The `AudioCaptureStream` constructor is private.
 
 ```typescript
-import { Audio, type AudioCaptureStream } from "@opentui/core"
+import { Audio, type AudioCaptureStream } from "@romatui/core"
 
 const audio = Audio.create({ autoStart: false })
 let capture: AudioCaptureStream | null = null
@@ -96,7 +96,7 @@ See [Low-level start options](/docs/core-concepts/audio#low-level-start-options)
 
 ## PCM stream behavior
 
-`readable` is a `ReadableStream<Float32Array>` with `highWaterMark: 0`. OpenTUI reads native PCM only when a consumer requests data.
+`readable` is a `ReadableStream<Float32Array>` with `highWaterMark: 0`. RomaTui reads native PCM only when a consumer requests data.
 
 While capture runs, the stream waits for a complete `chunkFrames` block. Each normal array contains `chunkFrames * channels` valid samples.
 
@@ -122,7 +122,7 @@ The consumer must continue reading during this drain. A locked reader that stops
 
 Release the reader lock when the consumer will not continue. The stream then switches to its no-reader drain.
 
-Without a readable lock, OpenTUI discards unread PCM in bounded batches. It yields to the event loop after each 32 chunks.
+Without a readable lock, RomaTui discards unread PCM in bounded batches. It yields to the event loop after each 32 chunks.
 
 The discard updates native `framesRead`, releases capture ownership, and lets `closed` resolve without consumer demand.
 
@@ -228,7 +228,7 @@ Successful transitions emit parent `captureStarted` and `captureStopped` events.
 Create recording through `audio.recordToFile(filePath, options?)`. The `AudioRecorder` constructor is private.
 
 ```typescript
-import { Audio, type AudioRecorder } from "@opentui/core"
+import { Audio, type AudioRecorder } from "@romatui/core"
 
 const audio = Audio.create({ autoStart: false })
 const recording = "recording.wav"
@@ -281,7 +281,7 @@ Float samples clamp to `[-1, 1]` before conversion. The recorder writes chunks s
 
 The destination path must be a nonempty string without NUL bytes. Its parent directory must already exist.
 
-OpenTUI creates the temporary file in the destination directory with exclusive creation. It tries at most 64 candidate names and never opens an existing candidate.
+RomaTui creates the temporary file in the destination directory with exclusive creation. It tries at most 64 candidate names and never opens an existing candidate.
 
 Recording first writes a placeholder header to that temporary file. It does not modify an existing destination during capture.
 
@@ -289,9 +289,9 @@ Recording first writes a placeholder header to that temporary file. It does not 
 
 On Node.js 26.9.0 or later with `--permission`, Node.js blocks `FileHandle.sync()`. The recorder then closes the file without a sync, so the data is not forced to disk before the rename.
 
-After those steps, OpenTUI calls a same-directory filesystem `rename()` from the temporary path to the destination. The host filesystem defines replacement and rename guarantees.
+After those steps, RomaTui calls a same-directory filesystem `rename()` from the temporary path to the destination. The host filesystem defines replacement and rename guarantees.
 
-OpenTUI adds no guarantee beyond that rename behavior. Code that needs a specific durability or replacement contract must account for the target filesystem.
+RomaTui adds no guarantee beyond that rename behavior. Code that needs a specific durability or replacement contract must account for the target filesystem.
 
 The rename call is the publication point of no return. After rename starts, recorder disposal, signal abort, and parent disposal let it finish.
 
@@ -299,7 +299,7 @@ Before rename starts, disposal tries to remove the temporary file. Header, sync,
 
 A cleanup failure reports action `destroy` and can retain the file handle or temporary path. A later `dispose()` retries those retained resources.
 
-Dropped capture frames are terminal for a recorder. OpenTUI reports an error and does not publish an incomplete recording.
+Dropped capture frames are terminal for a recorder. RomaTui reports an error and does not publish an incomplete recording.
 
 Classic RIFF limits the audio data chunk to exactly `4,294,967,259` bytes. The recorder does not support RF64 or compressed WAV data.
 
@@ -361,7 +361,7 @@ Later failures error the readable when applicable and emit the child `error` eve
 
 ## Permissions and signal limits
 
-The application that starts OpenTUI must have microphone permission. On macOS, grant access to the terminal application and restart it fully.
+The application that starts RomaTui must have microphone permission. On macOS, grant access to the terminal application and restart it fully.
 
 A packaged macOS application needs its own permission. Windows privacy controls can block microphone access for desktop applications.
 
@@ -371,7 +371,7 @@ Headless sessions, containers, sandboxes, and continuous integration systems oft
 
 A denied or unavailable input can reject setup, return `false`, or deliver clocked digital silence. Advancing frame counters does not prove that a signal exists.
 
-OpenTUI capture does not provide compressed recording, system-output loopback, echo cancellation, or JavaScript callbacks on the native audio thread.
+RomaTui capture does not provide compressed recording, system-output loopback, echo cancellation, or JavaScript callbacks on the native audio thread.
 
 Run compression and signal processing outside the native callback path. Use platform-specific input facilities for system loopback.
 

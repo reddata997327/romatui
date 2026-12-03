@@ -45,11 +45,11 @@ Use the Scrollback wrapper in an `.mdx` post:
 import ScrollbackRecording from "../../components/ScrollbackRecording.astro"
 
 <ScrollbackRecording
-  label="OpenTUI terminal recording"
+  label="RomaTui terminal recording"
   stories={[
     {
       src: "/recordings/anomaly.json",
-      title: "OpenTUI",
+      title: "RomaTui",
       tone: "inherit",
     },
   ]}
@@ -171,7 +171,7 @@ Reference the generated file from a page or a Scrollback post:
 
 ```astro
 <TerminalIllustration
-  label="OpenTUI terminal recording"
+  label="RomaTui terminal recording"
   stories={[{ src: "/recordings/my-recording.json", tone: "inherit" }]}
   controls="visible"
 />

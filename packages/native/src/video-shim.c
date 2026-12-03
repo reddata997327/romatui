@@ -220,7 +220,7 @@ static enum AVPixelFormat otv_select_pixel_format(AVCodecContext *codec, const e
 // Playback adapts its cadence to wall time, so defaulting to hardware would
 // trade presentation rate for idle CPU cores.
 static int otv_hwaccel_enabled(void) {
-    const char *value = getenv("OPENTUI_EXPERIMENTAL_VIDEO_HWACCEL");
+    const char *value = getenv("ROMATUI_EXPERIMENTAL_VIDEO_HWACCEL");
     return value && (strcmp(value, "1") == 0 || strcmp(value, "true") == 0);
 }
 

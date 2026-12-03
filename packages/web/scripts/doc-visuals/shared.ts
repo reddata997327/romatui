@@ -1,5 +1,5 @@
-import { RGBA, rgbToHex } from "@opentui/core"
-import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
+import { RGBA, rgbToHex } from "@romatui/core"
+import { createTestRenderer, type TestRendererSetup } from "@romatui/core/testing"
 
 type Cleanup = () => void | Promise<void>
 

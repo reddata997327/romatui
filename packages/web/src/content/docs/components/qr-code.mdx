@@ -14,7 +14,7 @@ The same package exports this encoder. It also supports explicit segments, ECI, 
 
 | Field           | Availability                                                                         |
 | --------------- | ------------------------------------------------------------------------------------ |
-| Package         | Core `@opentui/qrcode`, React `@opentui/qrcode/react`, Solid `@opentui/qrcode/solid` |
+| Package         | Core `@romatui/qrcode`, React `@romatui/qrcode/react`, Solid `@romatui/qrcode/solid` |
 | Core renderable | `QRCodeRenderable`                                                                   |
 | React           | Call `registerQRCode()` once, then use `<qr-code>`                                   |
 | Solid           | Call `registerQRCode()` once, then use `<qr_code>`                                   |
@@ -23,7 +23,7 @@ The same package exports this encoder. It also supports explicit segments, ECI, 
 Install the QR code package separately:
 
 ```bash
-bun add @opentui/qrcode
+bun add @romatui/qrcode
 ```
 
 ## Basic usage
@@ -31,14 +31,14 @@ bun add @opentui/qrcode
 ### Renderable API
 
 ```typescript
-import { createCliRenderer } from "@opentui/core"
-import { QRCodeRenderable } from "@opentui/qrcode"
+import { createCliRenderer } from "@romatui/core"
+import { QRCodeRenderable } from "@romatui/qrcode"
 
 const renderer = await createCliRenderer()
 
 const qr = new QRCodeRenderable(renderer, {
   id: "docs-link",
-  content: "https://opentui.com/docs",
+  content: "https://romatui.com/docs",
   quietZone: 4,
   scale: 2,
 })
@@ -49,16 +49,16 @@ renderer.root.add(qr)
 ### React JSX
 
 ```tsx
-import { createCliRenderer } from "@opentui/core"
-import { createRoot } from "@opentui/react"
-import { registerQRCode } from "@opentui/qrcode/react"
+import { createCliRenderer } from "@romatui/core"
+import { createRoot } from "@romatui/react"
+import { registerQRCode } from "@romatui/qrcode/react"
 
 registerQRCode()
 
 const renderer = await createCliRenderer()
 createRoot(renderer).render(
   <qr-code
-    content="https://opentui.com/docs"
+    content="https://romatui.com/docs"
     quietZone={4}
     scale={2}
     foregroundColor="#111827"
@@ -70,14 +70,14 @@ createRoot(renderer).render(
 ### Solid JSX
 
 ```tsx
-import { render } from "@opentui/solid"
-import { registerQRCode } from "@opentui/qrcode/solid"
+import { render } from "@romatui/solid"
+import { registerQRCode } from "@romatui/qrcode/solid"
 
 registerQRCode()
 
 render(() => (
   <qr_code
-    content="https://opentui.com/docs"
+    content="https://romatui.com/docs"
     quietZone={4}
     scale={2}
     foregroundColor="#111827"
@@ -92,7 +92,7 @@ render(() => (
 
 ```typescript
 const qr = new QRCodeRenderable(renderer, {
-  content: "opentui.com",
+  content: "romatui.com",
   quietZone: 4,
   scale: 2,
   fit: "contain",
@@ -101,9 +101,9 @@ const qr = new QRCodeRenderable(renderer, {
 
 Use `fit: "none"` when you want the configured scale to be the only rendered size.
 
-`quietZone` must be at least 4 modules for a standard QR code. OpenTUI validates the matrix and quiet-zone geometry, but scanner reliability still depends on terminal font, cell aspect ratio, display contrast, and camera conditions.
+`quietZone` must be at least 4 modules for a standard QR code. RomaTui validates the matrix and quiet-zone geometry, but scanner reliability still depends on terminal font, cell aspect ratio, display contrast, and camera conditions.
 
-The content `OPENTUI` and a four-module quiet zone fit a version-one symbol:
+The content `ROMATUI` and a four-module quiet zone fit a version-one symbol:
 
 ```text terminal=qr-code-version-one
 
@@ -129,7 +129,7 @@ When a container is too small to render even a scale-1 QR code, show fallback te
 
 ```typescript
 const qr = new QRCodeRenderable(renderer, {
-  content: "https://opentui.com/docs",
+  content: "https://romatui.com/docs",
   fallbackContent: "Resize for QR",
   fallbackColor: "#94a3b8",
 })
@@ -143,10 +143,10 @@ Plane characters. Emoji, joined or combining graphemes, and wide characters can 
 Set `errorCorrectionLevel` with the QR package error correction enum:
 
 ```typescript
-import { ErrorCorrectionLevel, QRCodeRenderable } from "@opentui/qrcode"
+import { ErrorCorrectionLevel, QRCodeRenderable } from "@romatui/qrcode"
 
 const qr = new QRCodeRenderable(renderer, {
-  content: "opentui.com",
+  content: "romatui.com",
   errorCorrectionLevel: ErrorCorrectionLevel.H,
 })
 ```

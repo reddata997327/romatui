@@ -8,23 +8,23 @@ type PackageLoaderContext = LoaderContext & { entryTypes: Map<string, ContentEnt
 
 export function packageLoader(): Loader {
   return {
-    name: "opentui-package-loader",
+    name: "romatui-package-loader",
     async load(loaderContext) {
       const context = loaderContext as PackageLoaderContext
       const localDirectory = new URL("content/packages/", context.config.srcDir)
-      // The deployment sets OPENTUI_INDEX_DIR in the workflow environment; local
+      // The deployment sets ROMATUI_INDEX_DIR in the workflow environment; local
       // development can set it in packages/web/.env, which Vite loads.
-      const externalValue = process.env.OPENTUI_INDEX_DIR ?? import.meta.env.OPENTUI_INDEX_DIR
+      const externalValue = process.env.ROMATUI_INDEX_DIR ?? import.meta.env.ROMATUI_INDEX_DIR
       const directories: URL[] = [localDirectory]
 
       if (!externalValue) {
-        context.logger.info("OPENTUI_INDEX_DIR is not set; loading first-party package entries only.")
+        context.logger.info("ROMATUI_INDEX_DIR is not set; loading first-party package entries only.")
       } else {
         const externalDirectory = pathToFileURL(`${resolve(externalValue)}/`)
         if (await exists(externalDirectory)) {
           directories.push(externalDirectory)
         } else {
-          context.logger.warn(`OPENTUI_INDEX_DIR does not exist: ${fileURLToPath(externalDirectory)}`)
+          context.logger.warn(`ROMATUI_INDEX_DIR does not exist: ${fileURLToPath(externalDirectory)}`)
         }
       }
 

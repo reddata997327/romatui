@@ -32,7 +32,7 @@ describe("runtime plugin support", () => {
     expect(stdout).toContain("first=true")
     expect(stdout).toContain("second=false")
     expect(stdout).toContain(
-      "mismatch=OpenTUI Core runtime plugin support is already installed with different preserve options.",
+      "mismatch=RomaTui Core runtime plugin support is already installed with different preserve options.",
     )
     expect(stdout).toContain("extra=ok")
     expect(stdout).toContain("preserved=host")
@@ -51,8 +51,8 @@ describe("runtime plugin support", () => {
 
     expect(result.exitCode).toBe(0)
     expect(stdout).toContain(
-      "OpenTUI Core runtime plugin support is already installed without runtime-plugin-support-extra",
+      "RomaTui Core runtime plugin support is already installed without runtime-plugin-support-extra",
     )
-    expect(stdout).toContain("@opentui/core/runtime-plugin-support/configure")
+    expect(stdout).toContain("@romatui/core/runtime-plugin-support/configure")
   })
 })

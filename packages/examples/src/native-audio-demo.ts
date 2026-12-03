@@ -16,9 +16,9 @@ import {
   createCliRenderer,
   type KeyEvent,
   type SelectOption,
-} from "@opentui/core"
+} from "@romatui/core"
 import FFT from "fft.js"
-import type { OptimizedBuffer } from "@opentui/core"
+import type { OptimizedBuffer } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 type SoundPreset = {

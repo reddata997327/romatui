@@ -7,7 +7,7 @@ import type {
   InputProps,
   LinkProps,
   MarkdownProps,
-  OpenTUIComponents,
+  RomaTuiComponents,
   ScrollBoxProps,
   SelectProps,
   SpanProps,
@@ -28,7 +28,7 @@ export declare function Fragment(props: { children?: JSX.Element }): JSX.Element
 export declare namespace JSX {
   type Element = SolidJSX.Element
 
-  interface IntrinsicElements extends ExtendedIntrinsicElements<OpenTUIComponents> {
+  interface IntrinsicElements extends ExtendedIntrinsicElements<RomaTuiComponents> {
     box: BoxProps
     text: TextProps
     span: SpanProps

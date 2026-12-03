@@ -1,5 +1,5 @@
-import { measureText } from "@opentui/core"
-import { TimeToFirstDraw, useKeyboard, useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { measureText } from "@romatui/core"
+import { TimeToFirstDraw, useKeyboard, useRenderer, useTerminalDimensions } from "@romatui/solid"
 import { createSignal, Match, onMount, Switch } from "solid-js"
 import { Session } from "../session.tsx"
 import { SplitModeDemo } from "./animation-demo.tsx"
@@ -140,7 +140,7 @@ const ExampleSelector = () => {
 
   const terminalDimensions = useTerminalDimensions()
 
-  const titleText = "OPENTUI EXAMPLES"
+  const titleText = "ROMATUI EXAMPLES"
   const titleFont = "tiny"
   const { width: titleWidth, height: titleHeight } = measureText({ text: titleText, font: titleFont })
 

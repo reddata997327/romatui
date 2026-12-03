@@ -2,7 +2,7 @@ const runtime = @import("runtime.zig");
 const native_span_feed = @import("native-span-feed.zig");
 
 // Exported here, not in native-span-feed.zig, so that two units that both import the feed, such
-// as `opentui-bench` and its isolated bench unit, can link into one executable.
+// as `romatui-bench` and its isolated bench unit, can link into one executable.
 comptime {
     for (.{
         "streamSetCallback",    "attachNativeSpanFeed", "streamClose",    "destroyNativeSpanFeed",

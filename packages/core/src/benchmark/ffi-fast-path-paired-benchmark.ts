@@ -131,9 +131,9 @@ if (realpathSync(baselineRoot) === realpathSync(candidateRoot)) {
 if (candidateRoot !== orchestratorRoot) {
   throw new Error(`paired benchmark must run from the candidate root (${orchestratorRoot})`)
 }
-if (process.env.OTUI_ASSET_ROOT || process.env.OPENTUI_LIB_PATH) {
+if (process.env.OTUI_ASSET_ROOT || process.env.ROMATUI_LIB_PATH) {
   throw new Error(
-    "unset OTUI_ASSET_ROOT and OPENTUI_LIB_PATH so paired provenance matches the native packages being hashed",
+    "unset OTUI_ASSET_ROOT and ROMATUI_LIB_PATH so paired provenance matches the native packages being hashed",
   )
 }
 const nodeRuntime = readNodeRuntime()
@@ -308,7 +308,7 @@ const results = selectedNames.map((name) => {
 })
 const payload = {
   schemaVersion: 1,
-  benchmark: "opentui-ffi-fast-path-paired",
+  benchmark: "romatui-ffi-fast-path-paired",
   runId: startedAt,
   startedAt,
   completedAt: new Date().toISOString(),
@@ -408,7 +408,7 @@ function selectedNativeArtifact(packageRoot: string, platform: string, arch: str
   const descriptor = getNativeAssetDescriptor({
     platform: platform as NodeAssetTarget["platform"],
     arch: arch as NodeAssetTarget["arch"],
-    ...(platform === "linux" ? { libc: process.env.OPENTUI_LIBC === "musl" ? "musl" : "glibc" } : {}),
+    ...(platform === "linux" ? { libc: process.env.ROMATUI_LIBC === "musl" ? "musl" : "glibc" } : {}),
   })
   const packageDir = join(packageRoot, "node_modules", descriptor.packageName)
   if (!existsSync(packageDir)) throw new Error(`missing native package: ${packageDir}`)
@@ -472,7 +472,7 @@ function buildNodeBenchmark(target: Target): void {
       target.childSource,
       "--target=node",
       `--outdir=${target.buildDir}`,
-      "--external=@opentui/core-*",
+      "--external=@romatui/core-*",
       "--external=web-tree-sitter",
     ],
     { cwd: target.packageRoot, encoding: "utf8" },
@@ -492,7 +492,7 @@ async function prepareChild(
   const safeScenario = scenario.replaceAll(/[^a-zA-Z0-9_-]/g, "-")
   const resultPath = join(
     tmpdir(),
-    `opentui-ffi-paired-${process.pid}-${sequence}-${target.role}-${runtime}-${safeScenario}.json`,
+    `romatui-ffi-paired-${process.pid}-${sequence}-${target.role}-${runtime}-${safeScenario}.json`,
   )
   rmSync(resultPath, { force: true })
   const command =

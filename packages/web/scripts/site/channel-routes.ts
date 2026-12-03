@@ -1,6 +1,6 @@
 // Prints, as a JSON array, the logical /docs URLs that a channel's build renders: documentation pages, release
 // pages, and API reference pages. scripts/build-site.ts runs it for each channel's source tree, with the same
-// OPENTUI_DOCS_* and OPENTUI_API_CURRENT environment as the build, so each build knows what the other one has.
+// ROMATUI_DOCS_* and ROMATUI_API_CURRENT environment as the build, so each build knows what the other one has.
 import { readdir } from "node:fs/promises"
 import { join } from "node:path"
 import { channelApi } from "../../src/lib/api-docs"
@@ -11,7 +11,7 @@ import { channelVersions } from "../../src/lib/release-notes"
 import { REPO_ROOT } from "../../src/lib/repo-root"
 
 const [channel, ...others] = buildChannels()
-if (others.length > 0) throw new Error("Set OPENTUI_DOCS_CHANNEL to the channel to list")
+if (others.length > 0) throw new Error("Set ROMATUI_DOCS_CHANNEL to the channel to list")
 const [index, api, notes] = await Promise.all([
   buildDocsIndex(),
   channelApi(channel),

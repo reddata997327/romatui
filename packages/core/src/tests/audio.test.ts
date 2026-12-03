@@ -138,7 +138,7 @@ function deferred<T = void>() {
 }
 
 async function createRecorderTempDirectory(): Promise<string> {
-  const directory = await mkdtemp(join(audioRecorderTestRoot, "opentui-audio-recorder-"))
+  const directory = await mkdtemp(join(audioRecorderTestRoot, "romatui-audio-recorder-"))
   temporaryDirectories.push(directory)
   return directory
 }

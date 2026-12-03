@@ -1,4 +1,4 @@
-import { type CliRenderer, type KeyEvent } from "@opentui/core"
+import { type CliRenderer, type KeyEvent } from "@romatui/core"
 
 export function setupCommonDemoKeys(renderer: CliRenderer) {
   renderer.keyInput.on("keypress", (key: KeyEvent) => {

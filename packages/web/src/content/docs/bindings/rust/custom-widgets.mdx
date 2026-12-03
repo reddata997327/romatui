@@ -55,7 +55,7 @@ A filter changes how a widget looks after each frame is painted.
 Apply one to a widget, or to `app.root()` for the whole screen:
 
 ```rust
-use opentui::post::{CrtRollingBar, Scanlines, Vignette};
+use romatui::post::{CrtRollingBar, Scanlines, Vignette};
 
 let monitor = View::new(&app).border(BorderStyle::Rounded).grow(1.0);
 monitor.filter(ColorMatrix::GREENSCALE).filter(Scanlines::default()).filter(Vignette::new(0.6));

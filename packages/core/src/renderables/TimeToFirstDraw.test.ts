@@ -97,8 +97,8 @@ test.each([
   ["t", 7],
   ["👋", 11],
 ])("TimeToFirstDraw makes at most the FFI calls of one draw per idle frame (label %s)", async (label, calls) => {
-  const symbols = (resolveRenderLib() as unknown as { opentui: { symbols: Record<string, (...args: any[]) => any> } })
-    .opentui.symbols
+  const symbols = (resolveRenderLib() as unknown as { romatui: { symbols: Record<string, (...args: any[]) => any> } })
+    .romatui.symbols
   renderer.root.add(new TimeToFirstDrawRenderable(renderer, { width: 10, label: label.repeat(4), precision: 0 }))
   await renderOnce()
   const originals = { ...symbols }

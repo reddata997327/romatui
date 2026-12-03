@@ -8,11 +8,11 @@ import {
   FrameBufferRenderable,
   BoxRenderable,
   type KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 import * as THREE from "three"
-import { ThreeCliRenderer } from "@opentui/three"
-import { SpriteUtils } from "@opentui/three"
+import { ThreeCliRenderer } from "@romatui/three"
+import { SpriteUtils } from "@romatui/three"
 
 // @ts-ignore - Bun specific import attribute for assets
 import staticImagePath from "./assets/main_char_idle.png" with { type: "image/png" }

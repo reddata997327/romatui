@@ -1,4 +1,4 @@
-import { Renderable } from "@opentui/core"
+import { Renderable } from "@romatui/core"
 import { createEffect, createMemo, getOwner, onCleanup, runWithOwner, splitProps, untrack } from "solid-js"
 import {
   createSlotNode,

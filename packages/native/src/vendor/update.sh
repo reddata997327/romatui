@@ -62,7 +62,7 @@ download() {
 }
 
 TMP_ROOT=${TMPDIR:-/tmp}
-TMP_DIR=$(mktemp -d "$TMP_ROOT/opentui-image-vendor.XXXXXX")
+TMP_DIR=$(mktemp -d "$TMP_ROOT/romatui-image-vendor.XXXXXX")
 trap 'rm -rf "$TMP_DIR"' EXIT HUP INT TERM
 
 echo "Updating Wuffs"

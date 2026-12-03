@@ -1,5 +1,5 @@
 //! The output path through the C ABI alone, so the same model can later check another library
-//! that exports opentui.h. A seeded script draws cells into an offscreen buffer over linked scene
+//! that exports romatui.h. A seeded script draws cells into an offscreen buffer over linked scene
 //! text, moves the cursor, resizes the terminal's width and height, switches between the main
 //! screen, the alternate screen and a split footer, writes lines into split scrollback, and
 //! presents frames. Two Sessions run the script: a candidate that encodes frames incrementally
@@ -12,7 +12,7 @@ const c = @import("context_abi_c");
 const model = @import("model.zig");
 const vt = @import("../ghostty-vt.zig").vt;
 
-/// The library under test. Every call goes through this namespace, the functions of opentui.h
+/// The library under test. Every call goes through this namespace, the functions of romatui.h
 /// the model needs. This binary links them to its own exports; a test binary for another library
 /// that exports the header replaces the namespace with extern declarations.
 const ot = struct {

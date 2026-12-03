@@ -6,10 +6,10 @@ import {
   BoxRenderable,
   TextRenderable,
   type ParsedKey,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
-import { parseColor, type RGBA } from "@opentui/core"
-import { SyntaxStyle } from "@opentui/core"
+import { parseColor, type RGBA } from "@romatui/core"
+import { SyntaxStyle } from "@romatui/core"
 
 interface DiffTheme {
   name: string

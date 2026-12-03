@@ -118,12 +118,12 @@ async function validatePackage(config: ReleasePackage): Promise<void> {
   await checkPublishedState(config.distDir, packageJson.name, packageJson.version)
 
   // For core package, check optional dependencies versions
-  if (config.name === "@opentui/core") {
+  if (config.name === "@romatui/core") {
     const mismatches: VersionMismatch[] = []
 
     if (distPackageJson.optionalDependencies) {
       for (const depName of Object.keys(distPackageJson.optionalDependencies).filter((x) =>
-        x.startsWith("@opentui/core"),
+        x.startsWith("@romatui/core"),
       )) {
         const nativeDir = join(config.rootDir, "node_modules", depName)
         if (!existsSync(nativeDir)) {
@@ -157,17 +157,17 @@ async function validatePackage(config: ReleasePackage): Promise<void> {
     console.log(`SUCCESS: All optional dependencies versions match`)
   }
 
-  // For packages that publish an @opentui/core dependency, check the version.
+  // For packages that publish an @romatui/core dependency, check the version.
   if (config.requiresCore) {
-    const coreDependencyVersion = distPackageJson.dependencies?.["@opentui/core"]
+    const coreDependencyVersion = distPackageJson.dependencies?.["@romatui/core"]
     if (coreDependencyVersion !== packageJson.version) {
-      console.error(`ERROR: @opentui/core dependency version mismatch in dist`)
+      console.error(`ERROR: @romatui/core dependency version mismatch in dist`)
       console.error(`  Expected: ${packageJson.version}`)
       console.error(`  Found: ${coreDependencyVersion}`)
       console.error("Please rebuild the package with 'bun run build'")
       process.exit(1)
     }
-    console.log(`SUCCESS: @opentui/core dependency version matches`)
+    console.log(`SUCCESS: @romatui/core dependency version matches`)
   }
 
   console.log(`SUCCESS: ${config.name} validation complete`)
@@ -220,7 +220,7 @@ Continue with publishing? (y/n)
 }
 
 async function main(): Promise<void> {
-  console.log("OpenTUI Pre-Publish Validation")
+  console.log("RomaTui Pre-Publish Validation")
   console.log("=".repeat(50))
 
   // OIDC credentials are exchanged by `npm publish` itself, so `npm whoami`

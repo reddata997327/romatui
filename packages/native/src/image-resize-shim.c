@@ -8,7 +8,7 @@
 // range, but forming the pre-array pointer violates C's pointer model and trips
 // bounds instrumentation. Only `bounds` is disabled for this translation unit;
 // pointer-overflow, alignment, and other sanitizers remain enabled, and
-// image-shim.c keeps normal instrumentation. This is unrelated to OpenTUI's
+// image-shim.c keeps normal instrumentation. This is unrelated to RomaTui's
 // coefficient-copy alignment patch. See vendor/stb/README.md for evidence,
 // scope, accepted policy, and the permanent remediation.
 #define STB_IMAGE_RESIZE_IMPLEMENTATION

@@ -15,8 +15,8 @@ import {
   blue,
   fg,
   parseColor,
-} from "@opentui/core"
-import type { BoxOptions } from "@opentui/core"
+} from "@romatui/core"
+import type { BoxOptions } from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 let mainGroup: BoxRenderable | null = null

@@ -5,7 +5,7 @@ description: Inspect renderer scheduling, frame output, cell updates, and timing
 
 # Rendering diagnostics
 
-Rendering diagnostics show when OpenTUI schedules work, completes frames, changes terminal cells, and records timing values.
+Rendering diagnostics show when RomaTui schedules work, completes frames, changes terminal cells, and records timing values.
 
 ## Choose the diagnostic
 
@@ -27,7 +27,7 @@ Do not compare these values as if they used one unit or represented one event.
 `TimeToFirstDrawRenderable` stores one `performance.now()` reading during its first `renderSelf()` call. Core runs `renderSelf()` as a paint hook, before native code paints and presents that frame. The reading uses the runtime performance time origin. It is a timestamp, not an elapsed startup duration.
 
 ```typescript
-import { TimeToFirstDrawRenderable, createCliRenderer } from "@opentui/core"
+import { TimeToFirstDrawRenderable, createCliRenderer } from "@romatui/core"
 
 const startupStartedAt = performance.now()
 const renderer = await createCliRenderer()
@@ -62,13 +62,13 @@ precision. React and Solid assign the initial prop directly, so pass an integer 
 The Core normalization does not cap precision at its upper end. A value above JavaScript's `toFixed()` limit of `100`
 throws during drawing.
 
-The rendered line uses `${label}: ${runtimeMs.toFixed(precision)}ms`. OpenTUI truncates it at complete grapheme and display-cell boundaries. It does not split a joined emoji or a wide grapheme.
+The rendered line uses `${label}: ${runtimeMs.toFixed(precision)}ms`. RomaTui truncates it at complete grapheme and display-cell boundaries. It does not split a joined emoji or a wide grapheme.
 
 React and Solid export `TimeToFirstDraw` wrappers with the same component options. Read the [`TimeToFirstDraw` reference](/docs/components/time-to-first-draw) for layout defaults, exact setters, precision limits, and framework examples.
 
 ## Frame identifiers and events
 
-`renderer.frameId` is a monotonic JavaScript loop identifier. OpenTUI increments it at the start of each renderer loop attempt.
+`renderer.frameId` is a monotonic JavaScript loop identifier. RomaTui increments it at the start of each renderer loop attempt.
 
 The renderer emits `frame` after a pass renders and the frame's output completes:
 
@@ -145,8 +145,8 @@ Set `gatherStats: true` at renderer creation, or call `renderer.setGatherStats(t
 `createTestRenderer()` exposes the rendered state without a terminal:
 
 ```typescript
-import { TextRenderable } from "@opentui/core"
-import { createTestRenderer } from "@opentui/core/testing"
+import { TextRenderable } from "@romatui/core"
+import { createTestRenderer } from "@romatui/core/testing"
 
 const setup = await createTestRenderer({ width: 20, height: 4 })
 
@@ -173,7 +173,7 @@ The console overlay shows captured application logs. It does not report renderer
 The renderer also has a native statistics overlay:
 
 ```typescript
-import { DebugOverlayCorner } from "@opentui/core"
+import { DebugOverlayCorner } from "@romatui/core"
 
 renderer.configureDebugOverlay({
   enabled: true,

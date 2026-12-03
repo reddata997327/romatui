@@ -37,7 +37,7 @@ import type {
   CursorChangeEvent,
   ContentChangeEvent,
   KeyEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import type React from "react"
 
 // ============================================================================
@@ -224,7 +224,7 @@ export type ExtendedIntrinsicElements<TComponentCatalogue extends Record<string,
  * Global augmentation interface for extended components
  * This will be augmented by user code using module augmentation
  */
-export interface OpenTUIComponents {
+export interface RomaTuiComponents {
   [componentName: string]: RenderableConstructor
 }
 

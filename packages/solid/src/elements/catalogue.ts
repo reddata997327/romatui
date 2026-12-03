@@ -17,7 +17,7 @@ import {
   VideoRenderable,
   type RenderContext,
   type TextNodeOptions,
-} from "@opentui/core"
+} from "@romatui/core"
 import type { RenderableConstructor } from "../types/elements.js"
 
 class SpanRenderable extends TextNodeRenderable {

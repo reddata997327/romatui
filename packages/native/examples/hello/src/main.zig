@@ -1,11 +1,11 @@
 const std = @import("std");
-const opentui = @import("opentui");
+const romatui = @import("romatui");
 
 var io_threaded: std.Io.Threaded = .init_single_threaded;
 pub const io = io_threaded.io();
 
 pub fn main(init: std.process.Init) !void {
-    const context = try opentui.Context.init(init.gpa, io, .{
+    const context = try romatui.Context.init(init.gpa, io, .{
         .object_capacity = 8,
         .render_cells_max = 36,
     });
@@ -36,7 +36,7 @@ pub fn main(init: std.process.Init) !void {
     try context.beginSessionClose(session);
 }
 
-fn write_frame(context: *opentui.Context, session: opentui.context.Handle, path: []const u8) !void {
+fn write_frame(context: *romatui.Context, session: romatui.context.Handle, path: []const u8) !void {
     const file = try std.Io.Dir.cwd().createFile(io, path, .{});
     defer file.close(io);
 

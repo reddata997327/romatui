@@ -26,7 +26,7 @@ test.each([
   ["/docs#intro", "/docs/next#intro"],
   ["/docsearch", "/docsearch"],
   ["/packages/core", "/packages/core"],
-  ["https://opentui.com/docs/x", "https://opentui.com/docs/x"],
+  ["https://romatui.com/docs/x", "https://romatui.com/docs/x"],
   ["#local", "#local"],
 ])("channelUrl maps %s to %s on the main-branch channel", (url, expected) => {
   expect(channelUrl(url, next)).toBe(expected)
@@ -49,13 +49,13 @@ test("switchChannelPath maps a page and its home between channels", () => {
 })
 
 test("a build renders the channel the environment names, or both", () => {
-  const env = { OPENTUI_DOCS_RELEASE: "1.2.3" }
-  expect(buildChannels({ ...env, OPENTUI_DOCS_CHANNEL: "next" })).toEqual([
+  const env = { ROMATUI_DOCS_RELEASE: "1.2.3" }
+  expect(buildChannels({ ...env, ROMATUI_DOCS_CHANNEL: "next" })).toEqual([
     { id: "next", base: "/docs/next", release: "1.2.3" },
   ])
   expect(buildChannels(env).map((channel) => channel.id)).toEqual(["stable", "next"])
-  expect(() => buildChannels({ OPENTUI_DOCS_CHANNEL: "beta" })).toThrow("stable")
-  expect(() => buildChannels({ OPENTUI_DOCS_RELEASE: "v1.2.3" })).toThrow("version")
+  expect(() => buildChannels({ ROMATUI_DOCS_CHANNEL: "beta" })).toThrow("stable")
+  expect(() => buildChannels({ ROMATUI_DOCS_RELEASE: "v1.2.3" })).toThrow("version")
 })
 
 test.each([
@@ -66,7 +66,7 @@ test.each([
   ["/docs/next/", "next"],
   ["/docs/next/releases/0.5.17/", "next"],
 ])("the page at %s is in the %s channel", (path, id) => {
-  expect(pageChannel(path, { OPENTUI_DOCS_RELEASE: "1.2.3" }).id).toBe(id as "stable" | "next")
+  expect(pageChannel(path, { ROMATUI_DOCS_RELEASE: "1.2.3" }).id).toBe(id as "stable" | "next")
 })
 
 test("channelLinks maps the documentation links of rendered HTML", () => {
@@ -86,7 +86,7 @@ test("pages that one channel lacks link to the nearest page the other channel ha
       next: ["/docs", "/docs/reference/ssh", "/docs/native/c", "/docs/releases", "/docs/releases/0.5.18"],
     }),
   )
-  const env = { OPENTUI_DOCS_PAGES: pages }
+  const env = { ROMATUI_DOCS_PAGES: pages }
 
   expect(channelCounterpart("/docs/next/reference/ssh", next, "stable", env)).toEqual({
     href: "/docs/reference/ssh",

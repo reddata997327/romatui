@@ -15,7 +15,7 @@ const model = @import("model.zig");
 const audio = @import("../audio.zig");
 const video = @import("../video.zig");
 
-/// The library under test: the opentui.h functions the model calls.
+/// The library under test: the romatui.h functions the model calls.
 const ot = struct {
     const abi = @import("../context-abi.zig");
     const media = @import("../context-video-abi.zig");

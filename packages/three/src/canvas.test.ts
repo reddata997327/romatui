@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
 import { setupGlobals } from "bun-webgpu"
-import { OptimizedBuffer, ResourceContext, RGBA } from "@opentui/core"
+import { OptimizedBuffer, ResourceContext, RGBA } from "@romatui/core"
 import { CLICanvas } from "./canvas.js"
 import { SuperSampleType } from "./WGPURenderer.js"
 

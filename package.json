@@ -1,5 +1,5 @@
 {
-  "name": "@opentui",
+  "name": "@romatui",
   "private": true,
   "packageManager": "bun@1.4.1",
   "workspaces": [
@@ -29,7 +29,7 @@
     "prepare-release": "bun scripts/prepare-release.ts",
     "release": "bun scripts/release.ts",
     "release-notes": "bun packages/web/scripts/release-notes.ts",
-    "test": "bun run --filter '@opentui/native' --filter '@opentui/core' --filter '@opentui/qrcode' --filter '@opentui/three' --filter '@opentui/solid' --filter '@opentui/react' --filter '@opentui/keymap' --filter '@opentui/ssh' --if-present test"
+    "test": "bun run --filter '@romatui/native' --filter '@romatui/core' --filter '@romatui/qrcode' --filter '@romatui/three' --filter '@romatui/solid' --filter '@romatui/react' --filter '@romatui/keymap' --filter '@romatui/ssh' --if-present test"
   },
   "devDependencies": {
     "oxfmt": "0.41.0",

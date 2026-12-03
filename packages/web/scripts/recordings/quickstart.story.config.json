@@ -1,7 +1,7 @@
 {
-  "title": "OpenTUI quickstart",
+  "title": "RomaTui quickstart",
   "recording": "quickstart.cast",
-  "theme": "themes/opentui-blue.json",
+  "theme": "themes/romatui-blue.json",
   "sampleMs": 90,
   "output": {
     "story": "../../public/recordings/quickstart.json"

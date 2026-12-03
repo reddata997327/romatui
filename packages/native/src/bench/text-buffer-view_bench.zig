@@ -495,7 +495,7 @@ pub fn run(
     }
 
     const rewrap_scenarios = [_]struct { name: []const u8, line: []const u8, repeat: usize }{
-        .{ .name = "TextBufferView rewrap (word, mixed, 5000 lines)", .line = "OpenTUI text metrics: \u{754c} e\u{301} abcdefghijklmnop wrap words here and there\n", .repeat = 5000 },
+        .{ .name = "TextBufferView rewrap (word, mixed, 5000 lines)", .line = "RomaTui text metrics: \u{754c} e\u{301} abcdefghijklmnop wrap words here and there\n", .repeat = 5000 },
         .{ .name = "TextBufferView rewrap (word, ASCII prose, 5000 lines)", .line = "The quick brown fox jumps over the lazy dog, again and again and again.\n", .repeat = 5000 },
         .{ .name = "TextBufferView rewrap (word, CJK, 2000 lines)", .line = "\u{4e16}\u{754c}\u{4f60}\u{597d} \u{30c6}\u{30b9}\u{30c8} hello \u{1f30d} \u{4e2d}\u{6587}\u{6587}\u{672c}\u{6362}\u{884c}\u{6d4b}\u{8bd5}\n", .repeat = 2000 },
         .{ .name = "TextBufferView rewrap (word, one long mixed line)", .line = "alpha \u{754c} e\u{301} beta gamma ", .repeat = 4000 },

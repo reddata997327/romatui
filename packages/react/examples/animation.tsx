@@ -1,5 +1,5 @@
-import { createCliRenderer, TextAttributes } from "@opentui/core"
-import { createRoot, useTimeline } from "@opentui/react"
+import { createCliRenderer, TextAttributes } from "@romatui/core"
+import { createRoot, useTimeline } from "@romatui/react"
 import { useEffect, useState } from "react"
 
 type Stats = {

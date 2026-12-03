@@ -48,7 +48,7 @@ expectAll(
   "packages/native/build.zig.zon",
   /^ {4}\.version = "([^"]+)"/gm,
   coreVersion,
-  "@opentui/core (prepare-release.ts)",
+  "@romatui/core (prepare-release.ts)",
 )
 expectAll(
   "packages/native/examples/hello/build.zig.zon",
@@ -78,7 +78,7 @@ for (const name of readdirSync(join(root, "packages"))) {
   }
   const { bun, node } = manifest.engines ?? {}
   if (bun !== undefined && bun !== bunMinimum)
-    problems.add(`packages/${name}/package.json: engines.bun ${bun}, expected ${bunMinimum} from @opentui/core`)
+    problems.add(`packages/${name}/package.json: engines.bun ${bun}, expected ${bunMinimum} from @romatui/core`)
   if (node !== undefined && node !== nodeMinimum)
     problems.add(`packages/${name}/package.json: engines.node ${node}, expected ${nodeMinimum} from scripts/node26.mjs`)
 }
@@ -92,7 +92,7 @@ const npmPattern = /\b(?:darwin|linux|win32|windows)-(?:x64|arm64)(?:-[a-z0-9]+)
 const npm = (name: string) => name.replace(/^windows-/, "win32-")
 expectTargets("packages/native/build.zig", /\.output_name = "([^"]+)"/g, zigNames, true)
 expectTargets("packages/native/scripts/build-ffmpeg.ts", /\{ name: "([^"]+)"/g, zigNames, true)
-expectTargets("packages/rust/crates/opentui-sys/build.rs", /\("[^"]+", "([^"]+)",/g, zigNames, true)
+expectTargets("packages/rust/crates/romatui-sys/build.rs", /\("[^"]+", "([^"]+)",/g, zigNames, true)
 // The Rust install guide's platform table: its last column names the artifact directory, its third the release archive.
 const rustInstall = "packages/web/src/content/docs/bindings/rust/install.mdx"
 expectTargets(rustInstall, /\| `([^`]+)` +\|$/gm, zigNames, true)
@@ -105,7 +105,7 @@ for (const file of [
   "packages/web/src/content/docs/getting-started/runtime-support.mdx",
   "packages/web/src/content/docs/reference/api-index.mdx",
 ]) {
-  expectTargets(file, /@opentui\/core-([a-z0-9-]+)/g, npmNames, true)
+  expectTargets(file, /@romatui\/core-([a-z0-9-]+)/g, npmNames, true)
 }
 for (const file of [".github/workflows/build-native.yml", ".github/workflows/release.yml"]) {
   expectTargets(file, npmPattern, npmNames, true, npm)
@@ -129,7 +129,7 @@ for (const dir of [
   }
 }
 const optional = Object.keys(json("packages/core/package.json").optionalDependencies ?? {})
-const packages = new Set([...npmNames].map((name) => `@opentui/core-${name}`))
+const packages = new Set([...npmNames].map((name) => `@romatui/core-${name}`))
 if (optional.length !== packages.size || !optional.every((name) => packages.has(name))) {
   problems.add(
     `packages/core/package.json: optionalDependencies ${optional.join(", ")}, expected ${[...packages].join(", ")}`,
@@ -146,13 +146,13 @@ for (const [name, owner] of Object.entries({
   "LICENSE-MINGW-W64": "packages/native/THIRD_PARTY_LICENSES/MINGW-W64",
   "LICENSE-GDTOA": "packages/native/THIRD_PARTY_LICENSES/GDTOA",
 })) {
-  const copy = `packages/rust/crates/opentui-sys/${name}`
+  const copy = `packages/rust/crates/romatui-sys/${name}`
   if (!readFileSync(join(root, copy)).equals(readFileSync(join(root, owner)))) {
     problems.add(`${copy}: differs from ${owner}`)
   }
 }
-// Each published crate carries OpenTUI's MIT text.
-for (const crate of ["opentui", "opentui-sys", "opentui-ssh"]) {
+// Each published crate carries RomaTui's MIT text.
+for (const crate of ["romatui", "romatui-sys", "romatui-ssh"]) {
   const copy = `packages/rust/crates/${crate}/LICENSE`
   if (!readFileSync(join(root, copy)).equals(readFileSync(join(root, "LICENSE"))))
     problems.add(`${copy}: differs from LICENSE`)

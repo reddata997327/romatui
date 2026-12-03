@@ -151,7 +151,7 @@ function createScenarios(): ScenarioDefinition[] {
     createDrawImageScenario("cell", 1, 1),
     createDrawImageScenario("frame", 40, 20),
     createDrawTextScenario("short", "x"),
-    createDrawTextScenario("long", "OpenTUI direct FFI benchmark payload ".repeat(4)),
+    createDrawTextScenario("long", "RomaTui direct FFI benchmark payload ".repeat(4)),
     createDrawTextScenario("unicode", "A界e\u0301👩‍🚀"),
     createSingleBufferScenario(
       "buffer_set_cell_with_alpha_blending",
@@ -207,7 +207,7 @@ function createScenarios(): ScenarioDefinition[] {
     ),
     createBoxScenario("fill", 40, 12, 1 << 4, null, null),
     createBoxScenario("titled", 4, 3, 0b1_1111, "T", "B"),
-    createBoxScenario("frame", 80, 24, 0b1_1111, "OpenTUI frame", "status"),
+    createBoxScenario("frame", 80, 24, 0b1_1111, "RomaTui frame", "status"),
     createTextRangeScenario(false, "short"),
     createTextRangeScenario(false, "multiline"),
     createTextRangeScenario(true, "short"),

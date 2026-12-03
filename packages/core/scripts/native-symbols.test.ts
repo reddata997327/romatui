@@ -9,7 +9,7 @@ import { separateNativeSymbols } from "./native-symbols"
 test.skipIf(process.platform !== "linux")(
   "release symbols resolve the distributed code without shipping in npm",
   () => {
-    const root = mkdtempSync(join(tmpdir(), "opentui-symbols-"))
+    const root = mkdtempSync(join(tmpdir(), "romatui-symbols-"))
     try {
       const source = join(root, "fixture.c")
       const binary = join(root, "libfixture.so")
@@ -67,7 +67,7 @@ test.skipIf(process.platform !== "linux")(
 )
 
 test.skipIf(process.platform !== "linux")("a release without a binary identity is rejected before stripping", () => {
-  const root = mkdtempSync(join(tmpdir(), "opentui-symbols-"))
+  const root = mkdtempSync(join(tmpdir(), "romatui-symbols-"))
   try {
     const source = join(root, "fixture.c")
     const binary = join(root, "fixture.so")

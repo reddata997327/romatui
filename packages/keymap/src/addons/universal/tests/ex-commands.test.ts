@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { BoxRenderable } from "@opentui/core"
-import { createTestRenderer, type MockInput, type TestRenderer } from "@opentui/core/testing"
-import { registerExCommands } from "@opentui/keymap/addons"
-import { createDefaultOpenTuiKeymap } from "@opentui/keymap/opentui"
+import { BoxRenderable } from "@romatui/core"
+import { createTestRenderer, type MockInput, type TestRenderer } from "@romatui/core/testing"
+import { registerExCommands } from "@romatui/keymap/addons"
+import { createDefaultOpenTuiKeymap } from "@romatui/keymap/romatui"
 import { createDiagnosticHarness } from "../../../tests/diagnostic-harness.js"
 
 let renderer: TestRenderer

@@ -6,7 +6,7 @@ import {
   type SlotPlaced,
   type SlotTree,
   type SlotTreeErrorEvent,
-} from "@opentui/core"
+} from "@romatui/core"
 import {
   children,
   createComponent,

@@ -25,7 +25,7 @@ Core slot renderers receive both the host context and slot data: `(ctx, data) =>
 
 `createCoreSlotRegistry` accepts the same [`SlotRegistryOptions`](/docs/plugins/slots#registry-options) as `createSlotRegistry`.
 
-Core hosts use `@opentui/core/runtime-plugin-support` when contributions come from Bun runtime-loaded modules. See
+Core hosts use `@romatui/core/runtime-plugin-support` when contributions come from Bun runtime-loaded modules. See
 [Load plugins and modules at runtime](/docs/extend/runtime-plugins) for setup and module maps.
 
 ## `CorePlugin` interface
@@ -35,7 +35,7 @@ Core hosts use `@opentui/core/runtime-plugin-support` when contributions come fr
 | `id`      | `string`                                          | yes      | Unique identifier. Duplicate ids throw.                                                    |
 | `order`   | `number`                                          | no       | Sort priority (ascending). Defaults to `0`.                                                |
 | `setup`   | `(ctx, renderer) => void`                         | no       | Called once at registration time. If it throws, the plugin is not registered.              |
-| `dispose` | `() => void`                                      | no       | OpenTUI calls it when the registry unregisters the plugin or clears all plugins.           |
+| `dispose` | `() => void`                                      | no       | RomaTui calls it when the registry unregisters the plugin or clears all plugins.           |
 | `slots`   | `Partial<Record<SlotName, CoreSlotContribution>>` | yes      | Each value is a renderer function or a [managed slot object](#managed-slot-contributions). |
 
 A `CoreSlotContribution` is a plain renderer `(ctx, data) => BaseRenderable` or a `CoreManagedSlot` with node ownership
@@ -57,7 +57,7 @@ import {
   registerCorePlugin,
   SlotRenderable,
   TextRenderable,
-} from "@opentui/core"
+} from "@romatui/core"
 
 type Slots = "statusbar"
 type SlotData = { label: string }
@@ -114,7 +114,7 @@ Because `SlotRenderable` extends `Renderable`, it accepts standard layout option
 
 | Option                     | Type                                                                | Required | Description                                                                                                |
 | -------------------------- | ------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
-| `id`                       | `string`                                                            | no       | Unique renderable identifier. OpenTUI generates one when omitted.                                          |
+| `id`                       | `string`                                                            | no       | Unique renderable identifier. RomaTui generates one when omitted.                                          |
 | `registry`                 | `CoreSlotRegistry`                                                  | yes      | The registry to read plugins from                                                                          |
 | `name`                     | slot name                                                           | yes      | Which slot to mount                                                                                        |
 | `data`                     | object                                                              | no       | Slot data passed to plugin renderers as the second argument                                                |
@@ -136,7 +136,7 @@ Because `SlotRenderable` extends `Renderable`, it accepts standard layout option
 Resolve slot entries without mounting them. Use this API to inspect or render contribution output manually.
 
 ```typescript
-import { createCliRenderer, createCoreSlotRegistry, resolveCoreSlot } from "@opentui/core"
+import { createCliRenderer, createCoreSlotRegistry, resolveCoreSlot } from "@romatui/core"
 
 const renderer = await createCliRenderer()
 const registry = createCoreSlotRegistry<"statusbar">(renderer, {
@@ -220,4 +220,4 @@ are also destroyed.
 
 ## Example
 
-See the [Core plugin slots example](https://github.com/anomalyco/opentui/blob/main/packages/examples/src/core-plugin-slots-demo.ts).
+See the [Core plugin slots example](https://github.com/anomalyco/romatui/blob/main/packages/examples/src/core-plugin-slots-demo.ts).

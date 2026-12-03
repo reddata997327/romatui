@@ -5,7 +5,7 @@ description: Drive Session clocks, deliver terminal output, and control native f
 
 # Host I/O and time
 
-OpenTUI uses the host event loop for scheduling and terminal input.
+RomaTui uses the host event loop for scheduling and terminal input.
 Native code can write terminal output directly, or the host can deliver it through its own stream.
 Native code keeps the rendering state. It uses the Context's `std.Io` (the **Context I/O**) for supported file operations and stdout writes.
 Context I/O does not install a terminal transport or an event loop.

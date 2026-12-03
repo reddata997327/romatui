@@ -1,14 +1,14 @@
-# OpenTUI React Component Extension
+# RomaTui React Component Extension
 
-The `extend` function adds custom renderable classes to the component catalogue of the OpenTUI React reconciler. It works like `extend` in `@react-three/fiber`, which adds Three.js objects.
+The `extend` function adds custom renderable classes to the component catalogue of the RomaTui React reconciler. It works like `extend` in `@react-three/fiber`, which adds Three.js objects.
 
 ## Basic Usage
 
 ### Extending Components
 
 ```tsx
-import { BoxRenderable, OptimizedBuffer, RGBA, type BoxOptions, type RenderContext } from "@opentui/core"
-import { extend } from "@opentui/react"
+import { BoxRenderable, OptimizedBuffer, RGBA, type BoxOptions, type RenderContext } from "@romatui/core"
+import { extend } from "@romatui/react"
 
 class ConsoleButton extends BoxRenderable {
   public label: string = "Button"
@@ -31,8 +31,8 @@ class ConsoleButton extends BoxRenderable {
   }
 }
 
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     consoleButton: typeof ConsoleButton
   }
 }
@@ -50,7 +50,7 @@ function App() {
 
 React calls the constructor with `{ id, ...props }`. After construction, React assigns each prop to the instance again. In this example, React sets `label` after the class field sets it to `"Button"`.
 
-`renderSelf()` is a [paint hook](https://opentui.com/docs/extend/custom-renderables#use-paint-hooks). It uses screen cell coordinates, so the example places the label relative to `this.x` and `this.y`.
+`renderSelf()` is a [paint hook](https://romatui.com/docs/extend/custom-renderables#use-paint-hooks). It uses screen cell coordinates, so the example places the label relative to `this.x` and `this.y`.
 
 ## TypeScript Support
 
@@ -58,8 +58,8 @@ For full TypeScript support, declare your extended components with module augmen
 
 ```tsx
 // In your component file or declaration file
-declare module "@opentui/react" {
-  interface OpenTUIComponents {
+declare module "@romatui/react" {
+  interface RomaTuiComponents {
     consoleButton: typeof ConsoleButton
   }
 }
@@ -101,6 +101,6 @@ Returns the current component catalogue. The reconciler uses it to find the clas
 
 ## Limitations
 
-- Extended components must extend from OpenTUI's core renderable classes
+- Extended components must extend from RomaTui's core renderable classes
 - `extend()` replaces an existing entry with the same name, including a built-in component. Use unique names.
 - TypeScript support requires manual module augmentation declarations

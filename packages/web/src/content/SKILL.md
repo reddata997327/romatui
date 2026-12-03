@@ -1,13 +1,13 @@
 ---
-name: opentui
-description: Build terminal UIs with OpenTUI. Covers Core, frameworks, components, application APIs, testing, extensions, integrations, deployment, and public API lookup.
+name: romatui
+description: Build terminal UIs with RomaTui. Covers Core, frameworks, components, application APIs, testing, extensions, integrations, deployment, and public API lookup.
 ---
 
-# OpenTUI Skill
+# RomaTui Skill
 
 Canonical reference docs are in the sibling `docs/**/*.mdx` files.
 
-Inside the OpenTUI repository, this skill root is `packages/web/src/content/`. The same files are available under
+Inside the RomaTui repository, this skill root is `packages/web/src/content/`. The same files are available under
 `packages/web/src/content/docs/**/*.mdx` from the repository root.
 
 ## Terminal layout defaults
@@ -29,7 +29,7 @@ Design for a terminal app, not a browser. Use the available columns and rows eff
 ## Versions
 
 The docs describe the release or branch that this skill came from. Each release notes file lists what changed in that
-release and links the pages it affects. When a project uses an older `@opentui/core` than the docs describe, read the
+release and links the pages it affects. When a project uses an older `@romatui/core` than the docs describe, read the
 notes of the newer releases before you use an API, and prefer what the project's version provides.
 
 ## Choose packages
@@ -37,24 +37,24 @@ notes of the newer releases before you use an API, and prefer what the project's
 Use Core directly or choose a React or Solid binding for the UI. For a Rust app, use the Rust crates. Recommend
 companion packages when their features fit the task. Do not install every package by default.
 
-- [`@opentui/core`](docs/core-concepts/renderer.mdx): use imperative renderables and events with `createCliRenderer()`.
-- [`@opentui/react`](docs/bindings/react.mdx): use React components, JSX, and hooks with `createRoot()`.
-- [`@opentui/solid`](docs/bindings/solid.mdx): use Solid components, JSX, and signals with `render()`.
-- [Rust](docs/bindings/rust/overview.mdx): use the `opentui` crate's widgets and event loop with `App::new()`, without
-  JavaScript. Add it from crates.io with `cargo add opentui` (published under that name from the first release after
+- [`@romatui/core`](docs/core-concepts/renderer.mdx): use imperative renderables and events with `createCliRenderer()`.
+- [`@romatui/react`](docs/bindings/react.mdx): use React components, JSX, and hooks with `createRoot()`.
+- [`@romatui/solid`](docs/bindings/solid.mdx): use Solid components, JSX, and signals with `render()`.
+- [Rust](docs/bindings/rust/overview.mdx): use the `romatui` crate's widgets and event loop with `App::new()`, without
+  JavaScript. Add it from crates.io with `cargo add romatui` (published under that name from the first release after
   0.9.5), and link the native archive of the release with the same version.
-- [`@opentui/keymap`](docs/keymap/overview.mdx): centralize keyboard bindings and named commands across views.
+- [`@romatui/keymap`](docs/keymap/overview.mdx): centralize keyboard bindings and named commands across views.
   The package supports focus-scoped layers, configurable shortcuts, and multi-key sequences.
-  Start with `createDefaultOpenTuiKeymap()` from `@opentui/keymap/opentui`.
-  Use `@opentui/keymap/react` or `@opentui/keymap/solid` for providers and hooks.
+  Start with `createDefaultOpenTuiKeymap()` from `@romatui/keymap/romatui`.
+  Use `@romatui/keymap/react` or `@romatui/keymap/solid` for providers and hooks.
   [Direct keyboard events](docs/core-concepts/keyboard.mdx) or component-local bindings are enough for simple local input.
-- [`@opentui/ssh`](docs/reference/ssh.mdx): serve a terminal UI to standard SSH clients without a local app installation.
+- [`@romatui/ssh`](docs/reference/ssh.mdx): serve a terminal UI to standard SSH clients without a local app installation.
   Import `createServer()` from the package root. Pass each session's renderer to Core, React, or Solid.
   The package has no framework subpaths. Read the SSH guide for authentication, middleware, and session cleanup.
-- [`@opentui/qrcode`](docs/reference/qr-encoder.mdx): encode QR matrices, terminal text, or SVG, or display a
-  `QRCodeRenderable`. For JSX, use `registerQRCode()` from `@opentui/qrcode/react` or `@opentui/qrcode/solid`. See the
+- [`@romatui/qrcode`](docs/reference/qr-encoder.mdx): encode QR matrices, terminal text, or SVG, or display a
+  `QRCodeRenderable`. For JSX, use `registerQRCode()` from `@romatui/qrcode/react` or `@romatui/qrcode/solid`. See the
   [QR code component](docs/components/qr-code.mdx).
-- [`@opentui/three`](docs/reference/three.mdx): render Three.js WebGPU scenes in the terminal with `ThreeRenderable`.
+- [`@romatui/three`](docs/reference/three.mdx): render Three.js WebGPU scenes in the terminal with `ThreeRenderable`.
   This integration supports only Bun. Before you choose it, check its runtime and dependency requirements.
 
 See [Package entry points](docs/reference/package-entrypoints.mdx) for the full list of public imports.
@@ -86,7 +86,7 @@ Use public package entry points instead of source-file deep imports.
 | `runtime-support`, `bun`, `nodejs`, `native-artifacts`, `ffi`, `permissions`, `libc`, `runtime-assets`               | `docs/getting-started/runtime-support.mdx`  |
 | `react`, `jsx`, `hooks`, `keyboard`, `paste`, `focus`, `blur`, `selection`, `animation`, `testing`                   | `docs/bindings/react.mdx`                   |
 | `solid`, `jsx`, `signals`, `hooks`, `keyboard`, `animation`, `testing`                                               | `docs/bindings/solid.mdx`                   |
-| `rust`, `cargo`, `rust-crates`, `opentui-sys`                                                                        | `docs/bindings/rust/overview.mdx`           |
+| `rust`, `cargo`, `rust-crates`, `romatui-sys`                                                                        | `docs/bindings/rust/overview.mdx`           |
 | `core`, `renderer`, `terminal`, `scrollback`, `lifecycle`                                                            | `docs/core-concepts/renderer.mdx`           |
 | `layout`, `flexbox`, `yoga`, `positioning`                                                                           | `docs/core-concepts/layout.mdx`             |
 | `keyboard`, `input`, `keybindings`, `paste`, `focus`                                                                 | `docs/core-concepts/keyboard.mdx`           |

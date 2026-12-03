@@ -20,7 +20,7 @@ import {
   type ClipboardService,
   type HostClipboardService,
   type Selection,
-} from "@opentui/core"
+} from "@romatui/core"
 import { setupCommonDemoKeys } from "./lib/standalone-keys.js"
 
 const initialContent = `Welcome to the TextareaRenderable Demo!
