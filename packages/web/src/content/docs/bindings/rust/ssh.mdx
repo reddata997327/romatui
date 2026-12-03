@@ -11,13 +11,13 @@ You write a handler that builds the app for one session, the same way `main` bui
 
 ```rust
 use romatui::prelude::*;
-use opentui_ssh::{Auth, HostKey, ServerConfig};
+use romatui_ssh::{Auth, HostKey, ServerConfig};
 
-fn main() -> Result<(), opentui_ssh::Error> {
+fn main() -> Result<(), romatui_ssh::Error> {
     let config = ServerConfig::new()
         .auth(Auth::empty().authorized_keys_file("authorized_keys")?)
         .host_key(HostKey::File("host_key".into()));
-    let server = opentui_ssh::serve("0.0.0.0:2222", config, |session| {
+    let server = romatui_ssh::serve("0.0.0.0:2222", config, |session| {
         if session.user() == "root" {
             return session.deny("Log in as yourself.");
         }

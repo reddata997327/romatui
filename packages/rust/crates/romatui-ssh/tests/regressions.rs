@@ -2,7 +2,7 @@
 //! against; its comment gives the expected behavior and what happened before the fix.
 
 use romatui::prelude::*;
-use opentui_ssh::{Server, ServerConfig, Session};
+use romatui_ssh::{Server, ServerConfig, Session};
 use russh::keys::PublicKeyOrCertificate;
 use russh::{ChannelMsg, client};
 use std::sync::{Arc, Mutex};
@@ -64,7 +64,7 @@ fn start(
     let errors = Arc::new(Mutex::new(Vec::new()));
     let collected = Arc::clone(&errors);
     let config = config.banner(false).on_error(move |report| collected.lock().unwrap().push(report.to_string()));
-    (opentui_ssh::serve("127.0.0.1:0", config, handler).expect("start the server"), errors)
+    (romatui_ssh::serve("127.0.0.1:0", config, handler).expect("start the server"), errors)
 }
 
 fn runtime() -> tokio::runtime::Runtime {

@@ -2,7 +2,7 @@
 //! OpenSSH client on a pseudo-terminal.
 
 use romatui::prelude::*;
-use opentui_ssh::{Auth, Identity, Server, ServerConfig, Session};
+use romatui_ssh::{Auth, Identity, Server, ServerConfig, Session};
 use russh::keys::{Algorithm, PrivateKey, PrivateKeyWithHashAlg, PublicKeyOrCertificate};
 use russh::{ChannelMsg, client};
 use std::sync::{Arc, Mutex};
@@ -30,7 +30,7 @@ fn start(config: ServerConfig, handler: fn(Session) -> romatui::Result<()>) -> (
     let errors = Arc::new(Mutex::new(Vec::new()));
     let collected = Arc::clone(&errors);
     let config = config.banner(false).on_error(move |report| collected.lock().unwrap().push(report.to_string()));
-    (opentui_ssh::serve("127.0.0.1:0", config, handler).expect("start the server"), errors)
+    (romatui_ssh::serve("127.0.0.1:0", config, handler).expect("start the server"), errors)
 }
 
 fn label(app: &App) -> String {
@@ -291,8 +291,8 @@ fn key_and_password_checks_decide_who_gets_in() {
 
 #[test]
 fn auth_without_methods_is_refused() {
-    let error = opentui_ssh::serve("127.0.0.1:0", ServerConfig::new().auth(Auth::empty()), greeter).unwrap_err();
-    assert!(matches!(&error, opentui_ssh::Error::Config(message) if message.contains("Auth::empty")), "{error}");
+    let error = romatui_ssh::serve("127.0.0.1:0", ServerConfig::new().auth(Auth::empty()), greeter).unwrap_err();
+    assert!(matches!(&error, romatui_ssh::Error::Config(message) if message.contains("Auth::empty")), "{error}");
 }
 
 #[test]
@@ -343,7 +343,7 @@ fn reports_name_the_client_and_user() {
         let user = report.user.map(str::to_owned);
         collected.lock().unwrap().push((report.error.to_string(), report.peer, user, report.to_string()));
     });
-    let server = opentui_ssh::serve("127.0.0.1:0", config, greeter).expect("start the server");
+    let server = romatui_ssh::serve("127.0.0.1:0", config, greeter).expect("start the server");
     let client = runtime().block_on(async {
         let socket = tokio::net::TcpStream::connect(server.local_addr()).await.unwrap();
         let client = socket.local_addr().unwrap();
@@ -588,9 +588,9 @@ fn only_queues_and_plain_values_cross_threads() {
         AppProxy => (true, true), RemoteTerminal => (true, true), RemoteLink => (true, true),
         Recorder => (true, true), ClipboardOperation => (true, true), OutputTicket => (true, true),
         Capture => (true, true), romatui::Error => (true, true),
-        opentui_ssh::Session => (true, false), Server => (true, true), ServerConfig => (true, true),
-        Auth => (true, true), Identity => (true, true), opentui_ssh::HostKey => (true, true),
-        opentui_ssh::Error => (true, true),
+        romatui_ssh::Session => (true, false), Server => (true, true), ServerConfig => (true, true),
+        Auth => (true, true), Identity => (true, true), romatui_ssh::HostKey => (true, true),
+        romatui_ssh::Error => (true, true),
     };
     let wrong: Vec<_> = rows.iter().filter(|(_, got, want)| got != want).collect();
     assert!(wrong.is_empty(), "(type, (Send, Sync), expected): {wrong:?}");
