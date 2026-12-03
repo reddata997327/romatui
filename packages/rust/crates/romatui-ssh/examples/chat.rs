@@ -10,7 +10,7 @@
 //! authentication set in `ServerConfig::auth`. Ctrl+C stops the server and restores every participant's terminal.
 
 use romatui::prelude::*;
-use opentui_ssh::{ServerConfig, Session};
+use romatui_ssh::{ServerConfig, Session};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -141,9 +141,9 @@ fn participate(room: &Room, session: Session) -> romatui::Result<()> {
     result
 }
 
-fn main() -> Result<(), opentui_ssh::Error> {
+fn main() -> Result<(), romatui_ssh::Error> {
     let address = std::env::args().nth(1).unwrap_or_else(|| "127.0.0.1:2222".to_owned());
     let room = Room::default();
-    let server = opentui_ssh::serve(address, ServerConfig::new(), move |session| participate(&room, session))?;
+    let server = romatui_ssh::serve(address, ServerConfig::new(), move |session| participate(&room, session))?;
     server.close_on_ctrl_c()
 }

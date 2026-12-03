@@ -16,7 +16,7 @@ type PasswordCheck = dyn Fn(&str, &str) -> bool + Send + Sync;
 /// [`ServerConfig::on_error`](field@crate::ServerConfig::on_error).
 ///
 /// ```
-/// use opentui_ssh::Auth;
+/// use romatui_ssh::Auth;
 ///
 /// let auth = Auth::empty().any_public_key().password(|user, password| user == "demo" && password == "demo");
 /// ```

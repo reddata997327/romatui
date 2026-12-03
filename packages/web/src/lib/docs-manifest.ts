@@ -248,7 +248,7 @@ export const DOC_MANIFEST = {
     related: ["application-apis/animation", "core-concepts/renderer", "bindings/rust/testing"],
   }),
   "bindings/rust/ssh": rust(10, "SSH", "framework-guide", {
-    searchSymbols: ["opentui_ssh", "ServerConfig", "Auth", "HostKey", "RemoteTerminal"],
+    searchSymbols: ["romatui_ssh", "ServerConfig", "Auth", "HostKey", "RemoteTerminal"],
     related: ["reference/ssh", "bindings/rust/time"],
   }),
   "bindings/rust/testing": rust(11, "Test and debug", "framework-guide", {

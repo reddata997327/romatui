@@ -7,11 +7,11 @@
 //!
 //! ```no_run
 //! use romatui::prelude::*;
-//! use opentui_ssh::{HostKey, ServerConfig};
+//! use romatui_ssh::{HostKey, ServerConfig};
 //!
-//! fn main() -> Result<(), opentui_ssh::Error> {
+//! fn main() -> Result<(), romatui_ssh::Error> {
 //!     let config = ServerConfig::new().host_key(HostKey::File("host_key".into()));
-//!     let server = opentui_ssh::serve("127.0.0.1:2222", config, |session| {
+//!     let server = romatui_ssh::serve("127.0.0.1:2222", config, |session| {
 //!         let app = session.app(AppOptions::default())?;
 //!         let greeting = format!("Hello, {}! Press Ctrl+C to leave.", session.user());
 //!         app.root().add(&Text::new(&app, greeting));

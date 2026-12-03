@@ -40,7 +40,7 @@
 //! - [`input`] parses terminal input into key, mouse, paste, and focus events.
 //! - [`term`] configures the local terminal and turns signals into pollable events.
 
-pub use opentui_sys as sys;
+pub use romatui_sys as sys;
 
 pub mod animation;
 pub mod app;

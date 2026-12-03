@@ -11,7 +11,7 @@ pub type ErrorHandler = Arc<dyn Fn(&ErrorReport<'_>) + Send + Sync>;
 /// Start from [`Self::new`] and change what you need with the setters, named after the fields:
 ///
 /// ```
-/// use opentui_ssh::{Auth, HostKey, ServerConfig};
+/// use romatui_ssh::{Auth, HostKey, ServerConfig};
 /// use std::time::Duration;
 ///
 /// let config = ServerConfig::new()
