@@ -89,10 +89,14 @@ fn main() {
         ),
         _ => from_release,
     };
-    // `ROMATUI_LIB_DIR`, else the native build of this checkout. A package from a registry has no checkout around it.
+    // `ROMATUI_LIB_DIR`, else the native library vendored into this repository (`packages/native/lib/<platform>`, kept
+    // in the repo so consumers of a git pin build with a plain `cargo build`, no release zip or environment needed), else
+    // the native build of this checkout. A package from a registry has neither and still asks for `ROMATUI_LIB_DIR`.
+    let vendored = root.join("packages/native/lib").join(platform);
     let dir = match env::var_os("ROMATUI_LIB_DIR") {
         Some(dir) => PathBuf::from(dir),
-        None if checkout => root.join("packages/native/lib").join(platform),
+        None if vendored.join(archive).is_file() => vendored,
+        None if checkout => vendored,
         None => panic!("ROMATUI_LIB_DIR is not set: {advice}"),
     };
     for file in files {

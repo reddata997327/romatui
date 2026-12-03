@@ -1,6 +1,7 @@
 .zig-cache
 zig-out
-lib
+lib/*
+!lib/x86_64-linux
 symbols
 zig-pkg
 /zig-deps
